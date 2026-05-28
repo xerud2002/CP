@@ -1,8 +1,18 @@
 import Link from 'next/link';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const gdprFaq = [
+  { q: 'Ce drepturi am conform GDPR?', a: 'Ai 8 drepturi: acces la datele tale, rectificare, ștergere ("dreptul de a fi uitat"), restricționare, portabilitate, opoziție, refuz al deciziilor automate și retragerea consimțământului.' },
+  { q: 'Cum solicit ștergerea contului și a datelor?', a: 'Trimite un email la contact@curierulperfect.com cu subiectul "Solicitare ștergere date GDPR". Procesul durează maxim 30 zile. Anumite date trebuie păstrate pentru obligații legale (facturare).' },
+  { q: 'Cât timp păstrați datele mele?', a: 'Date cont activ: pe durata utilizării. Date comenzi finalizate: 5 ani (obligație contabilă). Date marketing: până când retragi consimțământul.' },
+  { q: 'Distribuiți datele mele către terți?', a: 'Doar către curierul ales (pentru execuția transportului), procesatori de plăți (Stripe), Google Analytics (anonimizat) și Firebase (găzduire). Nu vindem date către terți.' },
+];
 
 export default function GDPRPage() {
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'GDPR' }]} />
       {/* Hero Section */}
       <section className="py-16 sm:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -184,6 +194,8 @@ export default function GDPRPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection title="Întrebări despre GDPR și datele tale" items={gdprFaq} />
     </main>
   );
 }

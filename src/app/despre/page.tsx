@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
 
 export default function DesprePage() {
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Despre noi' }]} />
       {/* Hero Section */}
       <section className="relative py-12 sm:py-16 lg:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
@@ -165,6 +168,17 @@ export default function DesprePage() {
           </div>
         </div>
       </section>
+
+      <FAQSection
+        title="Întrebări frecvente despre Curierul Perfect"
+        items={[
+          { q: 'Cine este în spatele Curierul Perfect?', a: 'Curierul Perfect este o platformă marketplace dezvoltată de o echipă de antreprenori români cu experiență în transport și tehnologie. Ne-am născut din nevoia reală a comunității de români din diaspora.' },
+          { q: 'Sunteți o firmă de curierat?', a: 'Nu. Curierul Perfect este o platformă care conectează clienții cu transportatori independenți verificați. Nu deținem vehicule și nu efectuăm transport direct - oferim infrastructura digitală și sistemul de verificare.' },
+          { q: 'În ce țări activați?', a: 'Acoperim 20 de țări din Europa: România, Anglia, Scoția, Țara Galilor, Irlanda de Nord, Germania, Franța, Italia, Spania, Belgia, Olanda, Austria, Portugalia, Grecia, Irlanda, Moldova, Danemarca, Suedia, Norvegia și Finlanda.' },
+          { q: 'Cum verificați curierii?', a: 'Verificare în 4 etape: identitate (CI/pașaport), vehicul (RCA, ITP), licențe ARR și asigurare CMR. Documentele sunt validate manual de echipa noastră înainte de activarea contului.' },
+          { q: 'De ce platforma este gratuită pentru clienți?', a: 'Modelul nostru se bazează pe construirea unei comunități mari de utilizatori. Clienții folosesc platforma gratuit, iar transportatorii plătesc un abonament opțional pentru funcionalități avansate.' },
+        ]}
+      />
     </main>
   );
 }

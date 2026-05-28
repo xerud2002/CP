@@ -2,6 +2,16 @@
 
 import { useState } from 'react';
 import { showSuccess, showError } from '@/lib/toast';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const contactFaq = [
+  { q: 'Cât de repede primesc răspuns?', a: 'Răspundem la toate mesajele în maxim 24-48 ore lucrătoare. Pentru întrebări urgente despre o comandă activă, te recomandăm să comunici direct cu transportatorul prin chat-ul din comandă.' },
+  { q: 'Pot suna pentru suport telefonic?', a: 'Suportul nostru se face momentan prin email și formularul de contact. Acest lucru ne permite să ținăm evidența clară a fiecărui caz și să oferim răspunsuri documentate.' },
+  { q: 'Sunt curier - cum mă înregistrez?', a: 'Accesează pagina Devino Partener pentru a-ți crea cont gratuit de curier. Procesul de verificare durează 24-48 ore după încărcarea documentelor.' },
+  { q: 'Cum depun o reclamație?', a: 'Pentru reclamații specifice unei comenzi, folosește pagina Reclamații. Pentru sesizări generale despre platformă, scrie-ne prin formularul de contact.' },
+  { q: 'Oferiți servicii și pentru firme?', a: 'Da, lucrăm cu firme care au nevoie de transport regulat. Scrie-ne la subiectul "Altele" cu detalii despre necesarul tău și ți vom propune o soluție personalizată.' },
+];
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -43,6 +53,7 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Contact' }]} />
       <section className="py-12 sm:py-16 lg:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-[length:200%_auto] [filter:drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">
@@ -200,6 +211,11 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection
+        title="Întrebări frecvente despre contact"
+        items={contactFaq}
+      />
     </main>
   );
 }

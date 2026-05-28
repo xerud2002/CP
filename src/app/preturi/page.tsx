@@ -2,6 +2,17 @@
 
 import Link from 'next/link';
 import { serviceTypes } from '@/lib/constants';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const preturiFaq = [
+  { q: 'Cât costă să folosesc platforma?', a: 'Platforma Curierul Perfect este 100% gratuită pentru clienți. Nu percepem comisioane, taxe de listare sau costuri ascunse. Plătești doar prețul negociat direct cu transportatorul ales.' },
+  { q: 'Cine stabilește prețul transportului?', a: 'Prețurile sunt stabilite de transportatori în funcție de distanță, volum, urgență și tipul mărfii. Mai mulți curieri concurează pentru comanda ta, ceea ce duce la prețuri competitive.' },
+  { q: 'Există costuri ascunse sau taxe suplimentare?', a: 'Nu. Prețul agreat cu transportatorul este prețul final. Pot apărea costuri extra doar pentru cerințe speciale nemenionate inițial sau pentru taxe vamale la transport în UK/Norvegia.' },
+  { q: 'Cum plătesc transportatorul?', a: 'Metoda de plată o negociezi direct în chat: cash la ridicare/livrare, transfer bancar sau plată în rate (avans + diferență la livrare). Curierul Perfect nu intermediază plățile.' },
+  { q: 'Cum obțin cel mai bun preț?', a: 'Postează cererea cu detalii complete (greutate, volum, fotografii), lasă o fereastră flexibilă de timp și compară minim 3 oferte. Astfel obții cel mai bun raport preț/calitate.' },
+  { q: 'Pot negocia prețul cu curierul?', a: 'Da. Poți discuta direct cu fiecare transportator în chat pentru a clarifica detalii și a negocia prețul înainte să accepți oferta.' },
+];
 
 export default function PreturiPage() {
   const steps = [
@@ -42,6 +53,7 @@ export default function PreturiPage() {
 
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Prețuri' }]} />
       {/* Hero Section */}
       <section className="relative py-16 sm:py-20 lg:py-28 px-4 overflow-hidden">
         {/* Background gradient */}
@@ -234,6 +246,8 @@ export default function PreturiPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection title="Întrebări despre prețuri" items={preturiFaq} />
     </main>
   );
 }

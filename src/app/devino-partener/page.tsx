@@ -1,10 +1,22 @@
 'use client';
 
 import Link from 'next/link';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const partenerFaq = [
+  { q: 'Cât costă să devin partener?', a: 'Înregistrarea și utilizarea platformei sunt 100% gratuite pentru curieri în prima perioadă. Nu percepem comision pe comenzi - păstrezi integral suma negociată cu clientul.' },
+  { q: 'Ce documente îmi trebuie?', a: 'CI sau pașaport valabil, certificat de înmatriculare vehicul, RCA și ITP valabile. Pentru transport internațional ai nevoie și de licență ARR și asigurare CMR.' },
+  { q: 'Cât durează verificarea contului?', a: 'Verificăm documentele manual în 24-48 ore lucrătoare de la încărcare. După aprobare, primești acces instant la toate cererile relevante pentru serviciile tale.' },
+  { q: 'Pot lucra și ca persoană fizică autorizată?', a: 'Da. Acceptăm PFA, II, II, SRL și companii mari de transport. Pentru transport comercial recomandăm PFA cu cod CAEN corespunzător.' },
+  { q: 'Cum primesc comenzi?', a: 'Vezi toate cererile postate de clienți pe rutele tale. Ți-au închis pe filtre (țară, oraș, tip serviciu) și trimiți oferte la cele care te interesează. Clienții ți-au compară și te aleg.' },
+  { q: 'Cum sunt evaluat de clienți?', a: 'După fiecare comandă finalizată, clientul lasă o recenzie cu rating (1-5 stele) și comentariu. Rating-ul mare ți-au crește vizibilitatea și încrederea în ofertele tale.' },
+];
 
 export default function DevinoPartenerPage() {
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Devino partener' }]} />
       {/* Hero */}
       <section className="relative py-12 sm:py-16 lg:py-20 px-4 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-900 overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
@@ -541,6 +553,8 @@ export default function DevinoPartenerPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection title="Întrebări frecvente pentru curieri" items={partenerFaq} />
     </main>
   );
 }

@@ -2,6 +2,15 @@
 
 import { useState } from 'react';
 import { showSuccess, showError } from '@/lib/toast';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const reclamatiiFaq = [
+  { q: 'Cât durează procesul de soluționare?', a: 'Investigăm reclamațiile în maxim 48 ore lucrătoare. Cazurile complexe care necesită documente suplimentare pot dura 5-7 zile.' },
+  { q: 'Pentru ce probleme pot depune reclamație?', a: 'Bunuri deteriorate sau pierdute, întârzieri majore, comportament neprofesional al curierului, preț solicitat diferit de cel agreat, comunicare deficitară.' },
+  { q: 'Ce documente trebuie să atașez?', a: 'Fotografii ale bunurilor (înainte și după), capturi de ecran din chat-ul cu transportatorul, factura de transport (dacă există), orice alte dovezi relevante.' },
+  { q: 'Cum se calculează despăgubirea?', a: 'Conform asigurării CMR: maxim 8.33 DST/kg pentru transport internațional. Pentru bunuri cu valoare declarată ridicată, despăgubirea poate fi mai mare prin asigurare suplimentară.' },
+];
 
 export default function ReclamatiiPage() {
   const [formData, setFormData] = useState({
@@ -31,6 +40,7 @@ export default function ReclamatiiPage() {
 
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Reclamații' }]} />
       {/* Hero Section */}
       <section className="py-16 sm:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -315,6 +325,8 @@ export default function ReclamatiiPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection title="Întrebări despre reclamații" items={reclamatiiFaq} />
     </main>
   );
 }

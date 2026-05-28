@@ -28,8 +28,10 @@ Disallow: /login
 Disallow: /register
 Disallow: /forgot-password
 
-# Static assets that don't need indexing
-Disallow: /_next/static/
+# Allow Next.js static assets (JS/CSS/fonts) so Googlebot can render pages.
+# Blocking /_next/static/ prevents proper rendering and hurts indexing.
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /*.json$
 
 # Exclude dynamically generated images from indexing as pages
@@ -37,11 +39,13 @@ Disallow: /*opengraph-image*
 Disallow: /*icon.png*
 Disallow: /*apple-icon.png*
 
-# Exclude URL parameters and specific file types that don't need indexing
+# Exclude URL parameters that don't need indexing (duplicate content)
 Disallow: /*?serviciu=
 Disallow: /*?download=
-Disallow: /*.php$
+Disallow: /*?role=
 Disallow: /*.ico$
+# Note: /index.php and other legacy .php URLs are handled via 301 redirects
+# in next.config.ts, so we do NOT block them here (Google must follow the redirect).
 
 # Block AI training crawlers from private content
 User-agent: GPTBot

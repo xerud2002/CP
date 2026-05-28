@@ -2,6 +2,16 @@ import Link from 'next/link';
 import { serviceTypes } from '@/lib/constants';
 import { ServiceIcon } from '@/components/icons/ServiceIcons';
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const serviciiFaq = [
+  { q: 'Ce tipuri de transport oferă platforma?', a: 'Acoperim 9 tipuri de servicii: colete și pachete, plicuri și documente, transport persoane, mobilă și mutări, electronice, animale de companie, platformă auto, tractări și paleți/grupaj comercial.' },
+  { q: 'Pot trimite produse fragile sau valoroase?', a: 'Da. Pentru bunuri fragile (electronice, artă, sticlărie) recomandăm transportatori cu badge "Asigurare extinsă". Pentru valori mari, declară valoarea în avans pentru asigurare CMR specifică.' },
+  { q: 'Cum se transportă animalele de companie?', a: 'Doar prin transportatori cu autorizație ANSVSA și vehicule adaptate. Necesar: pașaport european pentru animale, vaccin antirabic valabil și cip electronic.' },
+  { q: 'Oferiți transport refrigerat?', a: 'Da, avem transportatori cu vehicule frigorifice pentru produse alimentare, medicamente și flori. Costul este +30-50% față de transport standard.' },
+  { q: 'Pot transporta o mașină cu platforma?', a: 'Da. Serviciul "Platformă auto" acoperă transport autoturisme cu camion-platformă specializat între România și toată Europa.' },
+];
 
 export const metadata: Metadata = {
   title: 'Servicii Transport | Curierul Perfect',
@@ -15,6 +25,7 @@ export const metadata: Metadata = {
 export default function ServiciiPage() {
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Servicii' }]} />
       {/* Hero Section */}
       <section className="py-8 sm:py-12 lg:py-16 xl:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -127,6 +138,8 @@ export default function ServiciiPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection title="Întrebări despre serviciile noastre" items={serviciiFaq} />
     </main>
   );
 }

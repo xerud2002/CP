@@ -1,8 +1,20 @@
 import Link from 'next/link';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const howItWorksFaq = [
+  { q: 'Trebuie să plătesc ca să postez o comandă?', a: 'Nu. Platforma este 100% gratuită pentru clienți. Nu percepem niciun comision sau taxă de listare - plătești doar prețul negociat direct cu transportatorul.' },
+  { q: 'Cât timp durează să primesc oferte?', a: 'Pe rutele populare (România-Germania, UK, Italia, Spania) primele oferte vin în 2-6 ore. Pe rutele mai puțin frecvente poate dura 12-48 ore.' },
+  { q: 'Pot anula o comandă după ce am acceptat un curier?', a: 'Înainte de ridicarea coletului poți discuta direct cu transportatorul pentru anulare sau modificare. După ridicare, anularea nu mai este posibilă.' },
+  { q: 'Cum aleg cel mai bun curier?', a: 'Compari ofertele după preț, rating, număr de comenzi finalizate, timp estimat de livrare și recenziile de la alți clienți. Toate aceste informații sunt vizibile în fiecare ofertă.' },
+  { q: 'Sunt verificate documentele curierilor?', a: 'Da. Fiecare curier trece prin verificare în 4 etape: identitate (CI/pașaport), vehicul (RCA, ITP), licențe ARR și asigurare CMR. Documentele sunt verificate manual de echipa noastră.' },
+  { q: 'Ce fac dacă am o problemă cu transportul?', a: 'Comunici mai întâi direct cu transportatorul prin chat. Dacă nu se rezolvă în 24 ore, escaladezi la Suport prin pagina Reclamații. Cazurile grave sunt investigate în 48 ore.' },
+];
 
 export default function CumFunctioneazaPage() {
   return (
     <main className="min-h-screen bg-slate-900">
+      <Breadcrumbs items={[{ name: 'Cum funcționează' }]} />
       {/* Hero */}
       <section className="relative py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
@@ -233,6 +245,11 @@ export default function CumFunctioneazaPage() {
           </Link>
         </div>
       </section>
+
+      <FAQSection
+        title="Întrebări despre cum funcționează"
+        items={howItWorksFaq}
+      />
     </main>
   );
 }

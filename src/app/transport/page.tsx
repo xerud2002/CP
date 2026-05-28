@@ -2,6 +2,16 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { ServiceIcon } from '@/components/icons/ServiceIcons';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import FAQSection from '@/components/seo/FAQSection';
+
+const transportFaq = [
+  { q: 'Câte țări europene acoperă platforma?', a: 'Acoperim 20 de țări din Europa: Germania, Italia, Spania, Franța, UK (Anglia, Scoția, Țara Galilor, Irlanda de Nord), Austria, Belgia, Olanda, Portugalia, Grecia, Irlanda, Moldova, Suedia, Norvegia, Danemarca și Finlanda.' },
+  { q: 'Cât durează transportul între România și Europa?', a: 'Variază după destinație: Germania și Austria 2-3 zile, Italia și Franța 3-4 zile, Spania și Portugalia 4-5 zile, UK 5-7 zile (incl. vamă), țările nordice 5-7 zile.' },
+  { q: 'Sunt necesare taxe vamale pentru UK?', a: 'Da, post-Brexit. Pentru UK plătești TVA și taxe vamale conform valorii declarate. Transportatorii noștri oferă ghidare și întocmesc documentația vamală.' },
+  { q: 'Pe ce rute găsesc cele mai multe oferte?', a: 'Rutele cele mai active sunt România-Germania, România-Italia, România-Spania și România-UK, unde transportatorii fac curse săptămânale regulate.' },
+  { q: 'Cum verificați transportatorii internaționali?', a: 'Verificare în 4 etape: identitate, vehicul (RCA, ITP), licență ARR pentru transport internațional și asigurare CMR obligatorie.' },
+];
 
 export const metadata: Metadata = {
   title: 'Transport Europa ✓ România-Germania, Italia, Spania | Curieri Verificați',
@@ -83,6 +93,7 @@ export default function TransportPage() {
 
   return (
     <div className="min-h-screen bg-slate-950">
+      <Breadcrumbs items={[{ name: 'Transport Europa' }]} />
       {/* Hero */}
       <section className="relative bg-gradient-to-b from-slate-900 to-slate-950 py-16 sm:py-24">
         <div className="absolute inset-0 bg-[url('/img/grid.svg')] opacity-5" />
@@ -318,6 +329,8 @@ export default function TransportPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection title="Întrebări despre transport România-Europa" items={transportFaq} />
     </div>
   );
 }

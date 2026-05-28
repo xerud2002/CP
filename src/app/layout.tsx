@@ -95,6 +95,17 @@ export const metadata: Metadata = {
     },
   },
   category: "transport",
+  // Geo meta tags for local/geo SEO
+  other: {
+    'geo.region': 'RO',
+    'geo.placename': 'România',
+    'geo.position': '45.9432;24.9668',
+    ICBM: '45.9432, 24.9668',
+    'DC.language': 'ro',
+    rating: 'general',
+    distribution: 'global',
+    'revisit-after': '7 days',
+  },
   manifest: '/manifest.json',
   icons: {
     icon: [
@@ -172,6 +183,57 @@ const organizationSchema = {
   },
 };
 
+// LocalBusiness schema for geo/local SEO - shows in Google Maps and local pack
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://curierulperfect.com/#localbusiness',
+  name: 'Curierul Perfect',
+  image: 'https://curierulperfect.com/icon.png',
+  url: 'https://curierulperfect.com',
+  telephone: '',
+  priceRange: '€€',
+  description: 'Platformă curierat și transport România-Europa: colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări.',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'RO',
+    addressRegion: 'România',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 45.9432,
+    longitude: 24.9668,
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Romania' },
+    { '@type': 'Country', name: 'Germany' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'Italy' },
+    { '@type': 'Country', name: 'Spain' },
+    { '@type': 'Country', name: 'France' },
+    { '@type': 'Country', name: 'Austria' },
+    { '@type': 'Country', name: 'Belgium' },
+    { '@type': 'Country', name: 'Netherlands' },
+    { '@type': 'Country', name: 'Ireland' },
+    { '@type': 'Country', name: 'Portugal' },
+    { '@type': 'Country', name: 'Greece' },
+    { '@type': 'Country', name: 'Moldova' },
+    { '@type': 'Country', name: 'Sweden' },
+    { '@type': 'Country', name: 'Norway' },
+    { '@type': 'Country', name: 'Denmark' },
+    { '@type': 'Country', name: 'Finland' },
+  ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  sameAs: [
+    'https://www.facebook.com/curierulperfect',
+  ],
+};
+
 const webSiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -214,6 +276,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
