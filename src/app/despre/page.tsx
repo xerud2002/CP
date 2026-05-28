@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
@@ -9,10 +9,10 @@ export default function DesprePage() {
     <main className="min-h-screen bg-slate-900">
       <Breadcrumbs items={[{ name: 'Despre noi' }]} />
       {/* Hero Section */}
-      <section className="relative py-12 sm:py-16 lg:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
+      <section className="relative py-12 sm:py-16 lg:py-20 px-4 bg-linear-to-b from-slate-800 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
-            <span className="bg-gradient-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Despre</span> <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-[length:200%_auto] [filter:drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">Curierul Perfect</span>
+            <span className="bg-linear-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Despre</span> <span className="bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">Curierul Perfect</span>
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto">
             Conectăm clienții cu transportatori de încredere pentru servicii complete de transport în România și Europa.
@@ -147,21 +147,21 @@ export default function DesprePage() {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link href="/comanda" className="relative group/btn inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 min-h-12 text-sm sm:text-base rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
               {/* Gradient background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 transition-transform group-hover/btn:scale-110"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 transition-transform group-hover/btn:scale-110"></div>
               {/* Shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
               {/* Glow effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
+              <div className="absolute -inset-1 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
               {/* Content */}
               <span className="relative z-10 text-white">Plasează o comandă</span>
             </Link>
             <Link href="/register?role=curier" className="relative group/btn inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 min-h-12 text-sm sm:text-base rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
               {/* Gradient emerald background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 transition-transform group-hover/btn:scale-110"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-emerald-500 via-teal-500 to-green-500 transition-transform group-hover/btn:scale-110"></div>
               {/* Shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
               {/* Glow effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
+              <div className="absolute -inset-1 bg-linear-to-r from-emerald-500 via-teal-500 to-green-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
               {/* Content */}
               <span className="relative z-10 text-white">Devino Partener</span>
             </Link>
@@ -179,6 +179,37 @@ export default function DesprePage() {
           { q: 'De ce platforma este gratuită pentru clienți?', a: 'Modelul nostru se bazează pe construirea unei comunități mari de utilizatori. Clienții folosesc platforma gratuit, iar transportatorii plătesc un abonament opțional pentru funcionalități avansate.' },
         ]}
       />
+
+      {/* SEO content */}
+      <section className="py-12 sm:py-16 px-4 bg-slate-800/30">
+        <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Cine suntem și de ce am creat Curierul Perfect</h2>
+          <p>
+            Curierul Perfect este o platformă românească modernă, dedicată conectării directe între clienți care au nevoie de servicii de transport și transportatori profesioniști verificați care operează în România și Europa. Am pornit la drum cu o misiune clară: să eliminăm haosul și nesiguranța din procesul de găsire a unui transportator de încredere, fie că vorbim despre trimiterea unui colet familiei din diaspora, mutarea într-o nouă locuință, transportul unui autoturism între țări sau călătoria personală cu un microbuz confortabil. Înainte de Curierul Perfect, milioane de români căutau ore întregi pe grupuri de Facebook, sunau zeci de transportatori și se mulțumeau adesea cu prețuri opace și servicii nesigure. Noi am construit alternativa profesionistă pe care comunitatea o aștepta.
+          </p>
+          <p>
+            Echipa noastră este formată din antreprenori români cu experiență combinată de peste 20 de ani în transport, logistică și tehnologie. Cunoaștem din interior provocările pe care le întâmpină atât clienții (lipsa de transparență a prețurilor, dificultatea de a verifica reputația unui transportator, comunicarea ineficientă), cât și transportatorii independenți (dificultatea de a găsi clienți constant, costurile mari de marketing, lipsa unei platforme dedicate). Curierul Perfect rezolvă ambele probleme prin tehnologie, transparență și o comunitate activă de utilizatori care își partajează experiențele prin recenzii verificate.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Ce ne diferențiază pe piața de transport</h2>
+          <p>
+            Spre deosebire de companiile tradiționale de curierat sau de grupurile informale de Facebook, Curierul Perfect oferă o experiență completă, sigură și transparentă. Verificăm fiecare transportator în 4 etape riguroase: documente de identitate (CI sau pașaport), documente vehicul (RCA, ITP, certificat de înmatriculare), licențe transport (ARR pentru transport național, copie conformă pentru internațional) și asigurări specifice (CMR pentru marfă internațională, RCA Europe pentru toate țările tranzitate). Toate documentele sunt validate manual de echipa noastră înainte ca un transportator să poată activa contul și primi cereri. Acest proces poate dura câteva zile, dar garantează că fiecare ofertă pe care o primești vine de la un profesionist real, nu de la un intermediar oportunist.
+          </p>
+          <p>
+            Sistemul nostru de recenzii este verificat și nu poate fi manipulat: doar clienții care au finalizat un transport pot lăsa o recenzie, iar fiecare recenzie este vizibilă public împreună cu istoricul transportatorului. Comunicarea între client și transportator se face direct prin platformă, fără intermediari care iau comisioane sau alterează informațiile. Prețurile sunt 100% transparente: vezi exact cât oferă fiecare transportator, fără taxe ascunse, fără surprize la final. Mai mult, platforma este complet gratuită pentru clienți - nu plătești nimic pentru a posta o cerere sau a primi oferte. Transportatorii plătesc un abonament opțional pentru funcționalități avansate, dar tu beneficiezi de toate avantajele fără costuri.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Acoperire geografică și servicii complete</h2>
+          <p>
+            Curierul Perfect operează pe 20 de țări din Europa, acoperind toate principalele rute pentru diaspora românească: Germania (peste 850.000 români), Italia (peste 1 milion), Spania (peste 670.000), Marea Britanie (peste 400.000), Franța, Belgia, Olanda, Austria, Portugalia, Grecia, Irlanda, Moldova, plus țările nordice (Danemarca, Suedia, Norvegia, Finlanda) și Marea Britanie cu toate componentele sale (Anglia, Scoția, Țara Galilor, Irlanda de Nord). Pentru fiecare rută, dispunem de zeci sau sute de transportatori activi care fac curse regulate, ceea ce garantează disponibilitate excelentă și prețuri competitive prin concurență sănătoasă.
+          </p>
+          <p>
+            Tipurile de servicii disponibile sunt diversificate pentru a acoperi toate nevoile: transport colete (de la plicuri și documente importante până la cutii mari și pachete grele), transport mobilă (mutări complete cu echipe specializate), transport persoane (microbuze moderne pentru călătorii confortabile), transport autoturisme (pe platformă specializată cu asigurare full), transport electronice (cu protecție specială anti-zguduire), transport animale de companie (cu respectarea tuturor reglementărilor sanitar-veterinare europene), tractări auto pentru situații de urgență, plus transport paleți pentru afaceri și transport marfă comercială. Indiferent de ce ai nevoie să transporți, este foarte probabil să găsești pe Curierul Perfect un specialist potrivit pentru cererea ta.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Comunitatea noastră și planurile de viitor</h2>
+          <p>
+            În spatele platformei se află o comunitate vie de zeci de mii de utilizatori - clienți români din țară și diaspora, plus transportatori profesioniști care operează zilnic pe rutele europene. Această comunitate crește în fiecare zi prin recomandări organice de la utilizatori mulțumiți și prin investiția noastră constantă în calitatea serviciilor. Echipa de suport Curierul Perfect este disponibilă zilnic prin telefon, email și chat pentru a răspunde la orice întrebare, a rezolva eventuale neînțelegeri sau a oferi consiliere pentru transporturi complexe. Pentru viitor planificăm extinderea pe noi rute (Polonia, Cehia, Slovacia, Ungaria), adăugarea de servicii noi (storage temporar, vămuire asistată, asigurări dedicate prin platformă), plus dezvoltarea aplicației mobile native pentru o experiență încă mai fluentă. Ne propunem să devenim platforma de referință pentru transport în spațiul european, păstrând în același timp valorile care ne-au definit de la început: încredere, transparență, comunicare directă și sprijin pentru comunitatea românească.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

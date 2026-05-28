@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 
@@ -16,10 +16,10 @@ export default function CumFunctioneazaPage() {
     <main className="min-h-screen bg-slate-900">
       <Breadcrumbs items={[{ name: 'Cum funcționează' }]} />
       {/* Hero */}
-      <section className="relative py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
+      <section className="relative py-20 px-4 bg-linear-to-b from-slate-800 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Cum funcționează</span> <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-[length:200%_auto] [filter:drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">Curierul Perfect</span>?
+            <span className="bg-linear-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Cum funcționează</span> <span className="bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">Curierul Perfect</span>?
           </h1>
           <p className="text-xl text-gray-300">
             Un proces simplu în 5 pași pentru transport sigur și rapid în toată Europa
@@ -85,7 +85,7 @@ export default function CumFunctioneazaPage() {
             <div key={idx} className="relative mb-12 last:mb-0">
               {/* Connector line */}
               {idx < 4 && (
-                <div className="absolute left-10 top-24 w-0.5 h-12 bg-gradient-to-b from-white/20 to-transparent hidden md:block" />
+                <div className="absolute left-10 top-24 w-0.5 h-12 bg-linear-to-b from-white/20 to-transparent hidden md:block" />
               )}
               
               <div className="flex flex-col md:flex-row gap-6 items-start">
@@ -96,7 +96,7 @@ export default function CumFunctioneazaPage() {
                       {item.icon}
                     </svg>
                   </div>
-                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-xs font-bold">
+                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-linear-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-xs font-bold">
                     {item.step}
                   </div>
                 </div>
@@ -161,11 +161,11 @@ export default function CumFunctioneazaPage() {
           <div className="mt-8 text-center">
             <Link href="/register?role=curier" className="relative group/btn inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
               {/* Gradient emerald background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 transition-transform group-hover/btn:scale-110"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-emerald-500 via-teal-500 to-green-500 transition-transform group-hover/btn:scale-110"></div>
               {/* Shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
               {/* Glow effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
+              <div className="absolute -inset-1 bg-linear-to-r from-emerald-500 via-teal-500 to-green-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
               {/* Content */}
               <span className="relative z-10 text-white">Devino Partener Curier</span>
               <svg className="w-5 h-5 relative z-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -224,7 +224,7 @@ export default function CumFunctioneazaPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-4 bg-gradient-to-br from-orange-500/10 to-orange-600/5">
+      <section className="py-16 px-4 bg-linear-to-br from-orange-500/10 to-orange-600/5">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-6">Simplu, Rapid, Sigur</h2>
           <p className="text-gray-300 mb-8 text-lg">
@@ -232,11 +232,11 @@ export default function CumFunctioneazaPage() {
           </p>
           <Link href="/comanda" className="relative group/btn inline-flex items-center justify-center gap-3 px-10 py-4 text-lg rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
             {/* Gradient background */}
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 transition-transform group-hover/btn:scale-110"></div>
+            <div className="absolute inset-0 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 transition-transform group-hover/btn:scale-110"></div>
             {/* Shine effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
             {/* Glow effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
+            <div className="absolute -inset-1 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
             {/* Content */}
             <span className="relative z-10 text-white">Plasează prima comandă</span>
             <svg className="w-6 h-6 relative z-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -250,6 +250,33 @@ export default function CumFunctioneazaPage() {
         title="Întrebări despre cum funcționează"
         items={howItWorksFaq}
       />
+
+      {/* SEO content */}
+      <section className="py-12 sm:py-16 px-4 bg-slate-800/30">
+        <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum funcționează Curierul Perfect, pas cu pas</h2>
+          <p>
+            Procesul de comandă pe Curierul Perfect este conceput pentru a fi cât mai simplu și transparent posibil. Totul începe atunci când completezi formularul nostru online de cerere, care durează doar 2-3 minute. Selectezi tipul de serviciu (transport colete, mobilă, persoane, autoturism, animale de companie, electronice sau marfă comercială), introduci adresele de ridicare și livrare cu codul poștal corect pentru rute exacte, alegi data dorită și adaugi detalii relevante: dimensiunile aproximative, greutatea estimată, instrucțiuni speciale pentru manipulare, eventuale fragilități. Poți încărca și fotografii ale bunurilor pentru a oferi transportatorilor o imagine clară. Toate aceste informații ajută transportatorii să îți facă oferte realiste și să planifice transportul corect din primul moment.
+          </p>
+          <p>
+            După ce ai trimis cererea, aceasta devine vizibilă în câteva minute pentru toți transportatorii verificați care operează pe ruta și serviciul respectiv. Începi să primești oferte în câteva ore (uneori chiar minute, pentru rutele foarte populare), iar fiecare ofertă include preț detaliat, timp estimat de livrare, profilul transportatorului cu rating-ul mediu și recenzii de la clienți anteriori, plus tipul de vehicul utilizat. Poți compara toate ofertele într-un dashboard unic și ordonat, fără să trebuiască să cauți pe grupuri de Facebook sau să suni zeci de numere. Sistemul nostru afișează clar diferențele dintre transportatori, ajutându-te să iei o decizie informată bazată pe raportul calitate-preț, nu doar pe cel mai mic preț.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Comunicarea directă și finalizarea transportului</h2>
+          <p>
+            Odată ce ai ales transportatorul, comunicarea se face direct prin sistemul integrat de mesagerie al platformei. Aici discuti toate detaliile finale: ora exactă de ridicare, eventuale instrucțiuni de acces (cod poartă, persoană de contact la destinație), modalitatea de plată preferată (cash la ridicare, cash la livrare, transfer bancar, card prin POS mobil), opțiuni de ambalare suplimentare. Nu există intermediari care să distorsioneze informațiile sau să ia comisioane ascunse. Toate mesajele sunt salvate în istoricul tău și pot fi consultate oricând. Pentru siguranță suplimentară, sistemul nostru detectează automat încercări de plată în afara platformei sau cereri suspecte și te avertizează.
+          </p>
+          <p>
+            Pe parcursul transportului primești actualizări regulate prin SMS, email sau notificări push (dacă folosești aplicația). Transportatorul te anunță când a plecat, când a ajuns la jumătatea drumului, când estimează sosirea la destinație. Pentru transport persoane, microbuzele moderne au sisteme GPS de tracking în timp real pe care le poți urmări direct din contul tău. La destinație, transportatorul confirmă livrarea cu fotografii sau semnătura destinatarului, iar tu primești notificarea finală. După finalizare, ai la dispoziție 14 zile pentru a lăsa o recenzie publică pentru transportator. Recenziile tale ajută alți clienți să facă alegeri informate și consolidează reputația transportatorilor profesioniști.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Siguranță, asigurări și ce să faci în cazul unor probleme</h2>
+          <p>
+            Siguranța bunurilor și a pasagerilor este prioritatea absolută a platformei Curierul Perfect. Toți transportatorii verificați dețin asigurări complete: CMR pentru transport marfă internațional (acoperă pierderi, daune și întârzieri), RCA Europe pentru toate țările tranzitate, Casco pentru vehiculele utilizate, plus asigurări de răspundere civilă pentru pasageri în cazul transportului de persoane. Pentru bunuri cu valoare deosebită (electronice scumpe, bijuterii, opere de artă, documente importante), recomandăm asigurare suplimentară la valoarea declarată, disponibilă direct prin transportator sau prin compania de asigurări parteneră. Procesul de despăgubire este simplu și transparent: documentezi prejudiciul prin fotografii și raport, transportatorul confirmă incidentul, iar compania de asigurări procesează rapid claim-ul cu sprijinul echipei noastre de suport.
+          </p>
+          <p>
+            În cazul unor neînțelegeri sau probleme, echipa de suport Curierul Perfect mediază între părți pentru a găsi o soluție corectă. Avem o procedură clară de rezolvare a litigiilor care include analiza istoricului de mesaje, fotografii înainte și după transport, mărturii ale părților implicate. Pentru transportatori care încalcă regulile platformei (prețuri inflate la final, lipsă de profesionalism, comportament nepotrivit), aplicăm sancțiuni care merg de la avertismente publice până la excluderea permanentă din platformă. Pentru clienți care prejudiciază transportatorii (refuzul plății, fals, comportament agresiv), avem proceduri similare. Această abordare bilaterală menține calitatea ridicată a comunității Curierul Perfect și face din platforma noastră alegerea de încredere pentru transport în România și Europa.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

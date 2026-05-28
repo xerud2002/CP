@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { serviceTypes } from '@/lib/constants';
@@ -57,7 +57,7 @@ export default function PreturiPage() {
       {/* Hero Section */}
       <section className="relative py-16 sm:py-20 lg:py-28 px-4 overflow-hidden">
         {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-slate-900 to-purple-500/10" />
+        <div className="absolute inset-0 bg-linear-to-br from-orange-500/10 via-slate-900 to-purple-500/10" />
         <div className="absolute top-20 left-10 w-72 h-72 bg-orange-500/20 rounded-full blur-3xl" />
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
         
@@ -72,7 +72,7 @@ export default function PreturiPage() {
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
             Prețuri stabilite de
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">piață, nu de noi</span>
+            <span className="block text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-500">piață, nu de noi</span>
           </h1>
           
           <p className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
@@ -103,10 +103,10 @@ export default function PreturiPage() {
               <div key={idx} className="relative group">
                 {/* Connector line */}
                 {idx < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-orange-500/50 to-transparent z-0" />
+                  <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-linear-to-r from-orange-500/50 to-transparent z-0" />
                 )}
                 <div className="card p-6 text-center hover:border-orange-500/40 transition-all duration-300 relative z-10">
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/30">
+                  <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-linear-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/30">
                     {item.icon}
                   </div>
                   <div className="text-xs font-bold text-orange-400 mb-2">PASUL {item.step}</div>
@@ -158,7 +158,7 @@ export default function PreturiPage() {
       </section>
 
       {/* Benefits grid */}
-      <section className="py-16 sm:py-20 px-4 bg-gradient-to-b from-slate-800/50 to-slate-900">
+      <section className="py-16 sm:py-20 px-4 bg-linear-to-b from-slate-800/50 to-slate-900">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">De ce Curierul Perfect?</h2>
@@ -230,7 +230,7 @@ export default function PreturiPage() {
 
       {/* CTA Section */}
       <section className="py-16 sm:py-20 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-transparent to-amber-500/10" />
+        <div className="absolute inset-0 bg-linear-to-r from-orange-500/10 via-transparent to-amber-500/10" />
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Gata să primești oferte?</h2>
           <p className="text-lg text-gray-300 mb-8 max-w-xl mx-auto">
@@ -248,6 +248,33 @@ export default function PreturiPage() {
       </section>
 
       <FAQSection title="Întrebări despre prețuri" items={preturiFaq} />
+
+      {/* SEO content */}
+      <section className="py-12 sm:py-16 px-4 bg-slate-800/30">
+        <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum se formează prețurile pentru transport pe Curierul Perfect</h2>
+          <p>
+            Una dintre cele mai mari avantaje ale platformei Curierul Perfect este transparența totală a prețurilor. Spre deosebire de companiile tradiționale de curierat care impun tarife fixe deseori prea mari pentru segmentul de transport personal, modelul nostru de marketplace permite o concurență sănătoasă între transportatori. Aceasta se traduce în prețuri competitive pentru clienți și venituri corecte pentru transportatorii profesioniști. Fiecare transportator își stabilește propriul preț în funcție de mai mulți factori: distanța rutei, tipul serviciului, dimensiunile și greutatea bunurilor, perioada anului (perioadele aglomerate au prețuri ușor mai mari), tipul vehiculului necesar și nivelul de specializare cerut. Tu vezi ofertele complete, le compari și alegi în funcție de raportul calitate-preț care ți se potrivește.
+          </p>
+          <p>
+            Prețurile pe Curierul Perfect sunt în medie cu 30-50% mai mici decât tarifele companiilor internaționale de curierat pentru rute similare. Spre exemplu, un colet standard de 10 kg pe ruta România-Germania costă tipic 35-60 RON pe platforma noastră, în timp ce o companie internațională poate cere 80-150 RON pentru același traseu. Pentru transport mobilă, diferențele sunt și mai mari: o mutare completă de apartament cu 1-2 camere România-Italia poate ajunge la 1500-2500 RON pe platforma noastră, comparativ cu 4000-6000 RON la firme specializate. Pentru transport persoane, prețurile noastre sunt comparabile cu autocarele tradiționale dar oferă confort și flexibilitate superioare (preluare de la adresă, mai puține opriri, microbuze mai mici și mai rapide).
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Factori care influențează prețul final și economii posibile</h2>
+          <p>
+            Mai mulți factori pot influența prețul final al transportului tău. Distanța este factorul principal: cu cât ruta este mai lungă, cu atât prețul crește, dar nu liniar - prețul pe km scade pentru distanțe mari. Greutatea și dimensiunile bunurilor sunt important: un colet de 5 kg costă semnificativ mai puțin decât unul de 50 kg, iar mobila voluminoasă necesită vehicule mai mari. Sezonalitatea joacă un rol important: vara (vacanțe), Crăciunul, începutul anului școlar (septembrie) sunt perioade aglomerate cu prețuri ușor crescute datorită cererii mari. Pentru cele mai bune prețuri, planifică transportul în perioade mai calme (februarie-aprilie, octombrie-noiembrie) și cu cel puțin 7-10 zile înainte. Tipul serviciului contează: transport standard este mai ieftin decât transport rapid sau urgent.
+          </p>
+          <p>
+            Există mai multe modalități să economisești pe Curierul Perfect. Combinarea mai multor colete sau bunuri în același transport este cea mai eficientă cale: dacă mai multe persoane din zona ta trimit pachete în aceeași destinație, transportatorii pot combina cererile pentru prețuri reduse. Pentru transport recurent (lunar, trimestrial), poți negocia tarife preferențiale direct cu transportatorii care apreciază clienții fideli. Postarea cererii cu mai multe zile înainte permite transportatorilor să planifice eficient și să ofere prețuri mai bune. Acceptarea unei flexibilități în dată (de exemplu, oricare zi dintr-o săptămână) deschide ușa pentru oferte mai bune. Și nu uita - platforma este 100% gratuită pentru clienți, nu plătești nicio taxă de utilizare sau comision la finalizarea transportului.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Modalități de plată și siguranța tranzacțiilor</h2>
+          <p>
+            Pe Curierul Perfect, modalitatea de plată se stabilește direct între tine și transportator în funcție de preferințele ambelor părți. Cele mai frecvente opțiuni sunt: plata cash la ridicarea bunurilor (popular pentru sume mici și transport intern), plata cash la livrare (cea mai sigură pentru clienți, deoarece confirmi primirea înainte de plată), transfer bancar (recomandat pentru sume mari și transport internațional), plata cu card prin POS mobil pentru transportatorii care au această facilitate, plată parțială la ridicare și restul la livrare pentru transporturi complexe. Pentru siguranța ta, recomandăm să eviți plățile integrale în avans pentru transportatori cu care nu ai mai colaborat și să soliciți întotdeauna chitanță sau bon fiscal pentru orice sumă plătită.
+          </p>
+          <p>
+            Toate prețurile afișate pe platformă sunt finale, fără TVA ascuns sau taxe suplimentare neaștepate. Transportatorii sunt obligați să respecte prețul ofertat - orice modificare de preț pe parcurs trebuie justificată clar (schimbare de rută cerută de client, bunuri suplimentare adăugate, instrucțiuni neclare la cerere). În cazul în care un transportator încearcă să crească prețul nejustificat la final, raportează imediat situația echipei de suport - aplicăm sancțiuni stricte pentru astfel de comportamente. Pentru transparență totală, recomandăm să confirmi prețul în mesajele de pe platformă înainte de transport, astfel încât să ai dovada scrisă a acordului. Această abordare a făcut din Curierul Perfect platforma cu cel mai mare nivel de satisfacție a clienților din segmentul de transport personal în România.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

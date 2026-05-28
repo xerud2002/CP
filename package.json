@@ -11,24 +11,25 @@
     "lighthouse:mobile": "npm run build && npm run start & timeout /t 5 && lighthouse http://localhost:3000 --view --preset=mobile --chrome-flags=\"--headless\" && taskkill /IM node.exe /F"
   },
   "dependencies": {
-    "@types/nodemailer": "^7.0.4",
+    "@types/nodemailer": "^7.0.11",
+    "baseline-browser-mapping": "^2.10.32",
     "critters": "^0.0.23",
-    "firebase": "^11.1.0",
-    "next": "^16.0.10",
-    "nodemailer": "^7.0.12",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "sonner": "^1.7.1"
+    "firebase": "^11.10.0",
+    "next": "^16.2.6",
+    "nodemailer": "^7.0.13",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "sonner": "^1.7.4"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.3",
-    "@tailwindcss/postcss": "^4.0.0",
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.0.6",
+    "@eslint/eslintrc": "^3.3.5",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^22.19.19",
+    "@types/react": "^19.2.15",
     "@types/react-dom": "^19.0.2",
-    "eslint": "^9.17.0",
+    "eslint": "^9.39.4",
     "eslint-config-next": "15.1.3",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.2"
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.9.3"
   }
 }

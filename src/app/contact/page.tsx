@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { showSuccess, showError } from '@/lib/toast';
@@ -54,9 +54,9 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-slate-900">
       <Breadcrumbs items={[{ name: 'Contact' }]} />
-      <section className="py-12 sm:py-16 lg:py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
+      <section className="py-12 sm:py-16 lg:py-20 px-4 bg-linear-to-b from-slate-800 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-[length:200%_auto] [filter:drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">
             Contactează-ne
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-gray-300 max-w-lg mx-auto">
@@ -138,11 +138,11 @@ export default function ContactPage() {
                 className="relative group/btn w-full py-3 min-h-12 text-sm sm:text-base rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
               >
                 {/* Gradient background */}
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 transition-transform group-hover/btn:scale-110"></div>
+                <div className="absolute inset-0 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 transition-transform group-hover/btn:scale-110"></div>
                 {/* Shine effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
+                <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-1000"></div>
                 {/* Glow effect */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
+                <div className="absolute -inset-1 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
                 {/* Content */}
                 <span className="relative z-10 text-white">{loading ? 'Se trimite...' : 'Trimite mesajul'}</span>
               </button>
@@ -198,7 +198,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="card p-4 sm:p-6 bg-gradient-to-br from-orange-500/10 to-purple-500/10 border-orange-500/20">
+            <div className="card p-4 sm:p-6 bg-linear-to-br from-orange-500/10 to-purple-500/10 border-orange-500/20">
               <h3 className="font-bold text-white text-sm sm:text-base mb-3">Social Media</h3>
               <div className="flex gap-2 sm:gap-3">
                 <a href="https://www.facebook.com/profile.php?id=61571831621426" target="_blank" rel="noopener noreferrer" className="p-2.5 sm:p-3 bg-white/5 hover:bg-white/10 rounded-lg transition min-w-11 min-h-11 flex items-center justify-center" aria-label="Facebook">
@@ -216,6 +216,33 @@ export default function ContactPage() {
         title="Întrebări frecvente despre contact"
         items={contactFaq}
       />
+
+      {/* SEO content */}
+      <section className="py-12 sm:py-16 px-4 bg-slate-800/30">
+        <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum te putem ajuta pe Curierul Perfect</h2>
+          <p>
+            Echipa de suport Curierul Perfect este disponibilă zilnic pentru a răspunde la orice întrebare ai despre serviciile noastre, modul de utilizare a platformei sau aspecte specifice ale transporturilor. Indiferent dacă ești la prima ta comandă și vrei să înțelegi cum funcționează procesul, ai întrebări tehnice despre cont sau platformă, întâmpini dificultăți în comunicarea cu un transportator sau ai nevoie de consiliere pentru un transport complex (mobilă fragilă, animale de companie cu cerințe speciale, marfă comercială cu documentație vamală), suntem aici să te ajutăm. Răspundem în general în câteva ore în timpul programului de lucru, iar pentru situații urgente avem și suport telefonic și WhatsApp pentru răspuns rapid.
+          </p>
+          <p>
+            Pentru clienții români din diaspora care folosesc platforma pentru trimitere de pachete acasă sau transport de bunuri spre România, suportul nostru funcționează în limba română, eliminând orice barieră lingvistică. Înțelegem provocările specifice ale comunității românești din străinătate (fusuri orare diferite, dificultatea de a verifica transportatorii la distanță, nevoia de informații clare despre prețuri și termene) și ne adaptăm comunicarea pentru a oferi sprijin eficient. Pentru românii din UK, suntem disponibili și prin WhatsApp pe numărul +44 7880 312 621, iar pentru cei din alte țări europene oferim email și formular de contact cu răspuns garantat în maxim 24 ore lucrătoare.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Suport pentru transportatori și parteneri</h2>
+          <p>
+            Pentru transportatorii profesioniști care doresc să se înscrie sau sunt deja parteneri Curierul Perfect, echipa noastră oferă suport dedicat pentru toate aspectele administrative și operaționale. Te ajutăm cu procesul de verificare a documentelor (CI/pașaport, RCA, ITP, licențe ARR, asigurări CMR), configurarea profilului de transportator pentru a atrage cei mai mulți clienți, optimizarea ofertelor pentru a câștiga mai multe curse, gestionarea recenziilor și răspunsuri la feedback-ul clienților, plus aspecte tehnice ale platformei (notificări, mesagerie, dashboard). Avem și echipă dedicată pentru contracte business și parteneriate strategice cu firme de transport mai mari care doresc să își digitalizeze operațiunile prin platforma noastră.
+          </p>
+          <p>
+            Pentru companii care doresc să integreze serviciile Curierul Perfect în propriile fluxuri de lucru (transport recurent pentru ecommerce, logistică pentru afaceri mici și mijlocii, mutări corporate, transport echipe), oferim soluții personalizate cu tarife preferențiale, dashboard dedicat și facturare lunară consolidată. Contactează-ne pentru detalii despre programele de parteneriat business și putem programa o demonstrație personalizată a platformei adaptată nevoilor specifice ale companiei tale. Pentru parteneriate de marketing, colaborări media sau oportunități de investiție, suntem deschiși la discuții cu organizații și persoane din ecosistemul transport, logistică și mobility care împărtășesc viziunea noastră.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Reclamații, propuneri și feedback</h2>
+          <p>
+            La Curierul Perfect, fiecare feedback este important pentru noi. Indiferent dacă ai o nemulțumire legată de un transport, o sugestie de îmbunătățire a platformei sau pur și simplu vrei să ne împărtășești experiența ta pozitivă, te rugăm să ne contactezi. Pentru reclamații oficiale legate de un transportator (preț modificat nejustificat, comportament neprofesional, bunuri deteriorate, întârzieri majore), folosește formularul nostru de reclamații disponibil în secțiunea dedicată din contul tău. Procedura noastră de rezolvare a reclamațiilor include analiza independentă a situației, contactul cu ambele părți pentru clarificări, propunere de mediere și, dacă este necesar, sancțiuni pentru transportator (avertismente publice, suspendare temporară, excluderea din platformă).
+          </p>
+          <p>
+            Pentru propuneri de funcționalități noi sau îmbunătățiri ale platformei, comunitatea noastră este unul dintre cele mai valoroase surse de inspirație. Multe dintre funcționalitățile actuale (sistem de tracking în timp real, asigurări suplimentare prin platformă, opțiuni de plată multiple, dashboard pentru companii) au fost adăugate ca răspuns direct la cererile utilizatorilor. Trimite-ne ideile tale prin email sau formularul de contact și echipa noastră de produs le evaluează atent. Pentru a fi conectat permanent cu novitățile, urmărește-ne pe rețelele sociale (Facebook, Instagram) unde anunțăm regulat funcționalități noi, oferte speciale și statistici interesante despre comunitatea Curierul Perfect. Mulțumim pentru încrederea acordată și ne bucurăm să fim partenerii tăi în transport pentru România și Europa.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
