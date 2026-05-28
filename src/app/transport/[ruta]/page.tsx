@@ -993,7 +993,27 @@ export default async function TransportRoutePage({ params }: { params: Promise<{
       <section className="py-12 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <p className="text-lg text-gray-300 leading-relaxed">
-            {data.intro}
+            {(() => {
+              const anchor = 'mutări rezidențiale complete cu manipulare profesională a mobilei';
+              if (ruta === 'romania-uk' && data.intro.includes(anchor)) {
+                const [before, after] = data.intro.split(anchor);
+                return (
+                  <>
+                    {before}
+                    <a
+                      href="https://movingcost.co.uk/"
+                      target="_blank"
+                      rel="noopener"
+                      className="text-orange-400 hover:text-orange-300 underline underline-offset-2"
+                    >
+                      {anchor}
+                    </a>
+                    {after}
+                  </>
+                );
+              }
+              return data.intro;
+            })()}
           </p>
           {data.extraContent && (
             <div className="mt-6 space-y-5 text-gray-300 leading-relaxed">
