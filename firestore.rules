@@ -13,6 +13,13 @@ service cloud.firestore {
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
     
+    // SEO articles - written only by the SEO engine (Admin SDK bypasses rules).
+    // List queries must filter published == true to pass this rule.
+    match /seoArticles/{slug} {
+      allow read: if resource.data.published == true;
+      allow write: if false;
+    }
+    
     // Users collection - base profiles with role
     match /users/{userId} {
       allow read: if isAuthenticated();
