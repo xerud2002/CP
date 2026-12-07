@@ -1,8 +1,11 @@
 import { MetadataRoute } from 'next';
 import { serviceTypes } from '@/lib/constants';
+import { getArticles } from '@/lib/articles';
 import { transportRoutes } from './transport/[ruta]/page';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://curierulperfect.com';
   const lastModified = new Date();
   
@@ -165,5 +168,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...mainPages, ...servicePages, ...routePages, ...staticPages, ...legalPages];
+  const articles = await getArticles();
+  const articlePages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/articole`,
+      lastModified: articles[0]?.publishedAt ? new Date(articles[0].publishedAt) : lastModified,
+      changeFrequency: 'daily',
+      priority: 0.7,
+    },
+    ...articles.map(article => ({
+      url: `${baseUrl}/articole/${article.slug}`,
+      lastModified: article.updatedAt ? new Date(article.updatedAt) : lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...mainPages, ...servicePages, ...routePages, ...staticPages, ...articlePages, ...legalPages];
 }

@@ -161,6 +161,11 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-5">Suport & Legal</h4>
             <ul className="space-y-3">
               <li>
+                <Link href="/articole" className="text-gray-300 hover:text-orange-400 transition-colors text-sm">
+                  Articole și ghiduri
+                </Link>
+              </li>
+              <li>
                 <Link href="/faq" className="text-gray-300 hover:text-orange-400 transition-colors text-sm">
                   Întrebări frecvente
                 </Link>
