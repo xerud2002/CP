@@ -928,10 +928,6 @@ export default async function TransportRoutePage({ params }: { params: Promise<{
         name: data.country,
       },
     ],
-    offers: {
-      '@type': 'AggregateOffer',
-      availability: 'https://schema.org/InStock',
-    },
   };
 
   const faqSchema = {

@@ -546,11 +546,10 @@ export default function ClientDashboard() {
       const courierNames: Record<string, string> = {};
       if (courierIds.size > 0) {
         const courierPromises = Array.from(courierIds).map(async (courierId) => {
-          const courierDoc = await getDoc(doc(db, 'profil_curier', courierId));
+          const courierDoc = await getDoc(doc(db, 'profil_curier_public', courierId));
           if (courierDoc.exists()) {
             const data = courierDoc.data();
-            // Priority: company name > personal name > fallback
-            courierNames[courierId] = data.denumire_firma || data.nume || 'Curier Transport';
+            courierNames[courierId] = data.firma || 'Curier Transport';
           }
         });
         await Promise.all(courierPromises);

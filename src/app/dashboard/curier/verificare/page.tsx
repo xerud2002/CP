@@ -16,6 +16,7 @@ import { serviceTypes } from '@/lib/constants';
 import { ServiceIcon } from '@/components/icons/ServiceIcons';
 
 import { getDocumentRequirements } from '@/utils/documentRequirements';
+import { toPublicCourierProfile } from '@/utils/publicCourierProfile';
 
 // Category colors helper for document requirement cards
 const getCategoryColors = (category: string): string => {
@@ -158,6 +159,13 @@ function VerificarePageContent() {
     try {
       const userDocRef = doc(db, 'users', user.uid);
       await updateDoc(userDocRef, { serviciiOferite: newServices });
+      const publicRef = doc(db, 'profil_curier_public', user.uid);
+      const publicSnapshot = await getDoc(publicRef);
+      const publicData = publicSnapshot.data() || {};
+      await setDoc(publicRef, toPublicCourierProfile({
+        ...publicData,
+        serviciiOferite: newServices,
+      }, publicData.verified === true), { merge: true });
       setActiveServices(newServices);
       showSuccess('Servicii actualizate!');
     } catch (error) {

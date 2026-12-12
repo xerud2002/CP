@@ -16,13 +16,9 @@ interface CourierProfileModalProps {
 
 interface CourierProfile {
   firma: string;
-  descriere: string;
-  telefon: string;
-  email: string;
   verificat: boolean;
   nrLivrari: number;
   serviciiOferite: string[];
-  aniExperienta: number;
   profileImage?: string;
 }
 
@@ -41,31 +37,15 @@ export default function CourierProfileModal({ courierId, companyName, onClose }:
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        // Parallel fetch: profile, user
-        const [profilDoc, userDoc] = await Promise.all([
-          getDoc(doc(db, 'profil_curier', courierId)),
-          getDoc(doc(db, 'users', courierId))
-        ]);
-
+        const profilDoc = await getDoc(doc(db, 'profil_curier_public', courierId));
         const profilData = profilDoc.data();
-        const userData = userDoc.data();
-
-        // Calculate experience
-        const createdAt = userData?.createdAt?.toDate() || profilData?.createdAt?.toDate();
-        const yearsExp = createdAt 
-          ? Math.floor((Date.now() - createdAt.getTime()) / (365.25 * 24 * 60 * 60 * 1000))
-          : 0;
 
         setProfile({
-          firma: profilData?.firma || profilData?.numeCompanie || companyName,
-          descriere: profilData?.descriere || profilData?.bio || '',
-          telefon: profilData?.telefon || userData?.telefon || '',
-          email: userData?.email || '',
-          verificat: userData?.verified || profilData?.verificationStatus === 'verified' || false,
-          nrLivrari: profilData?.nrLivrari || userData?.nrLivrari || 0,
-          serviciiOferite: userData?.serviciiOferite || profilData?.serviciiOferite || [],
-          aniExperienta: yearsExp,
-          profileImage: profilData?.profileImage || profilData?.logo || profilData?.logoUrl
+          firma: profilData?.firma || companyName,
+          verificat: profilData?.verified === true,
+          nrLivrari: profilData?.nrLivrari || 0,
+          serviciiOferite: profilData?.serviciiOferite || [],
+          profileImage: profilData?.profileImage || undefined
         });
       } catch (error) {
         console.error('Error fetching courier profile:', error);
@@ -162,13 +142,6 @@ export default function CourierProfileModal({ courierId, companyName, onClose }:
                   filled
                 />
               </div>
-
-              {/* Description */}
-              {profile.descriere && (
-                <Section title="Despre companie">
-                  <p className="text-gray-400 text-sm leading-relaxed">{profile.descriere}</p>
-                </Section>
-              )}
 
               {/* Services */}
               {profile.serviciiOferite.length > 0 && (

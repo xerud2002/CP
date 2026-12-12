@@ -80,7 +80,7 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
     setSending(true);
     try {
       // VERIFICARE 1: Obține detaliile comenzii
-      const orderDoc = await getDoc(doc(db, 'comenzi', orderId));
+      const orderDoc = await getDoc(doc(db, 'comenzi_public', orderId));
       if (!orderDoc.exists()) {
         showError('Comanda nu mai există');
         setSending(false);

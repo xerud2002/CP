@@ -47,8 +47,7 @@ export function useOrderHandlers(reloadOrders: () => void) {
     }
 
     try {
-      const orderRef = doc(db, 'comenzi', orderId);
-      await updateDoc(orderRef, {
+      await updateDoc(doc(db, 'comenzi_public', orderId), {
         dismissedBy: arrayUnion(user.uid)
       });
       showSuccess('Comanda a fost ascunsă din lista ta');

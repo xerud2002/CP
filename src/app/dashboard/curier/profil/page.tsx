@@ -8,12 +8,13 @@ import { useEffect, useState, useRef, Suspense } from 'react';
 import { ArrowLeftIcon, CheckIcon, UserIcon as DashboardUserIcon } from '@/components/icons/DashboardIcons';
 import HelpCard from '@/components/HelpCard';
 
-import { doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, collection, query, where, getDocs, writeBatch } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '@/lib/firebase';
 import { logError } from '@/lib/errorMessages';
 import { showError } from '@/lib/toast';
 import { countries, serviceTypes } from '@/lib/constants';
+import { toPublicCourierProfile } from '@/utils/publicCourierProfile';
 
 interface CourierProfile {
   // Personal Info
@@ -266,10 +267,17 @@ function ProfilCurierContent() {
     try {
       const docRef = doc(db, 'profil_curier', user.uid);
       
-      await setDoc(docRef, {
+      const batch = writeBatch(db);
+      batch.set(docRef, {
         ...profile,
         updatedAt: serverTimestamp(),
       }, { merge: true });
+      batch.set(doc(db, 'profil_curier_public', user.uid), toPublicCourierProfile({
+        ...profile,
+        serviciiOferite: activeServices,
+        nrLivrari: ordersCount,
+      }, verificationStatus === 'verified'), { merge: true });
+      await batch.commit();
 
       
       showSavedMessage('Profilul a fost salvat cu succes!');
@@ -317,10 +325,18 @@ function ProfilCurierContent() {
       
       // Save to Firestore
       const docRef = doc(db, 'profil_curier', user.uid);
-      await setDoc(docRef, {
+      const batch = writeBatch(db);
+      batch.set(docRef, {
         profileImage: downloadURL,
         updatedAt: serverTimestamp(),
       }, { merge: true });
+      batch.set(doc(db, 'profil_curier_public', user.uid), toPublicCourierProfile({
+        ...profile,
+        profileImage: downloadURL,
+        serviciiOferite: activeServices,
+        nrLivrari: ordersCount,
+      }, verificationStatus === 'verified'), { merge: true });
+      await batch.commit();
       
       showSavedMessage('Imaginea de profil a fost actualizată!');
     } catch (error) {

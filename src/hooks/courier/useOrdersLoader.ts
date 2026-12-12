@@ -44,8 +44,9 @@ export function useOrdersLoader(userId: string | undefined, options: UseOrdersLo
       
       // Query 1: Get all new orders (not assigned to any courier yet)
       const qNew = query(
-        collection(db, 'comenzi'),
+        collection(db, 'comenzi_public'),
         where('status', '==', 'noua'),
+        where('archived', '==', false),
         orderBy('createdAt', 'desc')
       );
       
@@ -74,7 +75,7 @@ export function useOrdersLoader(userId: string | undefined, options: UseOrdersLo
             return;
           }
           
-          const orderService = data.serviciu || data.tipColet || 'Colete';
+          const orderService = data.serviciu || 'Colete';
           
           // Normalize service names for comparison (case-insensitive)
           const normalizedOrderService = orderService.toLowerCase().trim();
@@ -86,29 +87,29 @@ export function useOrdersLoader(userId: string | undefined, options: UseOrdersLo
             loadedOrders.push({
               id: doc.id,
               orderNumber: data.orderNumber,
-              uid_client: data.uid_client,
-              clientName: data.nume || data.clientName || 'Client',
-              clientPhone: data.telefon || data.clientPhone || '',
+              uid_client: data.uid_client || '',
+              clientName: 'Client',
+              clientPhone: '',
               expeditorTara: data.tara_ridicare || data.expeditorTara || '',
               expeditorJudet: data.judet_ridicare || data.expeditorJudet || '',
-              oras_ridicare: data.oras_ridicare || '',
+              oras_ridicare: '',
               destinatarTara: data.tara_livrare || data.destinatarTara || '',
               destinatarJudet: data.judet_livrare || data.destinatarJudet || '',
-              oras_livrare: data.oras_livrare || '',
+              oras_livrare: '',
               tipColet: orderService,
               greutate: String(data.greutate || ''),
               status: 'noua',
               dataColectare: data.data_ridicare || data.dataColectare || '',
-              ora: data.ora_ridicare || data.ora || '',
+              ora: '',
               createdAt: data.createdAt?.toDate() || new Date(),
               optiuni: data.optiuni || [],
-              observatii: data.observatii || '',
+              observatii: '',
               serviciu: data.serviciu || orderService,
               lungime: data.lungime,
               latime: data.latime,
               inaltime: data.inaltime,
               cantitate: data.cantitate,
-              descriere: data.descriere,
+              descriere: '',
               tip_animal: data.tip_animal,
               tip_vehicul: data.tip_vehicul,
             });

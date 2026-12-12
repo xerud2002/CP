@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { doc, updateDoc, collection, query, where, getDocs, writeBatch, limit } from 'firebase/firestore';
+import { doc, collection, query, where, getDocs, writeBatch, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { showSuccess, showError, showWarning } from '@/lib/toast';
 import { logError } from '@/lib/errorMessages';
@@ -33,10 +33,13 @@ export function useClientOrderActions() {
       }
       
       // Archive order
-      await updateDoc(doc(db, 'comenzi', order.id), {
+      const archiveBatch = writeBatch(db);
+      archiveBatch.update(doc(db, 'comenzi', order.id), {
         archived: true,
         archivedAt: serverTimestamp()
       });
+      archiveBatch.update(doc(db, 'comenzi_public', order.id), { archived: true });
+      await archiveBatch.commit();
 
       // Delete all messages associated with this order
       const messagesQuery = query(

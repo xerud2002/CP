@@ -1,6 +1,16 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null &&
+        firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function orderData(orderId) {
+      return firestore.get(/databases/(default)/documents/comenzi/$(orderId)).data;
+    }
+
     // Profile images - users can upload/read their own, everyone can read
     match /profile_images/{userId}/{allPaths=**} {
       // Public read for all authenticated users (to display courier profiles)
@@ -13,9 +23,8 @@ service firebase.storage {
     
     // Courier documents - owner can upload/read, admins can view
     match /courier_documents/{userId}/{allPaths=**} {
-      // Owner and any authenticated user can read (URLs are private in Firestore)
-      // Admin verification requires access to these documents
-      allow read: if request.auth != null;
+      allow read: if request.auth != null &&
+        (request.auth.uid == userId || isAdmin());
       // Only owner can write
       allow write: if request.auth != null && request.auth.uid == userId
                    && request.resource.size < 10 * 1024 * 1024
@@ -25,9 +34,8 @@ service firebase.storage {
     
     // Courier verification documents (CI, insurance, etc.)
     match /verification_documents/{userId}/{allPaths=**} {
-      // Owner and any authenticated user can read (URLs are private in Firestore)
-      // Admin verification requires access to these documents
-      allow read: if request.auth != null;
+      allow read: if request.auth != null &&
+        (request.auth.uid == userId || isAdmin());
       // Only owner can write
       allow write: if request.auth != null && request.auth.uid == userId
                    && request.resource.size < 10 * 1024 * 1024
@@ -35,15 +43,31 @@ service firebase.storage {
                        || request.resource.contentType == 'application/pdf');
     }
     
-    // Chat attachments - accessible to all authenticated users (client and courier)
+    // Chat attachments are scoped to one order, client, and courier thread.
+    match /chat_attachments/{orderId}/{clientId}/{courierId}/{allPaths=**} {
+      allow read: if request.auth != null &&
+        ((request.auth.uid == clientId &&
+          orderData(orderId).uid_client == clientId) ||
+         (request.auth.uid == courierId &&
+          orderData(orderId).uid_client == clientId) ||
+         isAdmin());
+      allow write: if request.auth != null &&
+        orderData(orderId).uid_client == clientId &&
+        (request.auth.uid == clientId ||
+         (request.auth.uid == courierId &&
+          firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.verified == true)) &&
+        request.resource.size < 10 * 1024 * 1024 &&
+        (request.resource.contentType.matches('image/.*') ||
+         request.resource.contentType == 'application/pdf');
+    }
+
+    // Legacy flat attachments remain readable only by the order owner,
+    // assigned courier, or admin; new uploads use the participant-scoped path.
     match /chat_attachments/{orderId}/{allPaths=**} {
-      // All authenticated users can read (to view attachments in chat)
-      allow read: if request.auth != null;
-      // All authenticated users can upload attachments - only images and PDFs allowed
-      allow write: if request.auth != null
-                   && request.resource.size < 10 * 1024 * 1024
-                   && (request.resource.contentType.matches('image/.*') 
-                       || request.resource.contentType == 'application/pdf');
+      allow read: if request.auth != null &&
+        (orderData(orderId).uid_client == request.auth.uid ||
+         orderData(orderId).courierId == request.auth.uid ||
+         isAdmin());
     }
     
     // Default - deny all other access

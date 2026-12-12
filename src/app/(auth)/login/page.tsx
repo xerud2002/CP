@@ -20,12 +20,17 @@ function LoginForm() {
 
   const role = (searchParams.get('role') as UserRole) || 'client';
   const isCurier = role === 'curier';
+  const returnTo = role === 'client' && searchParams.get('returnTo') === '/comanda'
+    ? '/comanda'
+    : '/dashboard/' + role;
 
   useEffect(() => {
     if (user) {
-      router.push('/dashboard/' + user.role);
+      router.push(user.role === 'client' && returnTo === '/comanda'
+        ? returnTo
+        : '/dashboard/' + user.role);
     }
-  }, [user, router]);
+  }, [user, returnTo, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +45,7 @@ function LoginForm() {
         return;
       }
 
-      router.push('/dashboard/' + userData.role);
+      router.push(returnTo);
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Eroare la autentificare';
       setError(errorMessage);
@@ -54,8 +59,8 @@ function LoginForm() {
     setGoogleLoading(true);
 
     try {
-      const user = await loginWithGoogle(role);
-      router.push('/dashboard/' + user.role);
+      await loginWithGoogle(role);
+      router.push(returnTo);
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Eroare la autentificare cu Google';
       setError(errorMessage);
@@ -247,7 +252,7 @@ function LoginForm() {
             <p className="text-gray-400">
               Nu ai cont?{' '}
               <Link 
-                href={'/register?role=' + role} 
+                href={'/register?role=' + role + (searchParams.get('returnTo') === '/comanda' ? '&returnTo=%2Fcomanda' : '')}
                 className={`font-medium transition-colors ${isCurier ? 'text-orange-400 hover:text-orange-300' : 'text-green-400 hover:text-green-300'}`}
               >
                 Înregistrează-te gratuit

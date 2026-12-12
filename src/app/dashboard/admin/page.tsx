@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
-import { collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { User, Order } from '@/types';
 import { showSuccess, showError, showWarning } from '@/lib/toast';
@@ -213,10 +213,16 @@ export default function AdminDashboard() {
 
   const handleStatusChange = async (orderId: string, newStatus: string) => {
     try {
-      await updateDoc(doc(db, 'comenzi', orderId), { 
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'comenzi', orderId), {
         status: newStatus,
         statusUpdatedAt: serverTimestamp()
       });
+      batch.set(doc(db, 'comenzi_public', orderId), {
+        status: newStatus,
+        archived: false,
+      }, { merge: true });
+      await batch.commit();
       showSuccess(`Status actualizat la ${newStatus}!`);
       loadData();
     } catch (error) {
@@ -233,6 +239,7 @@ export default function AdminDashboard() {
         verified: newStatus,
         verifiedAt: serverTimestamp()
       });
+      await setDoc(doc(db, 'profil_curier_public', uid), { verified: newStatus }, { merge: true });
       
       // Also update profil_curier for consistency
       try {

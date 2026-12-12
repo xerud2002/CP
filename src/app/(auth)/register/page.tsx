@@ -21,6 +21,9 @@ function RegisterForm() {
 
   const role = (searchParams.get('role') as UserRole) || 'client';
   const isCurier = role === 'curier';
+  const returnTo = role === 'client' && searchParams.get('returnTo') === '/comanda'
+    ? '/comanda'
+    : '/dashboard/' + role;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +43,7 @@ function RegisterForm() {
 
     try {
       await register(email, password, role);
-      router.push('/dashboard/' + role);
+      router.push(returnTo);
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Eroare la înregistrare';
       setError(errorMessage);
@@ -54,8 +57,8 @@ function RegisterForm() {
     setGoogleLoading(true);
 
     try {
-      const user = await loginWithGoogle(role);
-      router.push('/dashboard/' + user.role);
+      await loginWithGoogle(role);
+      router.push(returnTo);
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Eroare la autentificare cu Google';
       setError(errorMessage);
@@ -311,7 +314,7 @@ function RegisterForm() {
             <p className="text-gray-400">
               Ai deja cont?{' '}
               <Link 
-                href={'/login?role=' + role} 
+                href={'/login?role=' + role + (searchParams.get('returnTo') === '/comanda' ? '&returnTo=%2Fcomanda' : '')}
                 className={`font-medium transition-colors ${isCurier ? 'text-orange-400 hover:text-orange-300' : 'text-green-400 hover:text-green-300'}`}
               >
                 Autentifică-te

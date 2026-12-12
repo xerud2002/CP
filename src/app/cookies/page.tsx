@@ -8,19 +8,22 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 export default function CookiesPage() {
   const [preferences, setPreferences] = useState({
     essential: true,
-    analytics: true,
+    analytics: false,
     marketing: false
   });
 
   const handleSave = () => {
     localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+    window.dispatchEvent(new Event('cookie-preferences-updated'));
     showSuccess('Preferințele tale au fost salvate!');
   };
 
   useEffect(() => {
     const saved = localStorage.getItem('cookiePreferences');
-    if (saved) {
-      setPreferences(JSON.parse(saved));
+    try {
+      if (saved) setPreferences(current => ({ ...current, ...JSON.parse(saved), essential: true }));
+    } catch {
+      localStorage.removeItem('cookiePreferences');
     }
   }, []);
 

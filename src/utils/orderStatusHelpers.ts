@@ -2,7 +2,7 @@
  * Order status transition helpers
  */
 
-import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { showSuccess, showError } from '@/lib/toast';
 
@@ -10,18 +10,26 @@ import { showSuccess, showError } from '@/lib/toast';
  * Transition order status from 'noua' to 'in_lucru'
  * This happens automatically when a courier sends a message or makes an offer
  */
-export const transitionToInLucru = async (orderId: string, currentStatus: string): Promise<boolean> => {
+export const transitionToInLucru = async (
+  orderId: string,
+  currentStatus: string,
+  courierInfo: { courierId: string; courierName: string }
+): Promise<boolean> => {
   if (currentStatus !== 'noua') {
     return false;
   }
 
   try {
-    const orderRef = doc(db, 'comenzi', orderId);
-    await updateDoc(orderRef, {
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'comenzi', orderId), {
       status: 'in_lucru',
+      courierId: courierInfo.courierId,
+      courierName: courierInfo.courierName,
       statusUpdatedAt: serverTimestamp(),
       inLucruAt: serverTimestamp(),
     });
+    batch.update(doc(db, 'comenzi_public', orderId), { status: 'in_lucru' });
+    await batch.commit();
     // Transition successful
     return true;
   } catch (error) {
@@ -45,7 +53,6 @@ export const transitionToFinalizata = async (
   }
 
   try {
-    const orderRef = doc(db, 'comenzi', orderId);
     const updateData: Record<string, unknown> = {
       status: 'livrata',
       statusUpdatedAt: serverTimestamp(),
@@ -58,7 +65,10 @@ export const transitionToFinalizata = async (
       updateData.courierName = courierInfo.courierName;
     }
 
-    await updateDoc(orderRef, updateData);
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'comenzi', orderId), updateData);
+    batch.update(doc(db, 'comenzi_public', orderId), { status: 'livrata' });
+    await batch.commit();
     showSuccess('Comanda a fost marcată ca finalizată!');
     return true;
   } catch (error) {

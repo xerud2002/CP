@@ -5,12 +5,12 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 
 const partenerFaq = [
-  { q: 'Cât costă să devin partener?', a: 'Înregistrarea și utilizarea platformei sunt 100% gratuite pentru curieri în prima perioadă. Nu percepem comision pe comenzi - păstrezi integral suma negociată cu clientul.' },
-  { q: 'Ce documente îmi trebuie?', a: 'CI sau pașaport valabil, certificat de înmatriculare vehicul, RCA și ITP valabile. Pentru transport internațional ai nevoie și de licență ARR și asigurare CMR.' },
-  { q: 'Cât durează verificarea contului?', a: 'Verificăm documentele manual în 24-48 ore lucrătoare de la încărcare. După aprobare, primești acces instant la toate cererile relevante pentru serviciile tale.' },
-  { q: 'Pot lucra și ca persoană fizică autorizată?', a: 'Da. Acceptăm PFA, II, II, SRL și companii mari de transport. Pentru transport comercial recomandăm PFA cu cod CAEN corespunzător.' },
-  { q: 'Cum primesc comenzi?', a: 'Vezi toate cererile postate de clienți pe rutele tale. Ți-au închis pe filtre (țară, oraș, tip serviciu) și trimiți oferte la cele care te interesează. Clienții ți-au compară și te aleg.' },
-  { q: 'Cum sunt evaluat de clienți?', a: 'După fiecare comandă finalizată, clientul lasă o recenzie cu rating (1-5 stele) și comentariu. Rating-ul mare ți-au crește vizibilitatea și încrederea în ofertele tale.' },
+  { q: 'Cum încep?', a: 'Creează un cont de curier, completează profilul și trimite documentele cerute în pagina de verificare. Funcțiile de curier devin disponibile după aprobarea contului.' },
+  { q: 'Ce documente îmi trebuie?', a: 'Documentele solicitate sunt afișate în pagina de verificare și pot depinde de serviciile selectate. Încarcă doar documentele necesare și asigură-te că sunt valabile.' },
+  { q: 'Cât durează verificarea contului?', a: 'Durata depinde de documentele primite și de verificarea administratorilor. Starea solicitării este afișată în cont.' },
+  { q: 'Pot lucra ca persoană fizică sau firmă?', a: 'Completează profilul cu tipul de activitate și informațiile aplicabile situației tale. Asigură-te că respecți cerințele legale pentru serviciile pe care le oferi.' },
+  { q: 'Cum găsesc cereri?', a: 'După verificare, poți consulta cererile disponibile pentru serviciile tale și poți contacta clientul prin chat pentru a discuta detaliile.' },
+  { q: 'Clienții pot lăsa recenzii?', a: 'Nu există în prezent un sistem de recenzii sau rating public în platformă.' },
 ];
 
 export default function DevinoPartenerPage() {
@@ -25,16 +25,16 @@ export default function DevinoPartenerPage() {
             <svg className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
             </svg>
-            <span className="text-center">100% GRATUIT - Fără Comisioane!</span>
+            <span className="text-center">Cererile și comunicarea într-un singur loc</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
             <span className="bg-linear-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">Devino Curier</span> <span className="bg-linear-to-r from-emerald-400 via-teal-400 to-green-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(52,211,153,0.5))]">Partner</span>
           </h1>
           <p className="text-base sm:text-xl lg:text-2xl text-gray-300 mb-3 sm:mb-4 leading-relaxed max-w-2xl mx-auto">
-            Alătură-te platformei #1 de transport pentru români din Europa
+            Creează un profil de transportator
           </p>
           <p className="text-sm sm:text-base lg:text-lg text-gray-400 mb-8 sm:mb-10 max-w-xl mx-auto leading-relaxed">
-            🚀 Zero comisioane • 📦 Comenzi nelimitate • ⚡ Contact direct • ✅ Acces instant
+            Cereri de transport • Profil de servicii • Chat direct
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link href="/register?role=curier" className="relative group/btn inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-lg min-h-12 rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
@@ -79,7 +79,7 @@ export default function DevinoPartenerPage() {
                   </svg>
                 ), 
                 title: 'Zero Comisioane Permanent', 
-                desc: 'Păstrezi 100% din banii câștigați. Negociezi direct cu clienții prin chat și stabilești propriile prețuri. Contactezi clienții fără intermediari.',
+                desc: 'Discuți direct cu clienții prin chat și clarifici cerințele fiecărei solicitări.',
                 color: 'green'
               },
               { 
@@ -104,7 +104,7 @@ export default function DevinoPartenerPage() {
                   </svg>
                 ), 
                 title: 'Acces Instant', 
-                desc: 'După verificare, vezi imediat toate comenzile active și poți trimite oferte.',
+                desc: 'După verificare, poți consulta cererile disponibile pentru serviciile tale.',
                 color: 'amber'
               },
               { 
@@ -117,7 +117,7 @@ export default function DevinoPartenerPage() {
                   </svg>
                 ), 
                 title: 'Chat Direct cu Clienții', 
-                desc: 'Comunicare în timp real cu clienții FĂRĂ intermediari. Contactezi direct clienții, răspunzi rapid la întrebări și clarifici detaliile comenzii. Acces gratuit permanent.',
+                desc: 'Comunici cu clienții prin chat pentru a clarifica detaliile cererii.',
                 color: 'purple'
               },
               { 
@@ -143,7 +143,7 @@ export default function DevinoPartenerPage() {
                   </svg>
                 ), 
                 title: 'Reputație Verificată', 
-                desc: 'Construiește-ți reputația cu recenzii reale de la clienți mulțumiți. Mai multe comenzi.',
+                desc: 'Completează-ți profilul și prezintă serviciile pe care le oferi.',
                 color: 'orange'
               }
             ].map((benefit, idx) => (
@@ -282,7 +282,7 @@ export default function DevinoPartenerPage() {
               { 
                 step: '3', 
                 title: 'Acces instant la platformă', 
-                desc: 'Contul e activat și poți vedea toate comenzile disponibile. Filtrezi după țară, serviciu și rută. Trimiți oferte clienților care te interesează.', 
+                desc: 'După aprobare, poți consulta cererile disponibile pentru serviciile selectate și poți contacta clienții prin chat.',
                 time: 'Instant',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
@@ -294,7 +294,7 @@ export default function DevinoPartenerPage() {
               { 
                 step: '4', 
                 title: 'Primești și finalizezi comenzi', 
-                desc: 'Clienții îți văd ofertele și te contactează prin chat. Negociezi detaliile, finalizezi transportul și primești plata direct. Construiești reputația cu recenzii.', 
+                desc: 'Discuți cu clientul prin chat și stabiliți direct detaliile transportului.',
                 time: 'Continuu',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
@@ -347,8 +347,8 @@ export default function DevinoPartenerPage() {
           <div className="space-y-4">
             {[
               { 
-                q: 'Costă ceva să mă înregistrez?', 
-                a: 'Nu, platforma este 100% gratuită pentru curieri pe perioadă nedeterminată. Nu percepem comisioane din comenzi, nu există taxe de înregistrare sau abonamente. Păstrezi toți banii câștigați și contactezi clienții direct.',
+                q: 'Ce se întâmplă după înregistrare?',
+                a: 'Completează profilul și trimite documentele solicitate. Administratorii verifică documentele, iar starea contului este afișată în platformă.',
                 icon: (
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="9" className="fill-orange-500/30"/>
@@ -437,66 +437,6 @@ export default function DevinoPartenerPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 px-4 bg-slate-900">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Ce spun curierii noștri</h2>
-            <p className="text-gray-400 text-lg">Peste 500 de curieri activi au ales Curierul Perfect</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                name: 'Andrei M.',
-                role: 'Transportator colete',
-                location: 'București → Germania',
-                text: 'Fără comisioane înseamnă că păstrez toți banii. Am făcut deja 50+ de curse și clienții sunt mulțumiți. Cea mai bună platformă!',
-                rating: 5.0,
-                avatar: 'AM'
-              },
-              {
-                name: 'Maria P.',
-                role: 'Transport mobil ă',
-                location: 'Cluj → Anglia',
-                text: 'Comunicarea directă cu clienții e super. Nu mai sunt intermediari care îți iau comision. Recomand cu încredere!',
-                rating: 4.9,
-                avatar: 'MP'
-              },
-              {
-                name: 'Ion V.',
-                role: 'Platformă auto',
-                location: 'România → Europa',
-                text: 'Am găsit comenzi constante pe rutele mele. Verificarea a durat 2 zile și de atunci nu am stat fără comenzi.',
-                rating: 4.8,
-                avatar: 'IV'
-              }
-            ].map((testimonial, idx) => (
-              <div key={idx} className="card p-6 hover:border-orange-500/30 transition-colors">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-linear-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold">
-                    {testimonial.avatar}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{testimonial.name}</div>
-                    <div className="text-xs text-gray-400">{testimonial.role}</div>
-                  </div>
-                </div>
-                <p className="text-gray-300 text-sm leading-relaxed mb-4">{testimonial.text}</p>
-                <div className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-1">
-                    <svg className="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                    <span className="font-bold text-white">{testimonial.rating}</span>
-                  </div>
-                  <div className="text-gray-500">📍 {testimonial.location}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Final CTA */}
       <section className="py-20 px-4 bg-linear-to-b from-slate-800/50 to-slate-900">
         <div className="max-w-4xl mx-auto text-center">
@@ -504,7 +444,7 @@ export default function DevinoPartenerPage() {
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
-            <span>Înregistrare 100% gratuită - Fără comisioane!</span>
+            <span>Profil de transportator și comunicare prin chat</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
             Gata să începi <span className="text-gradient">câștigurile</span>?
@@ -520,7 +460,7 @@ export default function DevinoPartenerPage() {
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
-              <span>Înregistrează-te Gratuit</span>
+              <span>Înregistrează-te</span>
             </Link>
             <Link href="/contact" className="btn-secondary px-12 py-4 text-lg inline-flex items-center justify-center gap-3">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -561,24 +501,24 @@ export default function DevinoPartenerPage() {
         <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
           <h2 className="text-2xl sm:text-3xl font-bold text-white">De ce să devii partener Curierul Perfect</h2>
           <p>
-            Dacă ești transportator profesionist sau te gândești să intri în domeniul transportului independent, Curierul Perfect îți oferă cea mai bună platformă din România pentru a-ți construi sau extinde afacerea. Eliminăm cea mai mare provocare a transportatorilor: găsirea constantă de clienți noi. În loc să cheltuiești bani pe reclame Facebook, să cauți manual postări în grupuri sau să te bazezi exclusiv pe recomandări, primești zilnic cereri verificate de la clienți reali, gata să comande transport pe rutele tale obișnuite. Modelul nostru de marketplace îți permite să îți stabilești propriile prețuri și să accepți doar cererile care îți convin, oferind flexibilitate maximă pentru a-ți optimiza câștigurile.
+            Platforma oferă transportatorilor un profil pentru serviciile disponibile și o modalitate de a consulta cererile publicate de clienți. Disponibilitatea cererilor depinde de rutele și serviciile solicitate.
           </p>
           <p>
-            Transportatorii activi pe Curierul Perfect raportează venituri suplimentare semnificative față de canalele tradiționale: în medie 30-50% mai multe curse lunare datorită vizibilității constante, ocuparea mai bună a cursei de retur (multe rute România-Europa au tradițional retur gol, iar platforma noastră ajută la umplerea acestor curse), tarife mai bune datorate concurenței transparente și clienților dispuși să plătească pentru servicii de calitate verificate. Pentru transportatorii noi care încep cariera în domeniu, oferim ghidaj complet: asistență la verificarea documentelor, sfaturi pentru optimizarea profilului, recomandări pentru primele curse și suport continuu pentru a construi o reputație solidă rapidă.
+            Verifică fiecare solicitare înainte de a răspunde și discută direct cu clientul prin chat. Platforma nu promite un anumit număr de cereri, venituri sau rezultate comerciale.
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum funcționează parteneriatul cu Curierul Perfect</h2>
           <p>
-            Procesul de înscriere ca partener este simplu și rapid. Te înregistrezi gratuit pe platformă cu rol de curier, completezi profilul tău cu informații despre serviciile oferite (transport colete, mobilă, persoane, auto, etc.), rutele pe care operezi regulat (de exemplu România-Germania, sau intern în zona Cluj), tipul vehiculului tău (microbuz, dubă, camion), capacitatea maximă și experiența în domeniu. Apoi încarci documentele necesare pentru verificare: copie CI/pașaport, certificat de înmatriculare vehicul, RCA și ITP valabile, licențe ARR pentru transport național sau copie conformă pentru internațional, asigurare CMR pentru transport marfă internațional. Echipa noastră validează manual toate documentele în 24-72 ore, iar după aprobare contul tău devine activ.
+            Creează un cont de curier, completează profilul și consultă pagina de verificare pentru lista actuală a documentelor solicitate. Administratorii examinează documentele și actualizează starea contului; durata poate varia.
           </p>
           <p>
-            Odată activ, începi să primești cereri de la clienți care caută servicii pe rutele și serviciile tale. Vezi toate detaliile (adresă ridicare, adresă livrare, dimensiuni, greutate, data dorită) și decizi dacă vrei să faci o ofertă. Oferi prețul tău, timpul estimat și orice condiții speciale. Dacă clientul te alege, comunicați direct prin platformă pentru a stabili detaliile finale. După finalizarea transportului, clientul lasă o recenzie publică, iar tu îți construiești reputația. Cu cât ai mai multe recenzii pozitive, cu atât mai multe cereri primești și poți cere prețuri mai bune. Mulți transportatori activi pe platformă au ajuns la 50-100+ curse lunare cu venituri stabile.
+            Cererile vizibile transportatorilor conțin informații generale despre serviciu și rută. Folosește chat-ul pentru a discuta cu clientul; informațiile private despre comandă sunt disponibile doar părților autorizate după implicarea în comandă. Platforma nu oferă recenzii publice.
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Sprijin pentru creșterea afacerii tale de transport</h2>
           <p>
-            Curierul Perfect nu este doar o platformă unde primești cereri, suntem partenerul tău pentru creșterea afacerii. Oferim resurse educaționale gratuite despre cum să optimizezi cursele (planificare rute pentru consum minim, organizare curse cu mai mulți clienți pentru profit maxim, comunicare profesionistă cu clienții pentru recenzii excelente), webinarii regulate cu sfaturi de la transportatori de top din comunitate, plus consultanță individuală pentru transportatorii care doresc să își extindă flota sau să dezvolte servicii noi. Pentru transportatori cu performanțe excepționale (rating peste 4.8, peste 50 de curse pe lună, zero reclamații serioase) oferim status premium cu vizibilitate prioritară, badge special pe profil și acces la cereri exclusive de la clienți VIP.
+            Platforma nu oferă în prezent cursuri, webinarii, consultanță, instrumente de facturare sau servicii premium. Pentru întrebări despre cont și funcțiile disponibile, folosește canalele de contact de pe site.
           </p>
           <p>
-            Pentru transportatorii care doresc să își digitalizeze complet afacerea, integrăm platforma cu instrumente moderne de management: facturare automată pentru curse, evidență contabilă simplificată, calendar integrat cu programări, sistem de plăți cu opțiuni multiple pentru clienți. Plata pentru abonamentul premium opțional se face lunar sau anual cu reducere substanțială, iar veniturile generate prin platformă acoperă investiția în prima săptămână pentru majoritatea transportatorilor. Înregistrează-te astăzi gratuit, încarcă documentele tale și începe să primești cereri în 24-72 ore. Echipa noastră de suport este aici să te ghideze prin tot procesul și să te ajute să faci din transport o afacere stabilă și profitabilă pe termen lung.
+            Înregistrarea nu garantează cereri sau colaborări. Consultă condițiile aplicabile contului tău și verifică cerințele legale pentru serviciile pe care le oferi.
           </p>
         </div>
       </section>

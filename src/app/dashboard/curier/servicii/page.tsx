@@ -7,8 +7,9 @@ import { logError } from '@/lib/errorMessages';
 import { useEffect, useState } from 'react';
 import { ArrowLeftIcon } from '@/components/icons/DashboardIcons';
 import HelpCard from '@/components/HelpCard';
-import { collection, query, where, getDocs, doc, updateDoc } from 'firebase/firestore';
+import { collection, query, where, getDocs, doc, getDoc, writeBatch } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { toPublicCourierProfile } from '@/utils/publicCourierProfile';
 import { ServiceIcon as BaseServiceIcon } from '@/components/icons/ServiceIcons';
 
 // Service types with custom structure for servicii page
@@ -188,7 +189,16 @@ export default function TarifePracticatePage() {
       
       if (!userSnapshot.empty) {
         const userDocRef = doc(db, 'users', userSnapshot.docs[0].id);
-        await updateDoc(userDocRef, { serviciiOferite: newServices });
+        const publicRef = doc(db, 'profil_curier_public', user.uid);
+        const publicSnapshot = await getDoc(publicRef);
+        const publicData = publicSnapshot.data() || {};
+        const batch = writeBatch(db);
+        batch.update(userDocRef, { serviciiOferite: newServices });
+        batch.set(publicRef, toPublicCourierProfile({
+          ...publicData,
+          serviciiOferite: newServices,
+        }, publicData.verified === true), { merge: true });
+        await batch.commit();
       }
       
       setSelectedServices(newServices);

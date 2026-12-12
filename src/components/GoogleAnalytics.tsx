@@ -1,9 +1,34 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Script from 'next/script';
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const PREFERENCES_KEY = 'cookiePreferences';
 
 export function GoogleAnalytics() {
-  if (!GA_MEASUREMENT_ID) return null;
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    const updateConsent = () => {
+      try {
+        const preferences = JSON.parse(localStorage.getItem(PREFERENCES_KEY) || 'null');
+        setEnabled(preferences?.analytics === true);
+      } catch {
+        setEnabled(false);
+      }
+    };
+
+    updateConsent();
+    window.addEventListener('cookie-preferences-updated', updateConsent);
+    window.addEventListener('storage', updateConsent);
+    return () => {
+      window.removeEventListener('cookie-preferences-updated', updateConsent);
+      window.removeEventListener('storage', updateConsent);
+    };
+  }, []);
+
+  if (!GA_MEASUREMENT_ID || !enabled) return null;
   
   return (
     <>
@@ -15,6 +40,13 @@ export function GoogleAnalytics() {
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          gtag('consent', 'update', { analytics_storage: 'granted' });
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}', {
             page_title: document.title,
@@ -46,7 +78,7 @@ export function trackPageView(url: string) {
 declare global {
   interface Window {
     gtag: (
-      command: 'config' | 'event' | 'js',
+      command: 'config' | 'event' | 'js' | 'consent',
       targetId: string | Date,
       config?: Record<string, unknown>
     ) => void;

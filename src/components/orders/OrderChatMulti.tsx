@@ -80,17 +80,11 @@ export default function OrderChatMulti({ orderId, orderNumber }: OrderChatMultiP
       const conversationsData: CourierConversation[] = [];
       for (const [courierId, data] of courierMap.entries()) {
         try {
-          // Get courier name from users collection
-          const userDoc = await getDoc(doc(db, 'users', courierId));
-          const userData = userDoc.data();
-          const courierName = userData?.nume || userData?.displayName || 'Curier';
-          const isVerified = userData?.verified === true;
-
-          // Get company name and profile image from profil_curier
-          const profilDoc = await getDoc(doc(db, 'profil_curier', courierId));
+          const profilDoc = await getDoc(doc(db, 'profil_curier_public', courierId));
           const profilData = profilDoc.data();
-          const companyName = profilData?.firma || profilData?.numeCompanie || profilData?.denumire_firma || profilData?.nume || courierName;
-          const profileImage = profilData?.profileImage || profilData?.logo || profilData?.logoUrl;
+          const courierName = profilData?.firma || 'Curier';
+          const companyName = profilData?.firma || courierName;
+          const profileImage = profilData?.profileImage;
 
           conversationsData.push({
             courierId,
@@ -100,7 +94,7 @@ export default function OrderChatMulti({ orderId, orderNumber }: OrderChatMultiP
             lastMessage: data.lastMessage,
             lastMessageTime: data.lastMessageTime,
             unreadCount: data.unreadCount,
-            verified: isVerified
+            verified: profilData?.verified === true
           });
         } catch (error) {
           console.error('Error fetching courier data:', error);

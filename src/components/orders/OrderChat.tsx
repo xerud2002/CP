@@ -53,9 +53,9 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
     const checkCourierVerification = async () => {
       if (!courierId || user?.role !== 'client') return;
       try {
-        const userDoc = await getDoc(doc(db, 'users', courierId));
-        if (userDoc.exists()) {
-          setCourierVerified(userDoc.data().verified === true);
+        const profileDoc = await getDoc(doc(db, 'profil_curier_public', courierId));
+        if (profileDoc.exists()) {
+          setCourierVerified(profileDoc.data().verified === true);
         }
       } catch (error) {
         console.error('Error checking courier verification:', error);
@@ -272,7 +272,10 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
       if (selectedFile) {
         setUploadingFile(true);
         const fileName = `${Date.now()}_${selectedFile.name}`;
-        const storageRef = ref(storage, `chat_attachments/${orderId}/${fileName}`);
+        const storageRef = ref(
+          storage,
+          `chat_attachments/${orderId}/${finalClientId}/${finalCourierId}/${fileName}`
+        );
         
         await uploadBytes(storageRef, selectedFile);
         attachmentUrl = await getDownloadURL(storageRef);

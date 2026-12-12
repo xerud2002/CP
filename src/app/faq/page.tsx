@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Întrebări Frecvente (FAQ) - Curierul Perfect',
-  description: 'Găsește răspunsuri la cele mai comune întrebări despre transport colete, persoane, mobilă și animale între România și Europa. Aflați despre prețuri, siguranță și proces.',
+  description: 'Găsește răspunsuri despre cereri de transport, conturi, verificarea transportatorilor și comunicarea prin Curierul Perfect.',
   alternates: {
     canonical: 'https://curierulperfect.com/faq',
   },
@@ -16,23 +16,23 @@ const faqs = [
     questions: [
       { 
         q: 'Ce este Curierul Perfect și cum funcționează?', 
-        a: 'Curierul Perfect este o platformă marketplace care conectează clienți cu transportatori verificați pentru servicii de curierat și transport în România și Europa. Funcționăm similar cu Uber sau Airbnb, dar pentru transport: tu postezi cererea (colete, mobilă, persoane, etc.), transportatorii verificați îți trimit oferte competitive, tu compari prețuri și recenzii, apoi alegi oferta potrivită.' 
+        a: 'Curierul Perfect conectează clienții care caută transport cu transportatori care pot răspunde la cereri. Completezi formularul, te autentifici pentru a-l trimite, apoi comunici cu transportatorii interesați prin chat.'
       },
       { 
-        q: 'Cât costă să folosesc platforma?', 
-        a: 'Platforma este 100% gratuită pentru clienți. Nu percepem niciun comision, taxă de listare sau costuri ascunse. Plătești doar prețul negociat direct cu transportatorul ales.' 
+        q: 'Cum stabilesc condițiile transportului?',
+        a: 'Discută direct cu transportatorul prin chat pentru a stabili serviciul, disponibilitatea și condițiile înainte de a confirma înțelegerea.'
       },
       { 
         q: 'În ce țări activați și ce rute acoperiți?', 
-        a: 'Acoperim 20 țări din Europa: România, Anglia, Scoția, Țara Galilor, Irlanda de Nord, Germania, Franța, Italia, Spania, Belgia, Olanda, Austria, Portugalia, Grecia, Irlanda, Moldova, Danemarca, Suedia, Norvegia și Finlanda. Transportatorii noștri operează pe peste 200 rute internaționale regulate.' 
+        a: 'Poți selecta țările disponibile în formularul de comandă. Disponibilitatea transportului depinde de rutele și serviciile oferite de transportatorii activi.'
       },
       { 
         q: 'Care e diferența față de curierii tradiționali?', 
-        a: 'Spre deosebire de curierii mari care au tarife fixe și proceduri rigide, Curierul Perfect îți oferă: prețuri competitive prin licitație, flexibilitate maximă în negociere, servicii personalizate pentru colete nestandard, transparență totală cu recenzii și evaluări, și suport pentru rute mai puțin comune.' 
+        a: 'Platforma permite publicarea unei cereri și comunicarea directă cu transportatorii interesați. Verifică profilul și clarifică detaliile serviciului înainte de a lua o decizie.'
       },
       {
         q: 'Este sigur să folosesc transportatori independenți?',
-        a: 'Da. Siguranța ta este prioritatea noastră. Fiecare transportator trece prin verificare riguroasă în 3 etape: verificare identitate (CI/pașaport), verificare vehicul (asigurare RCA/CMR, ITP), și verificare licențe de transport de la ARR. Sistemul nostru de recenzii permite comunitatea să elimine natural transportatorii neserioși.'
+        a: 'Unele conturi de transportator sunt marcate ca verificate după ce administratorii examinează documentele trimise. Verifică starea afișată în profil și cere transportatorului orice informații suplimentare de care ai nevoie.'
       }
     ]
   },
@@ -41,40 +41,40 @@ const faqs = [
     questions: [
       { 
         q: 'Cum plasez o comandă?', 
-        a: 'Procesul e simplu în 6 pași: intri pe "Plasează comandă", completezi formularul cu detaliile transportului, creezi cont sau te loghezi, postezi cererea, primești oferte în 2-48 ore, compari ofertele și alegi transportatorul preferat. Total durează 3-5 minute să completezi formularul.' 
+        a: 'Deschide formularul, completează detaliile cererii și autentifică-te sau creează un cont pentru a o trimite. După publicare, poți comunica prin chat cu transportatorii interesați.'
       },
       { 
         q: 'Cât durează până primesc oferte?', 
-        a: 'Primul răspuns vine de obicei în 2-6 ore pe rutele populare (București-Germania/UK/Italia) și în 12-48 ore pe rutele mai rare. Pe rute foarte solicitate poți primi 5-10 oferte.' 
+        a: 'Timpul și numărul răspunsurilor depind de disponibilitatea transportatorilor pentru ruta și serviciul cerut.'
       },
       { 
         q: 'Pot anula sau modifica o comandă?', 
-        a: 'Da. Înainte de a confirma un transportator - anulare/modificare 100% gratuită oricând. După confirmare dar înainte de ridicare - discuți direct cu transportatorul. După ridicare - anularea nu mai e posibilă, dar poți redirecționa coletul dacă transportatorul acceptă.' 
+        a: 'Poți modifica sau anula o cerere nouă din cont. Dacă ai început deja colaborarea cu un transportator, discută direct cu acesta pentru a stabili pașii următori.'
       },
       { 
         q: 'Ce se întâmplă dacă coletul se pierde sau e deteriorat?', 
-        a: 'Avem sistem de protecție: toți transportatorii au asigurare CMR care acoperă deteriorări/pierderi. La reclamație, investigăm dovezile în max 48 ore și în funcție de vină, curierul compensează pierderea conform asigurării CMR (max 8.33 DST/kg pentru transport internațional).' 
+        a: 'Contactează transportatorul prin chat și păstrează documentele relevante. Pentru ajutor suplimentar, folosește formularul de contact sau pagina de reclamații; condițiile de răspundere depind de acordul și asigurarea transportatorului.'
       },
       { 
         q: 'Pot urmări coletul în timp real?', 
-        a: 'Depinde de transportator - circa 60% din transportatorii noștri oferă tracking GPS live prin platformă sau aplicații externe. În profilul fiecărui transportator vezi dacă oferă "Tracking GPS" ca feature.' 
+        a: 'Platforma nu oferă urmărire GPS în timp real. Întreabă transportatorul ce actualizări poate furniza pe durata transportului.'
       }
     ]
   },
   {
-    category: 'Prețuri și plată',
+    category: 'Înțelegeri și plată',
     questions: [
       { 
-        q: 'Cum se stabilesc prețurile?', 
-        a: 'Prețurile variază bazat pe: distanță (tarif/km scade la distanțe mari), volum/greutate, urgență (transport rapid costă mai mult), și sezon. Transportatorii concurează pentru comanda ta, ceea ce asigură prețuri competitive.' 
+        q: 'Cum discut despre condițiile colaborării?',
+        a: 'Folosește chat-ul pentru a clarifica serviciul, programul, responsabilitățile și orice alte condiții direct cu transportatorul.'
       },
       { 
-        q: 'Există costuri ascunse?', 
-        a: 'Curierul Perfect NU adaugă niciun comision sau taxă pe tranzacție - plătești exact suma negociată cu transportatorul. Pot apărea costuri suplimentare pentru cerințe speciale neprecizate inițial sau taxe vamale la transport în UK/Norvegia.' 
+        q: 'Cum se face plata transportului?',
+        a: 'Platforma nu procesează plăți. Stabilește modalitatea de plată direct cu transportatorul și verifică toate condițiile înainte de a confirma.'
       },
       { 
-        q: 'Cum și când plătesc transportatorul?', 
-        a: 'Metoda de plată o negociezi direct cu transportatorul în chat. Opțiuni comune: cash la ridicare (40% cazuri), cash la livrare (30% cazuri), transfer bancar 50% avans + 50% la livrare (20% cazuri), sau transfer bancar 100% anticipat pentru transportatori cu rating excelent.' 
+        q: 'Ce trebuie să clarific înainte de transport?',
+        a: 'Confirmă în scris detaliile serviciului, programul, modalitatea de plată și responsabilitățile fiecărei părți.'
       }
     ]
   },
@@ -83,15 +83,15 @@ const faqs = [
     questions: [
       { 
         q: 'Cum sunt verificați curierii din platformă?', 
-        a: 'Proces de verificare în 4 etape: verificare identitate (CI/pașaport, cazier fiscal), verificare vehicul (RCA, ITP, certificat înmatriculare), licențe și autorizații (licență ARR, asigurare CMR), și monitorizare continuă prin sistem de recenzii și rating.' 
+        a: 'Administratorii examinează documentele trimise de transportatori și actualizează starea de verificare a contului. Verifică indicatorul afișat în profil; acesta nu înlocuiește verificarea condițiilor și documentelor relevante pentru transportul tău.'
       },
       { 
         q: 'Ce înseamnă badge-urile din profilul transportatorilor?', 
-        a: 'Badge-urile ajută la identificare: ✓ VERIFICAT (a trecut verificarea), ⭐ TOP CURIER (rating 4.8+ și >50 comenzi), 🛡️ ASIGURARE EXTINSĂ (asigurare CMR peste minim), 🚛 FIRMĂ VERIFICATĂ (emite facturi), ⚡ RĂSPUNS RAPID (<2 ore), 📍 TRACKING GPS (urmărire live).' 
+        a: 'Indicatorul „Verificat” înseamnă că administratorii au aprobat documentele solicitate pentru cont. Nu reprezintă un rating și nu garantează disponibilitatea unui anumit serviciu.'
       },
       { 
         q: 'Ce fac dacă am probleme cu un transport?', 
-        a: 'Protocol în 3 niveluri: comunicare directă prin chat în primele 24 ore, escaladare la Suport dacă nu se rezolvă (investigație în max 12 ore), și reclamație oficială pentru cazuri grave (investigație 5-7 zile, posibilă compensație financiară).' 
+        a: 'Încearcă mai întâi să clarifici problema cu transportatorul prin chat. Dacă ai nevoie de ajutor suplimentar, contactează echipa prin pagina de contact sau trimite o reclamație.'
       }
     ]
   },
@@ -100,15 +100,15 @@ const faqs = [
     questions: [
       {
         q: 'Cum funcționează transportul de animale de companie?',
-        a: 'Transport animale necesită: pașaport european pentru animale, vaccin antirabic valabil, cip electronic, și transportatori cu autorizație ANSVSA. Vehiculele sunt adaptate cu cuști de siguranță, aerisire și temperatură controlată. Transport câine/pisică România-Germania: 150-300 EUR.'
+        a: 'Cerințele pentru transportul animalelor depind de specie, rută și reglementările aplicabile. Confirmă documentele și condițiile de transport direct cu transportatorul înainte de a trimite cererea.'
       },
       {
         q: 'Oferiti transport refrigerat?',
-        a: 'Da, avem transportatori cu vehicule frigorifice pentru produse alimentare, medicamente și flori. Costul este +30-50% față de transport standard. Transportatori cu badge "🧊 Transport refrigerat" au certificări sanitare ANSVSA valide.'
+        a: 'Verifică dacă serviciul necesar poate fi selectat în formular și discută cerințele speciale direct cu transportatorul. Nu presupune că vehicule sau certificări specifice sunt disponibile.'
       },
       {
         q: 'Pot trimite bunuri foarte grele sau supradimensionate?',
-        a: 'Da, pentru bunuri industriale avem transportatori specializați: paleți standard (EUR 120x80cm, max 500kg), bunuri supradimensionate cu vehicule speciale (platformă, macara). Grupaj palet România-Germania: 150-400 RON.'
+        a: 'Descrie dimensiunile, greutatea și cerințele bunului în cerere. Transportatorul poate confirma dacă dispune de vehiculul și echipamentul necesar.'
       }
     ]
   }

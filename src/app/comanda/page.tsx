@@ -4,11 +4,13 @@ import { useState, useEffect, useCallback, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { countries, judetByCountry } from '@/lib/constants';
 import { getOraseForRegion } from '@/lib/cities';
 import { getNextOrderNumber } from '@/utils/orderHelpers';
+import { toPublicOrder } from '@/utils/publicOrder';
+import { trackEvent } from '@/components/GoogleAnalytics';
 import { showSuccess, showError } from '@/lib/toast';
 import TransportDetailsStep from './components/steps/TransportDetailsStep';
 import OptionsReviewStep from './components/steps/OptionsReviewStep';
@@ -125,13 +127,6 @@ function ComandaForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const serviciu = searchParams?.get('serviciu');
-
-  // Protecție - redirectează dacă nu este autentificat sau nu este client
-  useEffect(() => {
-    if (!loading && (!user || user.role !== 'client')) {
-      router.push('/login?role=client');
-    }
-  }, [user, loading, router]);
 
   // Form state
   const [step, setStep] = useState(1);
@@ -389,6 +384,20 @@ function ComandaForm() {
     
     if (!validateStep(step)) return;
 
+    if (!user || user.role !== 'client') {
+      try {
+        localStorage.setItem('comanda_step', step.toString());
+        localStorage.setItem('comanda_service', selectedService);
+        localStorage.setItem('comanda_formData', JSON.stringify(formData));
+      } catch (error) {
+        console.error('Error saving order draft before authentication:', error);
+        showError('Nu am putut salva comanda. Încearcă din nou.');
+        return;
+      }
+      router.push('/login?role=client&returnTo=%2Fcomanda');
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -396,7 +405,7 @@ function ComandaForm() {
       const orderNumber = await getNextOrderNumber();
       
       const orderData = {
-        uid_client: user?.uid || 'guest',
+        uid_client: user.uid,
         serviciu: selectedService,
         orderNumber,
         ...formData,
@@ -405,7 +414,12 @@ function ComandaForm() {
         timestamp: Date.now(),
       };
 
-      await addDoc(collection(db, 'comenzi'), orderData);
+      const orderRef = doc(collection(db, 'comenzi'));
+      const batch = writeBatch(db);
+      batch.set(orderRef, orderData);
+      batch.set(doc(db, 'comenzi_public', orderRef.id), toPublicOrder(orderData));
+      await batch.commit();
+      trackEvent('order_submitted', { service: selectedService });
       showSuccess('Comanda a fost trimisă cu succes! Vei primi oferte de la parteneri în 24-48 ore.');
       
       // Curăță localStorage
@@ -461,7 +475,7 @@ function ComandaForm() {
   );
 
   // Loading state
-  if (loading || !user) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-linear-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center">
         <div className="text-center">

@@ -9,8 +9,24 @@ service cloud.firestore {
     
     // Helper function to check if user is admin
     function isAdmin() {
-      return isAuthenticated() && 
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isVerifiedCourier() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'curier' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.verified == true;
+    }
+
+    function messageOrderExists() {
+      return exists(/databases/$(database)/documents/comenzi/$(request.resource.data.orderId));
+    }
+
+    function messageOrder() {
+      return get(/databases/$(database)/documents/comenzi/$(request.resource.data.orderId)).data;
     }
     
     // Fields only an admin may set or change
@@ -24,12 +40,10 @@ service cloud.firestore {
 
     // Users collection - base profiles with role
     match /users/{userId} {
-      // Own doc (by id or by uid field, for where('uid', '==', ...) queries), admin,
-      // or courier profiles (clients need courier names in chats)
+      // Private account data is visible only to its owner and admins.
       allow read: if isAuthenticated() && (
         userId == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        resource.data.role == 'curier' ||
         isAdmin());
       // Self-registration can only pick client or curier, never admin or pre-verified
       allow create: if isAuthenticated() && request.auth.uid == userId &&
@@ -43,12 +57,30 @@ service cloud.firestore {
     
     // Extended courier profiles
     match /profil_curier/{userId} {
-      allow read: if isAuthenticated(); // Public read (clients need to see)
+      allow read: if isAuthenticated() && (userId == request.auth.uid || isAdmin());
       allow create: if isAdmin() || (isAuthenticated() && userId == request.auth.uid &&
         !request.resource.data.keys().hasAny(privilegedCourierFields()));
       allow update: if isAdmin() || (isAuthenticated() && userId == request.auth.uid &&
         !request.resource.data.diff(resource.data).affectedKeys().hasAny(privilegedCourierFields()));
       allow delete: if isAdmin() || (isAuthenticated() && userId == request.auth.uid);
+    }
+
+    match /profil_curier_public/{userId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.verified == true || userId == request.auth.uid || isAdmin());
+      allow create: if isAdmin() ||
+        (isAuthenticated() && userId == request.auth.uid &&
+         request.resource.data.verified == false &&
+         request.resource.data.keys().hasOnly([
+           'firma', 'profileImage', 'serviciiOferite', 'nrLivrari', 'verified'
+         ]));
+      allow update: if isAdmin() ||
+        (isAuthenticated() && userId == request.auth.uid &&
+         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['verified']) &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+           'firma', 'profileImage', 'serviciiOferite', 'nrLivrari'
+         ]));
+      allow delete: if isAdmin();
     }
     
     // Extended client profiles
@@ -57,33 +89,128 @@ service cloud.firestore {
       allow write: if isAuthenticated() && (userId == request.auth.uid || isAdmin());
     }
     
-    // Orders - simplified without status checks
+    // Full order details stay private until the client or an assigned courier can read them.
     match /comenzi/{docId} {
-      // Clients read own orders, couriers read all orders, admin reads everything
-      allow read: if isAuthenticated() && 
-        (request.auth.uid != null && 
-         (resource == null || // Allow queries even if no documents exist
-          resource.data.uid_client == request.auth.uid || 
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'curier' ||
-          isAdmin()));
+      allow read: if isAuthenticated() &&
+        (resource.data.uid_client == request.auth.uid ||
+         resource.data.courierId == request.auth.uid ||
+         isAdmin());
       // Clients create orders
       allow create: if isAuthenticated() && 
         request.resource.data.uid_client == request.auth.uid;
-      // Clients, couriers, and admin can update
-      allow update: if isAuthenticated() && 
-        (resource.data.uid_client == request.auth.uid || 
-         resource.data.courierId == request.auth.uid ||
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'curier' ||
-         isAdmin());
+      // Owners may archive/cancel their own orders; couriers can only update
+      // workflow fields, and only verified couriers can do so.
+      allow update: if isAdmin() ||
+        (isAuthenticated() && resource.data.uid_client == request.auth.uid &&
+         (
+           request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['archived', 'archivedAt', 'updatedAt']) ||
+           (resource.data.status in ['noua', 'in_lucru'] &&
+            request.resource.data.status == 'anulata' &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'statusUpdatedAt', 'updatedAt'])) ||
+           (resource.data.status == 'in_lucru' &&
+            request.resource.data.status == 'livrata' &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'statusUpdatedAt', 'finalizataAt', 'updatedAt']))
+         )) ||
+        (isVerifiedCourier() &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+           'status', 'statusUpdatedAt', 'inLucruAt', 'finalizataAt',
+           'courierId', 'courierName', 'dismissedBy', 'offerCourierIds', 'updatedAt'
+         ]) &&
+         (
+           (resource.data.status == 'noua' &&
+            request.resource.data.status == 'in_lucru' &&
+            request.resource.data.courierId == request.auth.uid &&
+            !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['finalizataAt'])) ||
+           (resource.data.status == 'in_lucru' &&
+            resource.data.courierId == request.auth.uid &&
+            request.resource.data.status == 'livrata') ||
+           (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['dismissedBy']) &&
+            request.resource.data.dismissedBy.toSet()
+              .difference(resource.data.get('dismissedBy', []).toSet())
+              .hasOnly([request.auth.uid])) ||
+           (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['offerCourierIds']) &&
+            request.resource.data.offerCourierIds.toSet()
+              .difference(resource.data.get('offerCourierIds', []).toSet())
+              .hasOnly([request.auth.uid]))
+         ));
       // Clients can delete own orders, admin can delete any order
       allow delete: if isAuthenticated() && 
         (resource.data.uid_client == request.auth.uid || isAdmin());
+    }
+
+    // Public, redacted projection used only for verified couriers browsing requests.
+    match /comenzi_public/{docId} {
+      allow read: if isAuthenticated() &&
+        ((isVerifiedCourier() && resource.data.status == 'noua' &&
+          resource.data.archived == false) ||
+         resource.data.uid_client == request.auth.uid ||
+         resource.data.courierId == request.auth.uid ||
+         isAdmin());
+      allow create: if isAdmin() || (isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'client' &&
+        request.resource.data.uid_client == request.auth.uid &&
+        request.resource.data.status == 'noua' &&
+        request.resource.data.archived == false &&
+        request.resource.data.keys().hasOnly([
+          'uid_client', 'orderNumber', 'serviciu', 'status', 'createdAt',
+          'timestamp', 'tara_ridicare', 'judet_ridicare', 'tara_livrare',
+          'judet_livrare', 'tip_programare', 'data_ridicare', 'data_ridicare_end',
+          'greutate', 'lungime', 'latime', 'inaltime', 'cantitate', 'tip_vehicul',
+          'tip_animal', 'echipa_necesara', 'optiuni', 'tip_ofertanti', 'max_oferte',
+          'archived', 'dismissedBy'
+        ]));
+      allow update: if isAdmin() ||
+        (isAuthenticated() && resource.data.uid_client == request.auth.uid &&
+         (
+           (request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['archived']) && request.resource.data.archived == true) ||
+           (resource.data.status in ['noua', 'in_lucru'] &&
+            request.resource.data.status == 'anulata' &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status']))
+         )) ||
+        (isVerifiedCourier() &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+           'status', 'dismissedBy'
+         ]) &&
+         (
+           (resource.data.status == 'noua' &&
+            request.resource.data.status == 'in_lucru' &&
+            getAfter(/databases/$(database)/documents/comenzi/$(docId)).data.courierId ==
+              request.auth.uid &&
+            getAfter(/databases/$(database)/documents/comenzi/$(docId)).data.status ==
+              'in_lucru') ||
+           (resource.data.status == 'in_lucru' &&
+            request.resource.data.status == 'livrata' &&
+            getAfter(/databases/$(database)/documents/comenzi/$(docId)).data.courierId ==
+              request.auth.uid &&
+            getAfter(/databases/$(database)/documents/comenzi/$(docId)).data.status ==
+              'livrata') ||
+           (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['dismissedBy']) &&
+            request.resource.data.dismissedBy.toSet()
+              .difference(resource.data.get('dismissedBy', []).toSet())
+              .hasOnly([request.auth.uid]))
+         ));
+      allow delete: if isAdmin();
     }
     
     // Order number counter
     match /counters/{counterId} {
       allow read: if isAuthenticated();
-      allow write: if isAuthenticated(); // Needed for transactions
+      allow create: if isAuthenticated() && counterId == 'orderNumber' &&
+        request.resource.data.keys().hasOnly(['current']) &&
+        request.resource.data.current == 141121;
+      allow update: if isAuthenticated() && counterId == 'orderNumber' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['current']) &&
+        request.resource.data.current == resource.data.current + 1;
+      allow delete: if isAdmin();
     }
     
     // Messages - 1-to-1 chat between a client and a courier for an order
@@ -97,16 +224,22 @@ service cloud.firestore {
       // Create: sender must be the authenticated user and a participant
       allow create: if isAuthenticated() && 
         request.resource.data.senderId == request.auth.uid &&
-        (request.resource.data.clientId == request.auth.uid ||
-         request.resource.data.courierId == request.auth.uid);
+        messageOrderExists() &&
+        request.resource.data.clientId == messageOrder().uid_client &&
+        (
+          (request.resource.data.clientId == request.auth.uid &&
+           request.resource.data.senderRole == 'client') ||
+          (request.resource.data.courierId == request.auth.uid &&
+           request.resource.data.senderRole == 'curier' &&
+           isVerifiedCourier())
+        );
       
       // Update: message sender, receiver (for marking as read), or admin
-      allow update: if isAuthenticated() && 
-        (resource.data.senderId == request.auth.uid || 
-         resource.data.receiverId == request.auth.uid ||
-         resource.data.clientId == request.auth.uid ||
-         resource.data.courierId == request.auth.uid ||
-         isAdmin());
+      allow update: if isAdmin() || (isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid ||
+         resource.data.courierId == request.auth.uid) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['read', 'readByClient', 'readByCourier']));
       
       // Delete: message sender, client who owns the order, or admin
       allow delete: if isAuthenticated() && 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { collection, getDocs, doc, updateDoc, getDoc, serverTimestamp, deleteField } from 'firebase/firestore';
+import { collection, getDocs, doc, updateDoc, getDoc, serverTimestamp, deleteField, setDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { showSuccess, showError } from '@/lib/toast';
 import { showConfirm } from '@/components/ui/ConfirmModal';
@@ -146,6 +146,7 @@ export default function DocumentVerificationContent() {
             verificationStatus: 'verified',
             verifiedAt: serverTimestamp()
           });
+          await setDoc(doc(db, 'profil_curier_public', courierId), { verified: true }, { merge: true });
           
           showSuccess('Document aprobat! Curierul a fost marcat ca VERIFICAT ✓');
         } else {

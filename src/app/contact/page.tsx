@@ -19,7 +19,8 @@ export default function ContactPage() {
     email: '',
     telefon: '',
     subiect: '',
-    mesaj: ''
+    mesaj: '',
+    website: ''
   });
   const [loading, setLoading] = useState(false);
 
@@ -42,8 +43,8 @@ export default function ContactPage() {
         throw new Error(data.error || 'Eroare la trimiterea mesajului');
       }
 
-      showSuccess('Mesajul tău a fost trimis! Îți vom răspunde în 24-48 ore. Verifică și inbox-ul pentru confirmare.');
-      setFormData({ nume: '', email: '', telefon: '', subiect: '', mesaj: '' });
+      showSuccess('Mesajul tău a fost trimis! Îți vom răspunde în 24-48 ore.');
+      setFormData({ nume: '', email: '', telefon: '', subiect: '', mesaj: '', website: '' });
     } catch (error) {
       showError(error instanceof Error ? error.message : 'Eroare la trimiterea mesajului. Încearcă din nou.');
     } finally {
@@ -71,6 +72,18 @@ export default function ContactPage() {
           <div className="card p-5 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Trimite-ne un mesaj</h2>
             <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+              <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                />
+              </div>
               <div>
                 <label className="block text-sm sm:text-base text-gray-300 mb-1.5 sm:mb-2">Nume complet *</label>
                 <input
