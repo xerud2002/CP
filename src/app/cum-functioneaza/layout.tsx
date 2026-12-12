@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Cum Funcționează | Curierul Perfect',
+  title: 'Cum Funcționează',
   description: 'Află cum funcționează Curierul Perfect în 5 pași simpli. Postezi cererea gratuit, primești oferte de la transportatori verificați și alegi cel mai bun preț.',
   openGraph: {
     title: 'Cum Funcționează Curierul Perfect',

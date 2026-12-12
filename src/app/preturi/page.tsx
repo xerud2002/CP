@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { serviceTypes } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Cum funcționează platforma | Curierul Perfect',
+  title: 'Cum funcționează platforma',
   description: 'Află cum publici o cerere, comunici cu transportatorii și verifici informațiile disponibile în profilurile lor.',
   alternates: {
     canonical: 'https://curierulperfect.com/preturi',

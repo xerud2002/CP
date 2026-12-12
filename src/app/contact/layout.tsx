@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact - Curierul Perfect',
+  title: 'Contact',
   description: 'Contactează echipa Curierul Perfect. Suntem aici să te ajutăm cu orice întrebare despre transport colete, persoane sau mobilă în România și Europa.',
   alternates: {
     canonical: 'https://curierulperfect.com/contact',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Contactează-ne | Curierul Perfect',
     description: 'Ai întrebări? Scrie-ne și îți răspundem rapid. Suport pentru transport România-Europa.',
     url: 'https://curierulperfect.com/contact',
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
     siteName: 'Curierul Perfect',
   },
   twitter: {
-    card: 'summary',
+    images: ['/opengraph-image'],
+    card: 'summary_large_image',
     title: 'Contact - Curierul Perfect',
     description: 'Contactează echipa Curierul Perfect pentru întrebări despre transport.',
   },

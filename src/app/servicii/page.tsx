@@ -14,9 +14,10 @@ const serviciiFaq = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Servicii Transport | Curierul Perfect',
+  title: 'Servicii Transport',
   description: 'Descoperă toate serviciile de transport oferite: colete, plicuri, persoane, electronice, animale, platformă, tractări, mobilă și paleți. Transport sigur România - Europa.',
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Servicii Transport | Curierul Perfect',
     description: 'Descoperă toate serviciile de transport oferite: colete, plicuri, persoane, electronice, animale, platformă, tractări, mobilă și paleți.',
   },

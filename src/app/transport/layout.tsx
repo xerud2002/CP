@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: 'Curierul Perfect',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Transport România - Europa',
     description: 'Transportatori verificați pentru toate rutele dintre România și Europa.',
   },

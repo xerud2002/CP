@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Întrebări Frecvente (FAQ) - Curierul Perfect',
+  title: 'Întrebări Frecvente (FAQ)',
   description: 'Găsește răspunsuri despre cereri de transport, conturi, verificarea transportatorilor și comunicarea prin Curierul Perfect.',
   alternates: {
     canonical: 'https://curierulperfect.com/faq',
