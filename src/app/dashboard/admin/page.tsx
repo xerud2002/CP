@@ -3,12 +3,13 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
-import { collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
+import { doc, updateDoc, deleteDoc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-import { User, Order } from '@/types';
+import { User, Order, UserRole } from '@/types';
 import { showSuccess, showError, showWarning } from '@/lib/toast';
 import { showConfirm } from '@/components/ui/ConfirmModal';
 import { useAdminMessageThreads } from '@/hooks/useAdminMessageThreads';
+import { useAdminDashboardData } from '@/hooks/useAdminDashboardData';
 import {
   UsersIcon,
   TruckIcon,
@@ -41,6 +42,7 @@ import {
   TabItem,
 } from '@/components/admin';
 import ArchivedOrdersContent from '@/components/admin/ArchivedOrdersContent';
+import LoadMoreButton from '@/components/ui/LoadMoreButton';
 
 // ============================================
 // MAIN COMPONENT
@@ -56,8 +58,24 @@ export default function AdminDashboard() {
     }
     return 'users';
   });
-  const [users, setUsers] = useState<User[]>([]);
-  const [orders, setOrders] = useState<Order[]>([]);
+  const {
+    users,
+    setUsers,
+    orders,
+    setOrders,
+    counts,
+    orderStats,
+    hasMoreUsers,
+    hasMoreOrders,
+    loadingMoreUsers,
+    loadingMoreOrders,
+    loadingOrderStats,
+    loadInitial,
+    loadMoreUsers,
+    loadMoreOrders,
+    refreshCounts,
+    loadOrderStats,
+  } = useAdminDashboardData();
   const [loadingData, setLoadingData] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [userFilter, setUserFilter] = useState<'all' | 'client' | 'curier'>('all');
@@ -68,7 +86,6 @@ export default function AdminDashboard() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [messageModalUser, setMessageModalUser] = useState<User | null>(null);
   const [showMessagesListModal, setShowMessagesListModal] = useState(false);
-  const [pendingDocsCount, setPendingDocsCount] = useState(0);
 
   // Track admin message threads
   const { totalUnread } = useAdminMessageThreads();
@@ -85,83 +102,34 @@ export default function AdminDashboard() {
     }
   }, [user, loading, router]);
 
-  // Load data function
+  // Load counters + first page of each list (resets pagination)
   const loadData = async () => {
     setLoadingData(true);
     try {
-      // Load users
-      const usersSnapshot = await getDocs(collection(db, 'users'));
-      const usersData: User[] = [];
-      usersSnapshot.forEach((doc) => {
-        usersData.push({ uid: doc.id, ...doc.data() } as User);
-      });
-
-      // Load client profiles to get nume/prenume
-      const clientProfilesSnapshot = await getDocs(collection(db, 'profil_client'));
-      const clientProfiles = new Map();
-      clientProfilesSnapshot.forEach((doc) => {
-        clientProfiles.set(doc.id, doc.data());
-      });
-
-      // Load courier profiles to get nume/prenume
-      const courierProfilesSnapshot = await getDocs(collection(db, 'profil_curier'));
-      const courierProfiles = new Map();
-      let pendingDocuments = 0;
-      courierProfilesSnapshot.forEach((doc) => {
-        const data = doc.data();
-        courierProfiles.set(doc.id, data);
-        // Count pending documents
-        if (data.documents) {
-          Object.values(data.documents).forEach((docData: unknown) => {
-            const document = docData as { status?: string };
-            if (document.status === 'pending') {
-              pendingDocuments++;
-            }
-          });
-        }
-      });
-      setPendingDocsCount(pendingDocuments);
-
-      // Merge profile data with users
-      usersData.forEach(user => {
-        if (user.role === 'client' && clientProfiles.has(user.uid)) {
-          const profile = clientProfiles.get(user.uid);
-          user.nume = profile.nume || user.nume;
-          user.prenume = profile.prenume || user.prenume;
-          user.telefon = profile.telefon || user.telefon;
-        } else if (user.role === 'curier' && courierProfiles.has(user.uid)) {
-          const profile = courierProfiles.get(user.uid);
-          user.nume = profile.nume || user.nume;
-          user.prenume = profile.prenume || user.prenume;
-          user.telefon = profile.telefon || user.telefon;
-          user.firma = profile.firma; // Company name for couriers
-        }
-      });
-
-      setUsers(usersData);
-
-      // Load orders
-      const ordersSnapshot = await getDocs(
-        query(collection(db, 'comenzi'), orderBy('timestamp', 'desc'))
-      );
-      const ordersData: Order[] = [];
-      ordersSnapshot.forEach((doc) => {
-        const orderData = doc.data();
-        ordersData.push({ id: doc.id, ...orderData } as Order);
-      });
-      setOrders(ordersData);
-      
+      await loadInitial();
       // Only show success message if not initial load
       if (!isInitialLoad) {
-        showSuccess('Date încărcate cu succes!');
+        showSuccess('Date ?nc?rcate cu succes!');
       }
       setIsInitialLoad(false);
     } catch (error) {
       console.error('Error loading data:', error);
-      showError('Eroare la încărcarea datelor.');
+      showError('Eroare la ?nc?rcarea datelor.');
     } finally {
       setLoadingData(false);
     }
+  };
+
+  const refreshCountsSafe = () => {
+    refreshCounts().catch((error) => console.error('Error refreshing counts:', error));
+  };
+
+  const handleLoadMoreUsers = () => {
+    loadMoreUsers().catch(showError);
+  };
+
+  const handleLoadMoreOrders = () => {
+    loadMoreOrders().catch(showError);
   };
 
   // Auto-load data when component mounts
@@ -172,6 +140,13 @@ export default function AdminDashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
+  // Detailed order aggregates are only needed by the stats/monetization tabs
+  useEffect(() => {
+    if (user?.role !== 'admin' || orderStats || loadingOrderStats) return;
+    if (activeTab !== 'stats' && activeTab !== 'monetizare') return;
+    loadOrderStats().catch(showError);
+  }, [activeTab, user, orderStats, loadingOrderStats, loadOrderStats]);
+
   const handleRoleChange = async (uid: string, newRole: string) => {
     try {
       await updateDoc(doc(db, 'users', uid), { 
@@ -179,7 +154,8 @@ export default function AdminDashboard() {
         updatedAt: serverTimestamp()
       });
       showSuccess(`Rol actualizat cu succes la ${newRole}!`);
-      loadData();
+      setUsers(prev => prev.map(u => u.uid === uid ? { ...u, role: newRole as UserRole } : u));
+      refreshCountsSafe();
     } catch (error) {
       console.error('Error updating role:', error);
       showError('Eroare la actualizarea rolului.');
@@ -188,14 +164,14 @@ export default function AdminDashboard() {
 
   const handleDeleteUser = async (uid: string) => {
     if (uid === user?.uid) {
-      showWarning('Nu poți șterge propriul cont!');
+      showWarning('Nu po?i ?terge propriul cont!');
       return;
     }
     const confirmed = await showConfirm({
-      title: 'Șterge utilizator',
-      message: 'Ești sigur că vrei să ștergi acest utilizator? Această acțiune este permanentă și nu poate fi anulată.',
-      confirmText: 'Șterge',
-      cancelText: 'Anulează',
+      title: '?terge utilizator',
+      message: 'E?ti sigur c? vrei s? ?tergi acest utilizator? Aceast? ac?iune este permanent? ?i nu poate fi anulat?.',
+      confirmText: '?terge',
+      cancelText: 'Anuleaz?',
       variant: 'danger'
     });
     if (!confirmed) {
@@ -203,11 +179,12 @@ export default function AdminDashboard() {
     }
     try {
       await deleteDoc(doc(db, 'users', uid));
-      showSuccess('Utilizator șters cu succes!');
-      loadData();
+      showSuccess('Utilizator ?ters cu succes!');
+      setUsers(prev => prev.filter(u => u.uid !== uid));
+      refreshCountsSafe();
     } catch (error) {
       console.error('Error deleting user:', error);
-      showError('Eroare la ștergerea utilizatorului.');
+      showError('Eroare la ?tergerea utilizatorului.');
     }
   };
 
@@ -224,7 +201,8 @@ export default function AdminDashboard() {
       }, { merge: true });
       await batch.commit();
       showSuccess(`Status actualizat la ${newStatus}!`);
-      loadData();
+      setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: newStatus as Order['status'] } : o));
+      refreshCountsSafe();
     } catch (error) {
       console.error('Error updating order status:', error);
       showError('Eroare la actualizarea statusului comenzii.');
@@ -255,8 +233,8 @@ export default function AdminDashboard() {
         }
       }
       
-      showSuccess(newStatus ? 'Curier marcat ca verificat!' : 'Verificare anulată!');
-      loadData();
+      showSuccess(newStatus ? 'Curier marcat ca verificat!' : 'Verificare anulat?!');
+      setUsers(prev => prev.map(u => u.uid === uid ? { ...u, verified: newStatus } : u));
     } catch (error) {
       console.error('Error toggling verification:', error);
       showError('Eroare la modificarea statusului de verificare.');
@@ -272,20 +250,22 @@ export default function AdminDashboard() {
     setMessageModalUser(user);
   };
 
-  // Calculate stats
-  const clientsCount = users.filter(u => u.role === 'client').length;
-  const couriersCount = users.filter(u => u.role === 'curier').length;
-  const pendingOrders = orders.filter(o => o.status === 'noua').length;
+  // Server-side totals (whole collections), not just the loaded pages
+  const usersTotal = counts?.usersTotal ?? users.length;
+  const clientsCount = counts?.clients ?? users.filter(u => u.role === 'client').length;
+  const couriersCount = counts?.couriers ?? users.filter(u => u.role === 'curier').length;
+  const pendingOrders = counts?.ordersByStatus.noua ?? orders.filter(o => o.status === 'noua').length;
+  const pendingDocsCount = counts?.pendingDocuments ?? 0;
 
   const stats: StatItem[] = [
-    { icon: UsersIcon, label: 'Total utilizatori', value: users.length, trend: '+5 săptămâna aceasta', trendUp: true, color: 'text-blue-400', bgColor: 'bg-blue-500/20' },
+    { icon: UsersIcon, label: 'Total utilizatori', value: usersTotal, trend: '+5 săptămâna aceasta', trendUp: true, color: 'text-blue-400', bgColor: 'bg-blue-500/20' },
     { icon: UserIcon, label: 'Clienți', value: clientsCount, color: 'text-emerald-400', bgColor: 'bg-emerald-500/20' },
     { icon: TruckIcon, label: 'Curieri', value: couriersCount, color: 'text-orange-400', bgColor: 'bg-orange-500/20' },
     { icon: PackageIcon, label: 'Comenzi noi', value: pendingOrders, trend: 'În așteptare', trendUp: false, color: 'text-yellow-400', bgColor: 'bg-yellow-500/20' },
   ];
 
   const tabs: TabItem[] = [
-    { id: 'users', label: 'Utilizatori', icon: UsersIcon, badge: users.length },
+    { id: 'users', label: 'Utilizatori', icon: UsersIcon, badge: usersTotal },
     { id: 'orders', label: 'Comenzi', icon: PackageIcon, badge: pendingOrders },
     { id: 'archived', label: 'Arhivă', icon: PackageIcon },
     { id: 'documents', label: 'Documente', icon: DocumentCheckIcon, badge: pendingDocsCount > 0 ? pendingDocsCount : undefined },
@@ -377,7 +357,7 @@ export default function AdminDashboard() {
                         : 'text-gray-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
-                    Toți <span className="text-gray-500 hidden sm:inline">({users.length})</span><span className="text-gray-500 sm:hidden">({users.length})</span>
+                    Toți <span className="text-gray-500 hidden sm:inline">({usersTotal})</span><span className="text-gray-500 sm:hidden">({usersTotal})</span>
                   </button>
                   <button
                     onClick={() => setUserFilter('client')}
@@ -498,16 +478,42 @@ export default function AdminDashboard() {
                 statusFilter={statusFilter}
                 verificationFilter={verificationFilter}
               />
+              {hasMoreUsers && (
+                <>
+                  {searchQuery.trim() && (
+                    <p className="text-gray-500 text-xs text-center">
+                      Căutarea și filtrele se aplică doar utilizatorilor încărcați.
+                    </p>
+                  )}
+                  <LoadMoreButton
+                    onClick={handleLoadMoreUsers}
+                    loading={loadingMoreUsers}
+                    loadedCount={users.length}
+                    totalCount={usersTotal}
+                  />
+                </>
+              )}
             </div>
           )}
 
           {/* Orders Tab */}
           {activeTab === 'orders' && (
-            <OrdersTable 
-              orders={orders} 
-              onStatusChange={handleStatusChange}
-              onViewDetails={setSelectedOrder}
-            />
+            <div className="space-y-3">
+              <OrdersTable 
+                orders={orders} 
+                totalCounts={counts ? { all: counts.ordersTotal, ...counts.ordersByStatus } : undefined}
+                onStatusChange={handleStatusChange}
+                onViewDetails={setSelectedOrder}
+              />
+              {hasMoreOrders && (
+                <LoadMoreButton
+                  onClick={handleLoadMoreOrders}
+                  loading={loadingMoreOrders}
+                  loadedCount={orders.length}
+                  totalCount={counts?.ordersTotal}
+                />
+              )}
+            </div>
           )}
 
           {/* Archived Orders Tab */}
@@ -518,12 +524,17 @@ export default function AdminDashboard() {
 
           {/* Stats Tab */}
           {activeTab === 'stats' && (
-            <StatsContent users={users} orders={orders} />
+            <StatsContent users={users} orders={orders} counts={counts} orderStats={orderStats} />
           )}
 
           {/* Monetizare Tab */}
           {activeTab === 'monetizare' && (
-            <MonetizareContent users={users} orders={orders} />
+            <MonetizareContent
+              users={users}
+              orders={orders}
+              couriersCount={counts?.couriers}
+              deliveredByService={orderStats?.deliveredByService}
+            />
           )}
 
           {/* Settings Tab */}

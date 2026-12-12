@@ -1,6 +1,11 @@
 import { MetadataRoute } from 'next';
 import { serviceTypes } from '@/lib/constants';
 import { transportRoutes } from './transport/[ruta]/page';
+import { getPublishedArticles } from '@/content/ghid';
+
+// Regenerate hourly so scheduled /ghid articles appear without a redeploy
+// Rendered per request so scheduled articles go live exactly on their publish date.
+export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://curierulperfect.com';
@@ -142,5 +147,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...mainPages, ...servicePages, ...routePages, ...staticPages, ...legalPages];
+  // Guide articles - only those already published (publishDate <= today in Bucharest)
+  const guidePages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/ghid`,
+      changeFrequency: 'daily',
+      priority: 0.75,
+    },
+    ...getPublishedArticles().map(article => ({
+      url: `${baseUrl}/ghid/${article.slug}`,
+      lastModified: article.updatedDate || article.publishDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.65,
+    })),
+  ];
+
+  return [...mainPages, ...servicePages, ...routePages, ...guidePages, ...staticPages, ...legalPages];
 }

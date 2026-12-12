@@ -3,47 +3,47 @@ import { Metadata } from 'next';
 const servicesMetadata: Record<string, { title: string; description: string; keywords: string[] }> = {
   colete: {
     title: 'Transport Colete România - Europa',
-    description: 'Trimite colete rapid și sigur între România și UK, Germania, Italia, Spania. Curieri verificați, tracking în timp real. Livrare în 24-72h.',
+    description: 'Publică gratuit o cerere de transport colete între România și Europa și discută în chat cu transportatori interesați.',
     keywords: ['transport colete romania', 'trimite colete uk', 'curier romania germania', 'transport colete europa', 'colete romania anglia'],
   },
   persoane: {
     title: 'Transport Persoane România - Europa',
-    description: 'Transport persoane România-Europa. Curse zilnice către UK, Germania, Italia. Microbuze moderne, WiFi, bagaj 30kg inclus.',
+    description: 'Cereri gratuite de transport persoane între România și Europa. Discută în chat cu transportatorii despre program și bagaje.',
     keywords: ['transport persoane romania', 'curse romania anglia', 'transport persoane germania', 'microbuz romania uk', 'curse romania italia'],
   },
   mobila: {
     title: 'Mutări Internaționale România - Europa',
-    description: 'Mutări complete România-Europa. Transport mobilă, electrocasnice. Transportatori verificați cu recenzii reale.',
+    description: 'Mutări și transport mobilă între România și Europa. Publică gratuit cererea și discută în chat cu transportatorii.',
     keywords: ['mutari internationale', 'transport mobila romania', 'mutari romania anglia', 'transport mobilier europa', 'mutari romania germania'],
   },
   animale: {
     title: 'Transport Animale România - Europa',
-    description: 'Transport autorizat animale de companie. Vehicule climatizate, îngrijire pe drum. Transport câini și pisici în UK, Germania.',
+    description: 'Transport câini și pisici între România și Europa: documente necesare și întrebări pentru transportator. Cerere gratuită.',
     keywords: ['transport animale romania', 'transport caini uk', 'transport pisici europa', 'transport animale companie', 'curier animale'],
   },
   platforma: {
     title: 'Transport Auto pe Platformă Europa',
-    description: 'Transport mașini pe platformă în toată Europa. Vehicule de lux, defecte sau utilaje. Asigurare completă.',
+    description: 'Transport auto pe platformă între România și Europa. Publică gratuit cererea și discută în chat cu transportatorii.',
     keywords: ['transport auto platforma', 'transport masini europa', 'platforma auto romania', 'transport vehicule', 'transport auto uk'],
   },
   tractari: {
-    title: 'Tractări Auto și Asistență Rutieră',
-    description: 'Tractări auto și asistență rutieră 24/7 în toată Europa. Intervenție rapidă, depanare la fața locului.',
-    keywords: ['tractari auto', 'asistenta rutiera europa', 'tractari romania', 'depanare auto', 'tractari 24/7'],
+    title: 'Tractări auto România - Europa',
+    description: 'Tractări pentru vehicule avariate între România și Europa. Publică gratuit cererea și discută cu transportatorii.',
+    keywords: ['tractari auto', 'asistenta rutiera europa', 'tractari romania', 'depanare auto', 'tractari internationale'],
   },
   electronice: {
     title: 'Transport Electronice România - Europa',
-    description: 'Transport sigur TV, electrocasnice, echipamente IT. Transportatori verificați.',
+    description: 'Transport televizoare, electrocasnice și echipamente IT între România și Europa. Sfaturi de ambalare. Cerere gratuită.',
     keywords: ['transport electronice', 'transport electrocasnice', 'transport tv europa', 'curier electronice', 'transport it'],
   },
   plicuri: {
     title: 'Curierat Documente Expres Europa',
-    description: 'Curierat expres documente în 24-48h. Confirmare livrare, tracking în timp real.',
+    description: 'Trimite acte și documente între România și Europa prin transportatori de pe ruta ta. Cerere gratuită.',
     keywords: ['curierat documente', 'transport plicuri', 'curier expres', 'transport documente europa', 'curierat rapid'],
   },
   paleti: {
     title: 'Transport Paleți România - Europa',
-    description: 'Transport paleți de la 1 palet la camioane complete. Grupaj economic, documentație completă.',
+    description: 'Transport paleți și marfă paletizată între România și Europa. Publică gratuit cererea și discută cu transportatorii.',
     keywords: ['transport paleti', 'transport marfa paletizata', 'grupaj romania', 'transport paleti europa', 'logistica'],
   },
 };
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (!meta) {
     return {
-      title: 'Serviciu negăsit | Curierul Perfect',
+      title: 'Serviciu negăsit',
     };
   }
 

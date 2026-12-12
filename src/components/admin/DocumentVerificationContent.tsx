@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { collection, getDocs, doc, updateDoc, getDoc, serverTimestamp, deleteField, setDoc } from 'firebase/firestore';
+import { useState, useEffect, useRef } from 'react';
+import { useDialog } from '@/hooks/useDialog';
+import { collection, getDocs, query, where, doc, updateDoc, getDoc, serverTimestamp, deleteField, setDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { showSuccess, showError } from '@/lib/toast';
 import { showConfirm } from '@/components/ui/ConfirmModal';
@@ -36,6 +37,16 @@ export default function DocumentVerificationContent() {
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [selectedDocKey, setSelectedDocKey] = useState('');
   const [isInitialized, setIsInitialized] = useState(false);
+  const rejectDialogRef = useRef<HTMLDivElement>(null);
+
+  const closeRejectModal = () => {
+    setShowRejectModal(false);
+    setRejectionReason('');
+    setSelectedDocKey('');
+    setSelectedCourier(null);
+  };
+
+  useDialog(rejectDialogRef, showRejectModal, closeRejectModal);
 
   // Load filter status from localStorage on mount
   useEffect(() => {
@@ -61,7 +72,7 @@ export default function DocumentVerificationContent() {
     setLoading(true);
     try {
       const couriersSnapshot = await getDocs(collection(db, 'profil_curier'));
-      const usersSnapshot = await getDocs(collection(db, 'users'));
+      const usersSnapshot = await getDocs(query(collection(db, 'users'), where('role', '==', 'curier')));
       
       const usersMap = new Map();
       usersSnapshot.forEach((doc) => {
@@ -417,10 +428,11 @@ export default function DocumentVerificationContent() {
                         {doc.status !== 'approved' && (
                           <button
                             onClick={() => handleApproveDocument(courier.uid, docKey)}
+                            aria-label="Aprobă documentul"
                             className="p-2 text-gray-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all"
                             title="Aprobă"
                           >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
                           </button>
@@ -428,20 +440,22 @@ export default function DocumentVerificationContent() {
                         {doc.status !== 'rejected' && (
                           <button
                             onClick={() => handleRejectDocument(courier.uid, docKey)}
+                            aria-label="Respinge documentul"
                             className="p-2 text-gray-400 hover:text-orange-400 hover:bg-orange-500/10 rounded-lg transition-all"
                             title="Respinge"
                           >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
                           </button>
                         )}
                         <button
                           onClick={() => handleDeleteDocument(courier.uid, docKey)}
+                          aria-label="Șterge documentul"
                           className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all"
                           title="Șterge document"
                         >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                           </svg>
                         </button>
@@ -459,26 +473,22 @@ export default function DocumentVerificationContent() {
       {/* Rejection modal */}
       {showRejectModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-slate-800 rounded-xl border border-white/10 max-w-md w-full p-6">
-            <h3 className="text-xl font-bold text-white mb-4">Respinge Document</h3>
-            <p className="text-gray-400 mb-4">
+          <div ref={rejectDialogRef} role="dialog" aria-modal="true" aria-labelledby="reject-document-title" aria-describedby="reject-document-desc" className="bg-slate-800 rounded-xl border border-white/10 max-w-md w-full p-6">
+            <h3 id="reject-document-title" className="text-xl font-bold text-white mb-4">Respinge Document</h3>
+            <p id="reject-document-desc" className="text-gray-400 mb-4">
               Introdu motivul pentru respingerea documentului. Curierul va trebui să încarce un document nou.
             </p>
             <textarea
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
+              aria-label="Motivul respingerii"
               placeholder="Ex: Documentul este expirat / Imaginea este neclară / etc."
               className="w-full px-4 py-3 bg-slate-700/50 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"
               rows={4}
             />
             <div className="flex gap-3 mt-6">
               <button
-                onClick={() => {
-                  setShowRejectModal(false);
-                  setRejectionReason('');
-                  setSelectedDocKey('');
-                  setSelectedCourier(null);
-                }}
+                onClick={closeRejectModal}
                 className="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-medium transition-all"
               >
                 Anulează

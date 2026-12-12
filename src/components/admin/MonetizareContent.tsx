@@ -14,9 +14,12 @@ import { User, Order } from './types';
 interface MonetizareContentProps {
   users: User[];
   orders: Order[];
+  /** Server-side totals; when absent, figures are computed from the loaded lists */
+  couriersCount?: number;
+  deliveredByService?: Record<string, number>;
 }
 
-export default function MonetizareContent({ users, orders }: MonetizareContentProps) {
+export default function MonetizareContent({ users, orders, couriersCount: couriersTotal, deliveredByService }: MonetizareContentProps) {
   // Collapsible sections - all expanded by default
   const [isLeadWorkflowOpen, setIsLeadWorkflowOpen] = useState(true);
   const [isCommissionOpen, setIsCommissionOpen] = useState(true);
@@ -37,28 +40,26 @@ export default function MonetizareContent({ users, orders }: MonetizareContentPr
     paleti: 30,
   });
 
-  // Calculate revenue data
-  const deliveredOrders = orders.filter(o => o.status === 'livrata');
-  const totalLeads = deliveredOrders.length;
+  // Count delivered orders by service (server-side counts when available)
+  const ordersByService = deliveredByService ?? orders
+    .filter(o => o.status === 'livrata')
+    .reduce((acc, order) => {
+      const service = order.serviciu?.toLowerCase() || 'colete';
+      acc[service] = (acc[service] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+  const totalLeads = Object.values(ordersByService).reduce((sum, n) => sum + n, 0);
   
   // Calculate total revenue based on service commissions
   const calculateTotalRevenue = () => {
-    return deliveredOrders.reduce((sum, order) => {
-      const service = order.serviciu?.toLowerCase() || 'colete';
+    return Object.entries(ordersByService).reduce((sum, [service, count]) => {
       const commission = serviceCommissions[service] || 20;
-      return sum + commission;
+      return sum + commission * count;
     }, 0);
   };
 
-  // Count orders by service
-  const ordersByService = deliveredOrders.reduce((acc, order) => {
-    const service = order.serviciu?.toLowerCase() || 'colete';
-    acc[service] = (acc[service] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
-
   const totalRevenue = calculateTotalRevenue();
-  const couriersCount = users.filter(u => u.role === 'curier').length;
+  const couriersCount = couriersTotal ?? users.filter(u => u.role === 'curier').length;
 
   // Update commission for a service
   const updateCommission = (service: string, value: number) => {

@@ -191,7 +191,7 @@ export default function FAQPage() {
               Întrebări <span className="text-gradient">Frecvente</span>
             </h1>
             <p className="text-xl text-gray-300">
-              Găsește răspunsuri rapide la cele mai comune întrebări despre Curierul Perfect
+              Găsește răspunsuri la cele mai comune întrebări despre Curierul Perfect
             </p>
           </div>
         </section>
@@ -238,30 +238,40 @@ export default function FAQPage() {
         {/* SEO content */}
         <section className="py-12 sm:py-16 px-4 bg-slate-800/30">
           <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Ghid complet pentru utilizatorii Curierul Perfect</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">Ghid pentru utilizatorii Curierul Perfect</h2>
             <p>
-              Curierul Perfect este conceput pentru a fi simplu de utilizat de oricine, indiferent de experiența cu platformele digitale. Această secțiune de întrebări frecvente este actualizată regulat pe baza întrebărilor reale primite de la utilizatorii noștri și acoperă toate aspectele importante ale platformei: cum să postezi o cerere, cum să compari ofertele, cum să comunici cu transportatorii, cum să faci plata în siguranță, cum să lași recenzii și multe altele. Pentru întrebări specifice care nu sunt acoperite aici, echipa noastră de suport este disponibilă prin formularul de contact, email și WhatsApp, răspunzând în general în câteva ore în timpul programului de lucru.
+              Curierul Perfect este o platformă gratuită pentru clienți: publici o cerere de transport, transportatorii interesați îți scriu în chat, iar tu decizi cu cine colaborezi. Platforma nu procesează plăți, nu afișează prețuri și nu are în prezent recenzii sau rating public. Prețul, data și condițiile transportului se stabilesc direct cu transportatorul.
             </p>
             <p>
-              Pentru clienții la prima utilizare a platformei, recomandăm să citești și paginile noastre dedicate Cum funcționează și Despre noi pentru o înțelegere completă a procesului și a valorilor care ne definesc. Procesul tipic durează doar 2-3 minute pentru a posta o cerere, primești oferte în câteva ore și poți finaliza un transport în 24-72 ore pentru rute interne sau 3-7 zile pentru transport internațional. Toate aceste etape sunt clare și transparente, fără surprize neplăcute.
+              Dacă folosești platforma pentru prima dată, citește și paginile{' '}
+              <Link href="/cum-functioneaza" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">Cum funcționează</Link> și{' '}
+              <Link href="/despre" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">Despre noi</Link>. Pentru sfaturi practice despre ambalare, acte și vamă, vezi{' '}
+              <Link href="/ghid" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">Ghiduri de transport</Link>.
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Aspecte tehnice și sfaturi de utilizare</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">Sfaturi pentru o cerere clară</h2>
             <p>
-              Platforma Curierul Perfect funcționează optim pe toate dispozitivele moderne: computer, tabletă, smartphone. Pentru cea mai bună experiență, recomandăm un browser modern (Chrome, Firefox, Safari, Edge - versiuni recente) și o conexiune stabilă la internet. Pentru utilizatorii care preferă mobilul, site-ul este complet responsiv și se adaptează automat la dimensiunea ecranului. Procesul de înregistrare durează doar câteva minute și necesită un email valid și un număr de telefon (pentru verificarea SMS și comunicare cu transportatorii). După înregistrare, profilul tău este salvat și poți reveni oricând pentru a posta cereri noi, vedea istoricul transporturilor sau gestiona setările contului.
+              Cu cât cererea e mai completă, cu atât transportatorii înțeleg mai ușor ce ai nevoie: descrie bunurile (tip, dimensiuni aproximative, greutate estimată), adaugă fotografii pentru mobilă sau obiecte fragile, indică localitățile exacte și menționează dacă ai o perioadă flexibilă sau instrucțiuni speciale de manipulare și acces.
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">Transport în UE și în afara UE</h2>
+            <p>
+              Între România și țările UE, bunurile personale circulă de regulă fără formalități vamale. Pentru țări din afara UE, precum Regatul Unit, Elveția, Norvegia sau Republica Moldova, pot exista declarații vamale, taxe și restricții pentru alimente, alcool sau tutun. Regulile se schimbă, așa că verifică informațiile actuale pe site-urile oficiale ale autorităților vamale și discută-le cu transportatorul înainte de plecare.
             </p>
             <p>
-              Pentru a maximiza șansele de a primi oferte bune și rapide, recomandăm să oferi cât mai multe detalii relevante în cererea ta: descriere clară a bunurilor (tip, materiale, dimensiuni aproximative, greutate estimată), fotografii dacă este posibil (mai ales pentru mobilă și obiecte fragile), adrese exacte cu coduri poștale, flexibilitate în dată dacă este posibil (oferă o fereastră de 2-3 zile pentru cele mai bune prețuri), instrucțiuni clare pentru manipulare specială sau acces dificil. Cu cât informațiile sunt mai complete, cu atât ofertele primite vor fi mai precise și nu vor exista surprize la finalizare.
+              Rute frecvent căutate:{' '}
+              <Link href="/transport/romania-germania" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">România - Germania</Link>,{' '}
+              <Link href="/transport/romania-italia" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">România - Italia</Link>,{' '}
+              <Link href="/transport/romania-spania" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">România - Spania</Link>,{' '}
+              <Link href="/transport/romania-uk" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">România - Regatul Unit</Link> sau{' '}
+              <Link href="/transport" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">toate rutele</Link>.
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Reglementări legale și protecția datelor</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">Protecția datelor</h2>
             <p>
-              Curierul Perfect operează în conformitate strictă cu legislația română și europeană privind protecția datelor personale (GDPR). Toate datele tale sunt stocate securizat, criptate în tranzit și la rest, accesibile doar pentru tine și transportatorii pe care îi alegi pentru comunicare. Nu vindem niciodată date către terți și nu permitem accesul nepermis la informațiile tale personale. Politica noastră completă de confidențialitate este disponibilă în secțiunea dedicată din meniul site-ului, iar pentru orice întrebare sau cerere legată de datele tale (acces, ștergere, portabilitate), echipa noastră DPO răspunde în maxim 30 zile conform reglementărilor GDPR.
-            </p>
-            <p>
-              Pentru transport internațional între România și alte țări UE, beneficiezi de libertatea de circulație a bunurilor pentru consum personal, fără controale vamale sau taxe suplimentare. Pentru transport spre țări non-UE (Marea Britanie post-Brexit, Norvegia, Moldova), aplicăm proceduri vamale specifice cu documentație detaliată. Transportatorii noștri oferă consiliere completă pentru toate aceste aspecte, iar echipa de suport poate oferi clarificări suplimentare. Pentru cazuri complexe (transport de medicamente cu rețetă, obiecte de valoare deosebită, animale exotice), recomandăm contactul prealabil cu echipa noastră pentru consultanță personalizată înainte de a posta cererea, asigurând astfel o experiență de transport fără probleme.
+              Datele personale sunt prelucrate conform{' '}
+              <Link href="/confidentialitate" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">Politicii de confidențialitate</Link>. Pentru cereri legate de datele tale (acces, rectificare, ștergere), folosește{' '}
+              <Link href="/contact" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">pagina de contact</Link>.
             </p>
           </div>
-        </section>
-      </main>
+        </section>      </main>
     </>
   );
 }

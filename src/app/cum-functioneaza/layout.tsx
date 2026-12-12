@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Cum Funcționează',
-  description: 'Află cum funcționează Curierul Perfect în 5 pași simpli. Postezi cererea gratuit, primești oferte de la transportatori verificați și alegi cel mai bun preț.',
+  description: 'Află cum funcționează Curierul Perfect în 5 pași simpli. Publici cererea gratuit, transportatorii interesați îți scriu în chat și alegi singur cu cine colaborezi.',
   openGraph: {
     title: 'Cum Funcționează Curierul Perfect',
-    description: 'Transport România-Europa în 5 pași simpli. Postezi gratuit, primești oferte, alegi transportatorul. Fără comisioane!',
+    description: 'Transport România-Europa în 5 pași simpli. Publici gratuit, discuți în chat, alegi transportatorul. Platforma nu percepe comision.',
     type: 'website',
     locale: 'ro_RO',
     url: 'https://curierulperfect.com/cum-functioneaza',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Cum Funcționează Curierul Perfect',
-    description: 'Transport România-Europa în 5 pași simpli. Postezi gratuit, primești oferte, alegi transportatorul.',
+    description: 'Transport România-Europa în 5 pași simpli. Publici gratuit, discuți în chat, alegi transportatorul.',
     images: ['/og/cum-functioneaza.png'],
   },
   alternates: {

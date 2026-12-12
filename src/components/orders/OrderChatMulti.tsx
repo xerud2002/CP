@@ -243,9 +243,10 @@ export default function OrderChatMulti({ orderId, orderNumber }: OrderChatMultiP
                   {/* Back button on mobile */}
                   <button
                     onClick={() => setSelectedCourierId(null)}
+                    aria-label="Înapoi la conversații"
                     className="md:hidden p-1.5 hover:bg-slate-700/50 active:bg-slate-700 rounded-lg transition-colors shrink-0"
                   >
-                    <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg aria-hidden="true" className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>

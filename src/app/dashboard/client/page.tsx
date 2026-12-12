@@ -5,8 +5,9 @@ import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, lazy, Suspense } from 'react';
-import { doc, getDoc, collection, query, where, orderBy, onSnapshot, limit } from 'firebase/firestore';
+import { doc, getDoc, collection, query, where, orderBy, onSnapshot, limit, getAggregateFromServer, sum } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { getClientOrdersByIds, getCourierPublicNames } from '@/utils/firestoreLookups';
 import { logError } from '@/lib/errorMessages';
 import { useUserActivity } from '@/hooks/useUserActivity';
 import { useAdminMessages } from '@/hooks/useAdminMessages';
@@ -470,23 +471,19 @@ export default function ClientDashboard() {
       if (!user) return;
       
       try {
-        const { collection, query, where, getDocs } = await import('firebase/firestore');
+        // Server-side sum instead of downloading every order of the client
         const q = query(
           collection(db, 'comenzi'),
           where('uid_client', '==', user.uid)
         );
         
-        const snapshot = await getDocs(q);
-        let total = 0;
-        
-        snapshot.forEach((doc) => {
-          const data = doc.data();
-          const nrOferte = data.nrOferte || 0;
-          const nrMesajeNoi = data.nrMesajeNoi || 0;
-          total += nrOferte + nrMesajeNoi;
+        const aggregate = await getAggregateFromServer(q, {
+          nrOferte: sum('nrOferte'),
+          nrMesajeNoi: sum('nrMesajeNoi'),
         });
+        const { nrOferte, nrMesajeNoi } = aggregate.data();
         
-        setTotalNotifications(total);
+        setTotalNotifications((nrOferte || 0) + (nrMesajeNoi || 0));
       } catch (error) {
         console.error('❌ Eroare la încărcarea notificărilor:', error);
       }
@@ -524,36 +521,21 @@ export default function ClientDashboard() {
         if (data.senderId) courierIds.add(data.senderId);
       });
 
-      // Fetch order numbers in batch and check if archived
+      // Fetch order numbers (and archived flag) with one batched owner-filtered query,
+      // and courier company names from a session cache
+      const [ordersById, courierNames] = await Promise.all([
+        getClientOrdersByIds(user.uid, Array.from(orderIds)),
+        getCourierPublicNames(Array.from(courierIds)),
+      ]);
       const orderNumbers: Record<string, number> = {};
       const archivedOrders = new Set<string>();
-      if (orderIds.size > 0) {
-        const orderPromises = Array.from(orderIds).map(async (orderId) => {
-          const orderDoc = await getDoc(doc(db, 'comenzi', orderId));
-          if (orderDoc.exists()) {
-            const orderData = orderDoc.data();
-            orderNumbers[orderId] = orderData.orderNumber;
-            // Mark archived orders
-            if (orderData.archived === true) {
-              archivedOrders.add(orderId);
-            }
-          }
-        });
-        await Promise.all(orderPromises);
-      }
-
-      // Fetch courier company names in batch
-      const courierNames: Record<string, string> = {};
-      if (courierIds.size > 0) {
-        const courierPromises = Array.from(courierIds).map(async (courierId) => {
-          const courierDoc = await getDoc(doc(db, 'profil_curier_public', courierId));
-          if (courierDoc.exists()) {
-            const data = courierDoc.data();
-            courierNames[courierId] = data.firma || 'Curier Transport';
-          }
-        });
-        await Promise.all(courierPromises);
-      }
+      ordersById.forEach((orderData, orderId) => {
+        orderNumbers[orderId] = orderData.orderNumber;
+        // Mark archived orders
+        if (orderData.archived === true) {
+          archivedOrders.add(orderId);
+        }
+      });
 
       snapshot.docs.forEach((docSnap) => {
         const data = docSnap.data();

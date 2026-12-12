@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
+import { useDialog } from '@/hooks/useDialog';
 import { CloseIcon, ChatIcon } from '@/components/icons/DashboardIcons';
 import { collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp, updateDoc, doc, getDoc, arrayUnion } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
@@ -35,6 +36,9 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useDialog(dialogRef, true, onClose);
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -191,7 +195,7 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
 
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="relative w-full max-w-2xl bg-slate-900 rounded-2xl border border-slate-700/50 shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative w-full max-w-2xl bg-slate-900 rounded-2xl border border-slate-700/50 shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
         
         {/* Header */}
         <div className="px-6 py-4 bg-slate-800/50 border-b border-white/10 flex items-center justify-between">
@@ -200,7 +204,7 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
               <ChatIcon className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-white">Conversație cu {clientName}</h3>
+              <h3 id={titleId} className="text-base font-semibold text-white">Conversație cu {clientName}</h3>
               {orderNumber && (
                 <p className="text-xs text-gray-500">Comandă #{orderNumber}</p>
               )}
@@ -209,6 +213,7 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
           <button 
             onClick={onClose}
             className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+            aria-label="Închide"
             title="Închide"
           >
             <CloseIcon className="w-5 h-5" />
@@ -256,6 +261,7 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyDown={handleKeyPress}
               placeholder="Scrie un mesaj..."
+              aria-label="Mesaj"
               className="flex-1 px-4 py-2.5 bg-slate-900 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               disabled={sending}
             />

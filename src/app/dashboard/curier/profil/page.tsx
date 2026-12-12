@@ -7,8 +7,9 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState, useRef, Suspense } from 'react';
 import { ArrowLeftIcon, CheckIcon, UserIcon as DashboardUserIcon } from '@/components/icons/DashboardIcons';
 import HelpCard from '@/components/HelpCard';
+import CourierNotificationSettings from '@/components/orders/courier/CourierNotificationSettings';
 
-import { doc, getDoc, serverTimestamp, collection, query, where, getDocs, writeBatch } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, collection, query, where, getCountFromServer, writeBatch } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '@/lib/firebase';
 import { logError } from '@/lib/errorMessages';
@@ -155,7 +156,7 @@ const BuildingIcon = () => (
 );
 
 const CameraIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
     <circle cx="12" cy="13" r="4" />
   </svg>
@@ -233,8 +234,8 @@ function ProfilCurierContent() {
         
         // Load orders count (courier's accepted orders)
         const ordersQuery = query(collection(db, 'comenzi'), where('courierId', '==', user.uid));
-        const ordersSnapshot = await getDocs(ordersQuery);
-        setOrdersCount(ordersSnapshot.size);
+        const ordersCountSnap = await getCountFromServer(ordersQuery);
+        setOrdersCount(ordersCountSnap.data().count);
         
         // Load active services from users collection
         const userDocRef = doc(db, 'users', user.uid);
@@ -424,6 +425,7 @@ function ProfilCurierContent() {
                 onClick={handleImageClick}
                 className="absolute -bottom-2 -right-2 p-3 bg-linear-to-br from-orange-500 to-orange-600 rounded-xl border-3 border-slate-800 hover:from-orange-400 hover:to-orange-500 transition-all shadow-xl hover:scale-110 active:scale-95"
                 title="Schimbă imaginea"
+                aria-label="Schimbă imaginea"
               >
                 <CameraIcon />
               </button>
@@ -877,6 +879,8 @@ function ProfilCurierContent() {
                   </div>
                 </div>
               </div>
+
+              {user && <CourierNotificationSettings uid={user.uid} />}
             </div>
 
 {/* Help Card */}

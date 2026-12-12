@@ -61,6 +61,13 @@ export default function Header() {
 
         {/* Desktop & Tablet Navigation */}
         <nav className="hidden sm:flex items-center gap-1.5 md:gap-2">
+          <Link href="/ghid" className="px-3 py-2 rounded-lg text-sm md:text-base text-gray-300 hover:text-white hover:bg-white/5 transition-colors font-medium">
+            Ghid
+          </Link>
+          <a href="https://wa.me/447880312621" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +44 7880 312621" className="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-gray-300 hover:text-green-400 hover:bg-white/5 transition-colors">
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.87 9.87 0 0012.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.96 1.39-.5.07-1.14.1-1.84-.12-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.83-4.2-4.97-4.4-.15-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            <span>+44 7880 312621</span>
+          </a>
           {!user ? (
             <>
               {/* Client Button */}
@@ -137,9 +144,10 @@ export default function Header() {
 
         {/* Mobile Menu Button */}
         <button 
-          className="md:hidden relative w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-all hover:bg-white/10"
+          className="sm:hidden relative w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-all hover:bg-white/10"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileMenuOpen ? '?nchide meniul' : 'Deschide meniul'}
+          aria-expanded={mobileMenuOpen}
         >
           <div className="w-5 h-4 relative flex flex-col justify-between">
             <span className={`w-full h-0.5 bg-white rounded-full transition-all duration-300 origin-center ${mobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
@@ -150,10 +158,19 @@ export default function Header() {
       </div>
 
       {/* Mobile Menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-        mobileMenuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+      <div inert={!mobileMenuOpen} className={`sm:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        mobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
       }`}>
         <nav className="bg-slate-900/95 backdrop-blur-xl border-t border-white/10 p-4 space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <Link href="/ghid" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-gray-200 font-medium hover:bg-white/10">
+              Ghid transport
+            </Link>
+            <a href="https://wa.me/447880312621" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-green-400 font-medium hover:bg-white/10">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.87 9.87 0 0012.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.96 1.39-.5.07-1.14.1-1.84-.12-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.83-4.2-4.97-4.4-.15-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+              WhatsApp
+            </a>
+          </div>
           {!user ? (
             <>
               <Link 

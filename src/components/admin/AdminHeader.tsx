@@ -36,6 +36,7 @@ export default function AdminHeader({ userName, onLogout, onRefresh, notificatio
               onClick={onRefresh}
               className="p-1.5 sm:p-2 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5"
               title="Reîncarcă datele"
+              aria-label="Reîncarcă datele"
             >
               <RefreshIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>

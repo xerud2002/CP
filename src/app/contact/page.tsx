@@ -1,9 +1,10 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { showSuccess, showError } from '@/lib/toast';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const contactFaq = [
   { q: 'Cât de repede primesc răspuns?', a: 'Răspundem la toate mesajele în maxim 24-48 ore lucrătoare. Pentru întrebări urgente despre o comandă activă, te recomandăm să comunici direct cu transportatorul prin chat-ul din comandă.' },
@@ -23,6 +24,7 @@ export default function ContactPage() {
     website: ''
   });
   const [loading, setLoading] = useState(false);
+  const [startedAt] = useState(() => Date.now());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +36,7 @@ export default function ContactPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, elapsedMs: Date.now() - startedAt }),
       });
 
       const data = await response.json();
@@ -42,6 +44,8 @@ export default function ContactPage() {
       if (!response.ok) {
         throw new Error(data.error || 'Eroare la trimiterea mesajului');
       }
+
+      trackEvent('generate_lead', { form: 'contact', subject: formData.subiect });
 
       showSuccess('Mesajul tău a fost trimis! Îți vom răspunde în 24-48 ore.');
       setFormData({ nume: '', email: '', telefon: '', subiect: '', mesaj: '', website: '' });
@@ -238,7 +242,7 @@ export default function ContactPage() {
             Echipa de suport Curierul Perfect este disponibilă zilnic pentru a răspunde la orice întrebare ai despre serviciile noastre, modul de utilizare a platformei sau aspecte specifice ale transporturilor. Indiferent dacă ești la prima ta comandă și vrei să înțelegi cum funcționează procesul, ai întrebări tehnice despre cont sau platformă, întâmpini dificultăți în comunicarea cu un transportator sau ai nevoie de consiliere pentru un transport complex (mobilă fragilă, animale de companie cu cerințe speciale, marfă comercială cu documentație vamală), suntem aici să te ajutăm. Răspundem în general în câteva ore în timpul programului de lucru, iar pentru situații urgente avem și suport telefonic și WhatsApp pentru răspuns rapid.
           </p>
           <p>
-            Pentru clienții români din diaspora care folosesc platforma pentru trimitere de pachete acasă sau transport de bunuri spre România, suportul nostru funcționează în limba română, eliminând orice barieră lingvistică. Înțelegem provocările specifice ale comunității românești din străinătate (fusuri orare diferite, dificultatea de a verifica transportatorii la distanță, nevoia de informații clare despre prețuri și termene) și ne adaptăm comunicarea pentru a oferi sprijin eficient. Pentru românii din UK, suntem disponibili și prin WhatsApp pe numărul +44 7880 312 621, iar pentru cei din alte țări europene oferim email și formular de contact cu răspuns garantat în maxim 24 ore lucrătoare.
+            Pentru clienții români din diaspora care folosesc platforma pentru trimitere de pachete acasă sau transport de bunuri spre România, suportul nostru funcționează în limba română, eliminând orice barieră lingvistică. Înțelegem provocările specifice ale comunității românești din străinătate (fusuri orare diferite, dificultatea de a verifica transportatorii la distanță, nevoia de informații clare despre prețuri și termene) și ne adaptăm comunicarea pentru a oferi sprijin eficient. Pentru românii din UK, suntem disponibili și prin WhatsApp pe numărul +44 7880 312 621, iar pentru cei din alte țări europene oferim email și formular de contact.
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Suport pentru transportatori și parteneri</h2>
           <p>

@@ -1,6 +1,7 @@
 ﻿'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
+import { useDialog } from '@/hooks/useDialog';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { doc, getDoc } from 'firebase/firestore';
@@ -57,14 +58,10 @@ export default function CourierProfileModal({ courierId, companyName, onClose }:
     fetchProfile();
   }, [courierId, companyName]);
 
-  // Close on Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [onClose]);
+  // Focus management, Tab trap and Escape to close
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useDialog(dialogRef, true, onClose);
 
   // SSR guard
   if (typeof window === 'undefined') return null;
@@ -72,10 +69,10 @@ export default function CourierProfileModal({ courierId, companyName, onClose }:
   return createPortal(
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
 
       {/* Modal */}
-      <div className="relative w-full max-w-md bg-slate-900 rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative w-full max-w-md bg-slate-900 rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="relative p-6 pb-4 bg-linear-to-br from-orange-500/20 to-orange-600/10 border-b border-white/10">
           <button
@@ -84,7 +81,7 @@ export default function CourierProfileModal({ courierId, companyName, onClose }:
             aria-label="Închide"
             title="Închide"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -110,7 +107,7 @@ export default function CourierProfileModal({ courierId, companyName, onClose }:
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold text-white truncate">{profile?.firma || companyName}</h2>
+                <h2 id={titleId} className="text-xl font-bold text-white truncate">{profile?.firma || companyName}</h2>
                 {profile?.verificat && (
                   <div className="shrink-0 p-1 bg-emerald-500/20 rounded-full" title="Verificat">
                     <svg className="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">

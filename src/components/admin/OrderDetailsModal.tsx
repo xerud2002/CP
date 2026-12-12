@@ -1,6 +1,8 @@
 'use client';
 
+import { useRef } from 'react';
 import { Order } from './types';
+import { useDialog } from '@/hooks/useDialog';
 
 interface OrderDetailsModalProps {
   order: Order | null;
@@ -8,21 +10,25 @@ interface OrderDetailsModalProps {
 }
 
 export default function OrderDetailsModal({ order, onClose }: OrderDetailsModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, !!order, onClose);
+
   if (!order) return null;
 
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-slate-800 rounded-2xl p-6 max-w-2xl w-full border border-white/10 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="admin-order-details-title" className="bg-slate-800 rounded-2xl p-6 max-w-2xl w-full border border-white/10 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-bold text-white">
+          <h3 id="admin-order-details-title" className="text-xl font-bold text-white">
             Detalii Comandă {order.orderNumber ? `CP${order.orderNumber}` : ''}
           </h3>
           <button 
             onClick={onClose} 
             className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+            aria-label="Închide"
             title="Închide"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>

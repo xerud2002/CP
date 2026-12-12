@@ -98,8 +98,8 @@ export default function DesprePage() {
                 icon: (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 ),
-                title: 'Rapiditate',
-                desc: 'Răspunsuri și oferte în câteva ore'
+                title: 'Simplitate',
+                desc: 'O cerere clară și discuții într-un singur loc'
               },
               {
                 icon: (
@@ -174,8 +174,8 @@ export default function DesprePage() {
         items={[
           { q: 'Cine este în spatele Curierul Perfect?', a: 'Curierul Perfect este o platformă marketplace dezvoltată de o echipă de antreprenori români cu experiență în transport și tehnologie. Ne-am născut din nevoia reală a comunității de români din diaspora.' },
           { q: 'Sunteți o firmă de curierat?', a: 'Nu. Curierul Perfect este o platformă care conectează clienții cu transportatori independenți verificați. Nu deținem vehicule și nu efectuăm transport direct - oferim infrastructura digitală și sistemul de verificare.' },
-          { q: 'În ce țări activați?', a: 'Acoperim 20 de țări din Europa: România, Anglia, Scoția, Țara Galilor, Irlanda de Nord, Germania, Franța, Italia, Spania, Belgia, Olanda, Austria, Portugalia, Grecia, Irlanda, Moldova, Danemarca, Suedia, Norvegia și Finlanda.' },
-          { q: 'Cum verificați curierii?', a: 'Verificare în 4 etape: identitate (CI/pașaport), vehicul (RCA, ITP), licențe ARR și asigurare CMR. Documentele sunt validate manual de echipa noastră înainte de activarea contului.' },
+          { q: 'Pentru ce țări pot publica cereri?', a: 'Poți publica cereri pentru România și pentru țări europene precum Regatul Unit (Anglia, Scoția, Țara Galilor, Irlanda de Nord), Germania, Franța, Italia, Spania, Belgia, Olanda, Austria, Portugalia, Grecia, Irlanda, Republica Moldova, Danemarca, Suedia, Norvegia și Finlanda. Disponibilitatea depinde de transportatorii activi pe fiecare rută.' },
+          { q: 'Cum verificați curierii?', a: 'Transportatorii încarcă documente precum actul de identitate sau pașaportul, asigurarea RCA și certificatul de înmatriculare al vehiculului. Un administrator le verifică manual înainte de aprobarea contului.' },
           { q: 'Cum pot trimite o cerere?', a: 'Completează formularul de comandă și autentifică-te sau creează un cont pentru a trimite cererea. Apoi poți discuta cu transportatorii interesați prin chat.' },
         ]}
       />
@@ -192,7 +192,7 @@ export default function DesprePage() {
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Ce ne diferențiază pe piața de transport</h2>
           <p>
-            Spre deosebire de companiile tradiționale de curierat sau de grupurile informale de Facebook, Curierul Perfect oferă o experiență completă, sigură și transparentă. Verificăm fiecare transportator în 4 etape riguroase: documente de identitate (CI sau pașaport), documente vehicul (RCA, ITP, certificat de înmatriculare), licențe transport (ARR pentru transport național, copie conformă pentru internațional) și asigurări specifice (CMR pentru marfă internațională, RCA Europe pentru toate țările tranzitate). Toate documentele sunt validate manual de echipa noastră înainte ca un transportator să poată activa contul și primi cereri. Acest proces poate dura câteva zile, dar garantează că fiecare ofertă pe care o primești vine de la un profesionist real, nu de la un intermediar oportunist.
+            Spre deosebire de grupurile informale de Facebook, pe Curierul Perfect cererile sunt structurate, iar discuțiile au loc în chatul platformei. Transportatorii încarcă documente precum actul de identitate sau pașaportul, asigurarea RCA și certificatul de înmatriculare al vehiculului, iar un administrator le verifică manual înainte ca aceștia să poată răspunde la cereri. Insigna „Verificat” arată că documentele au fost aprobate; detaliile concrete ale transportului le clarifici direct cu transportatorul.
           </p>
           <p>
             Verifică informațiile afișate în profilul transportatorului și discută direct în chat despre serviciu, disponibilitate și condiții. Curierul Perfect nu oferă în prezent recenzii publice, evaluări sau plăți integrate.

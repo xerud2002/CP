@@ -5,8 +5,8 @@ import Link from 'next/link';
 const cpKeyFeatures = [
   {
     id: 1,
-    title: 'Transportatori verificați',
-    description: 'Verificăm identitatea, licențele și asigurările fiecărui curier pentru siguranța ta',
+    title: 'Documente verificate',
+    description: 'Transportatorii încarcă actul de identitate, asigurarea RCA și actele vehiculului, iar un administrator le verifică',
     fbAlt: 'În grupuri: Verificare manuală',
     fbDescription: 'Trebuie să verifici singur fiecare transportator - un proces care necesită timp și experiență',
     icon: (
@@ -17,10 +17,10 @@ const cpKeyFeatures = [
   },
   {
     id: 2,
-    title: 'Sistem de rating structurat',
-    description: 'Evaluări detaliate de la clienți reali după fiecare transport finalizat',
-    fbAlt: 'În grupuri: Reacții generale',
-    fbDescription: 'Like-urile și comentariile nu oferă aceeași transparență ca un sistem de rating dedicat',
+    title: 'Cereri structurate',
+    description: 'Formularul cere ruta, serviciul și detaliile importante, așa că transportatorii înțeleg din prima ce ai nevoie',
+    fbAlt: 'În grupuri: Postări libere',
+    fbDescription: 'Detaliile lipsesc des din postări și se pierd în comentarii, așa că se repetă aceleași întrebări',
     icon: (
       <svg className="w-6 h-6 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -29,10 +29,10 @@ const cpKeyFeatures = [
   },
   {
     id: 3,
-    title: 'Feedback transparent',
-    description: 'Vezi toate recenziile - pozitive și negative - pentru decizii informate',
-    fbAlt: 'În grupuri: Vizibilitate variabilă',
-    fbDescription: 'Recenziile pot fi greu de găsit sau incomplete - lipsa unui istoric centralizat',
+    title: 'Chat privat pe fiecare comandă',
+    description: 'Discuți cu fiecare transportator într-o conversație separată, legată de cererea ta',
+    fbAlt: 'În grupuri: Conversații împrăștiate',
+    fbDescription: 'Mesajele vin pe mai multe canale și e greu să ții evidența cine ce a propus',
     icon: (
       <svg className="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
@@ -142,7 +142,7 @@ export default function PlatformVsFacebook() {
             </h3>
             <p className="text-gray-400 text-sm sm:text-base mb-5 max-w-2xl mx-auto leading-relaxed">
               Descoperă o experiență superioară: platformă dedicată cu 
-              <span className="text-emerald-400 font-semibold"> transportatori verificați profesional, recenzii reale și comunicare directă</span> pentru fiecare comandă.
+              <span className="text-emerald-400 font-semibold"> transportatori cu documente verificate de un administrator, cereri clare și comunicare directă</span> pentru fiecare comandă.
             </p>
             <Link href="/comanda" className="relative group/btn inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
               {/* Gradient background */}
@@ -152,7 +152,7 @@ export default function PlatformVsFacebook() {
               {/* Glow effect */}
               <div className="absolute -inset-1 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
               {/* Content */}
-              <span className="relative z-10 text-white">Comandă în siguranță acum</span>
+              <span className="relative z-10 text-white">Publică o cerere gratuită</span>
               <svg className="w-5 h-5 relative z-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>

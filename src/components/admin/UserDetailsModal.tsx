@@ -1,6 +1,8 @@
 ﻿'use client';
 
+import { useRef } from 'react';
 import { User } from '@/types';
+import { useDialog } from '@/hooks/useDialog';
 import { getDisplayName, formatUserDate } from './types';
 
 interface UserDetailsModalProps {
@@ -9,6 +11,9 @@ interface UserDetailsModalProps {
 }
 
 export default function UserDetailsModal({ user, onClose }: UserDetailsModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, !!user, onClose);
+
   if (!user) return null;
 
   const displayName = getDisplayName(user);
@@ -16,16 +21,17 @@ export default function UserDetailsModal({ user, onClose }: UserDetailsModalProp
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-800 rounded-2xl w-full max-w-lg border border-white/10 shadow-2xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="admin-user-details-title" className="bg-slate-800 rounded-2xl w-full max-w-lg border border-white/10 shadow-2xl">
         {/* Header */}
         <div className="p-6 border-b border-white/10">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-white">Detalii Utilizator</h2>
+            <h2 id="admin-user-details-title" className="text-xl font-bold text-white">Detalii Utilizator</h2>
             <button
               onClick={onClose}
+              aria-label="Închide"
               className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>

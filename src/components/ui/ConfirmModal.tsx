@@ -1,7 +1,8 @@
 'use client';
 
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useRef, useId, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useDialog } from '@/hooks/useDialog';
 
 interface ConfirmOptions {
   title: string;
@@ -33,6 +34,9 @@ export function ConfirmProvider({ children }: ConfirmProviderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [options, setOptions] = useState<ConfirmOptions | null>(null);
   const [resolveRef, setResolveRef] = useState<((value: boolean) => void) | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const messageId = useId();
 
   const confirm = useCallback((opts: ConfirmOptions): Promise<boolean> => {
     return new Promise((resolve) => {
@@ -55,6 +59,8 @@ export function ConfirmProvider({ children }: ConfirmProviderProps) {
     setOptions(null);
     setResolveRef(null);
   }, [resolveRef]);
+
+  useDialog(dialogRef, isOpen && !!options, handleCancel);
 
   const getVariantStyles = (variant: ConfirmOptions['variant'] = 'danger') => {
     switch (variant) {
@@ -106,15 +112,22 @@ export function ConfirmProvider({ children }: ConfirmProviderProps) {
           <div 
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             onClick={handleCancel}
+            aria-hidden="true"
           />
 
           {/* Modal */}
-          <div className="relative w-full max-w-sm bg-slate-900 rounded-2xl border border-white/10 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div
+            ref={dialogRef}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={messageId}
+            className="relative w-full max-w-sm bg-slate-900 rounded-2xl border border-white/10 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Content */}
             <div className="p-6">
               {/* Icon */}
               <div className="flex justify-center mb-4">
-                <div className={`p-3 rounded-full ${getVariantStyles(options.variant)?.iconBg}`}>
+                <div className={`p-3 rounded-full ${getVariantStyles(options.variant)?.iconBg}`} aria-hidden="true">
                   <div className={getVariantStyles(options.variant)?.iconColor}>
                     {getVariantStyles(options.variant)?.icon}
                   </div>
@@ -122,12 +135,12 @@ export function ConfirmProvider({ children }: ConfirmProviderProps) {
               </div>
 
               {/* Title */}
-              <h3 className="text-lg font-semibold text-white text-center mb-2">
+              <h3 id={titleId} className="text-lg font-semibold text-white text-center mb-2">
                 {options.title}
               </h3>
 
               {/* Message */}
-              <p className="text-gray-400 text-sm text-center leading-relaxed">
+              <p id={messageId} className="text-gray-400 text-sm text-center leading-relaxed">
                 {options.message}
               </p>
             </div>
@@ -135,12 +148,14 @@ export function ConfirmProvider({ children }: ConfirmProviderProps) {
             {/* Actions */}
             <div className="flex gap-3 p-4 pt-0">
               <button
+                type="button"
                 onClick={handleCancel}
                 className="flex-1 py-2.5 px-4 bg-slate-700 hover:bg-slate-600 text-white rounded-xl transition-colors font-medium text-sm"
               >
                 {options.cancelText || 'Anulează'}
               </button>
               <button
+                type="button"
                 onClick={handleConfirm}
                 className={`flex-1 py-2.5 px-4 ${getVariantStyles(options.variant)?.buttonBg} text-white rounded-xl transition-colors font-medium text-sm`}
               >
@@ -162,8 +177,12 @@ export function showConfirm(options: ConfirmOptions): Promise<boolean> {
     const container = document.createElement('div');
     document.body.appendChild(container);
 
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+
     const cleanup = () => {
+      document.removeEventListener('keydown', handleKeyDown);
       document.body.removeChild(container);
+      if (previouslyFocused?.isConnected) previouslyFocused.focus({ preventScroll: true });
     };
 
     const getVariantStyles = (variant: ConfirmOptions['variant'] = 'danger') => {
@@ -203,24 +222,24 @@ export function showConfirm(options: ConfirmOptions): Promise<boolean> {
 
     container.innerHTML = `
       <div class="fixed inset-0 z-9999 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="confirm-backdrop"></div>
-        <div class="relative w-full max-w-sm bg-slate-900 rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="confirm-backdrop" aria-hidden="true"></div>
+        <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" class="relative w-full max-w-sm bg-slate-900 rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
           <div class="p-6">
             <div class="flex justify-center mb-4">
-              <div class="p-3 rounded-full ${styles.iconBg}">
+              <div class="p-3 rounded-full ${styles.iconBg}" aria-hidden="true">
                 <div class="${styles.iconColor}">
                   ${styles.iconSvg}
                 </div>
               </div>
             </div>
-            <h3 class="text-lg font-semibold text-white text-center mb-2">${options.title}</h3>
-            <p class="text-gray-400 text-sm text-center leading-relaxed">${options.message}</p>
+            <h3 id="confirm-title" class="text-lg font-semibold text-white text-center mb-2">${options.title}</h3>
+            <p id="confirm-message" class="text-gray-400 text-sm text-center leading-relaxed">${options.message}</p>
           </div>
           <div class="flex gap-3 p-4 pt-0">
-            <button id="confirm-cancel" class="flex-1 py-2.5 px-4 bg-slate-700 hover:bg-slate-600 text-white rounded-xl transition-colors font-medium text-sm">
+            <button type="button" id="confirm-cancel" class="flex-1 py-2.5 px-4 bg-slate-700 hover:bg-slate-600 text-white rounded-xl transition-colors font-medium text-sm">
               ${options.cancelText || 'Anulează'}
             </button>
-            <button id="confirm-ok" class="flex-1 py-2.5 px-4 ${styles.buttonBg} text-white rounded-xl transition-colors font-medium text-sm">
+            <button type="button" id="confirm-ok" class="flex-1 py-2.5 px-4 ${styles.buttonBg} text-white rounded-xl transition-colors font-medium text-sm">
               ${options.confirmText || 'Confirmă'}
             </button>
           </div>
@@ -242,13 +261,27 @@ export function showConfirm(options: ConfirmOptions): Promise<boolean> {
     container.querySelector('#confirm-cancel')?.addEventListener('click', handleCancel);
     container.querySelector('#confirm-backdrop')?.addEventListener('click', handleCancel);
 
-    // Handle escape key
-    const handleEscape = (e: KeyboardEvent) => {
+    const cancelBtn = container.querySelector<HTMLButtonElement>('#confirm-cancel');
+    const okBtn = container.querySelector<HTMLButtonElement>('#confirm-ok');
+
+    // Escape closes; Tab/Shift+Tab stay within the two action buttons
+    function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
-        document.removeEventListener('keydown', handleEscape);
+        e.stopPropagation();
         handleCancel();
+        return;
       }
-    };
-    document.addEventListener('keydown', handleEscape);
+      if (e.key !== 'Tab' || !cancelBtn || !okBtn) return;
+      const active = document.activeElement;
+      if (e.shiftKey && active !== okBtn) {
+        e.preventDefault();
+        okBtn.focus();
+      } else if (!e.shiftKey && active !== cancelBtn) {
+        e.preventDefault();
+        cancelBtn.focus();
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    cancelBtn?.focus();
   });
 }

@@ -7,9 +7,9 @@ import FAQSection from '@/components/seo/FAQSection';
 
 const serviciiFaq = [
   { q: 'Ce tipuri de transport oferă platforma?', a: 'Acoperim 9 tipuri de servicii: colete și pachete, plicuri și documente, transport persoane, mobilă și mutări, electronice, animale de companie, platformă auto, tractări și paleți/grupaj comercial.' },
-  { q: 'Pot trimite produse fragile sau valoroase?', a: 'Da. Pentru bunuri fragile (electronice, artă, sticlărie) recomandăm transportatori cu badge "Asigurare extinsă". Pentru valori mari, declară valoarea în avans pentru asigurare CMR specifică.' },
-  { q: 'Cum se transportă animalele de companie?', a: 'Doar prin transportatori cu autorizație ANSVSA și vehicule adaptate. Necesar: pașaport european pentru animale, vaccin antirabic valabil și cip electronic.' },
-  { q: 'Oferiți transport refrigerat?', a: 'Da, avem transportatori cu vehicule frigorifice pentru produse alimentare, medicamente și flori. Costul este +30-50% față de transport standard.' },
+  { q: 'Pot trimite produse fragile sau valoroase?', a: 'Da, descrie-le clar în cerere. Pentru bunuri fragile (electronice, artă, sticlărie) întreabă transportatorul cum le ambalează și le fixează și ce asigurare are pentru marfă. Pentru obiecte de valoare, discută dinainte despre o asigurare suplimentară.' },
+  { q: 'Cum se transportă animalele de companie?', a: 'Alege un transportator care confirmă că transportă animale și are vehicul adaptat. Pentru călătorii în UE sunt necesare de regulă microcip, pașaport european pentru animale și vaccin antirabic valabil; verifică cerințele actuale ale țării de destinație.' },
+  { q: 'Pot găsi transport refrigerat?', a: 'Platforma nu are o categorie separată pentru transport frigorific. Menționează în cerere că ai nevoie de temperatură controlată și confirmă în chat că transportatorul are vehiculul potrivit.' },
   { q: 'Pot transporta o mașină cu platforma?', a: 'Da. Serviciul "Platformă auto" acoperă transport autoturisme cu camion-platformă specializat între România și toată Europa.' },
 ];
 
@@ -90,27 +90,27 @@ export default function ServiciiPage() {
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span className="font-semibold text-white text-xs sm:text-sm leading-tight">Verificați</span>
+                  <span className="font-semibold text-white text-xs sm:text-sm leading-tight">Documente verificate</span>
                 </div>
-                <p className="text-xs text-gray-400 leading-relaxed">Toți curierii sunt verificați și au documentație completă</p>
+                <p className="text-xs text-gray-400 leading-relaxed">Un administrator verifică documentele încărcate de transportatori</p>
               </div>
               <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-slate-800/50 border border-white/5 hover:border-white/10 transition-colors">
                 <div className="flex items-center gap-2 mb-2">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span className="font-semibold text-white text-xs sm:text-sm leading-tight">Rapid</span>
+                  <span className="font-semibold text-white text-xs sm:text-sm leading-tight">Gratuit</span>
                 </div>
-                <p className="text-xs text-gray-400 leading-relaxed">Primești oferte în câteva ore de la curieri activi</p>
+                <p className="text-xs text-gray-400 leading-relaxed">Publici cererea gratuit; platforma nu percepe comision</p>
               </div>
               <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-slate-800/50 border border-white/5 hover:border-white/10 transition-colors">
                 <div className="flex items-center gap-2 mb-2">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
-                  <span className="font-semibold text-white text-xs sm:text-sm leading-tight">Asigurat</span>
+                  <span className="font-semibold text-white text-xs sm:text-sm leading-tight">Alegi tu</span>
                 </div>
-                <p className="text-xs text-gray-400 leading-relaxed">Transportatorii au asigurare CMR pentru marfă</p>
+                <p className="text-xs text-gray-400 leading-relaxed">Decizi singur cu ce transportator colaborezi</p>
               </div>
               <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-slate-800/50 border border-white/5 hover:border-white/10 transition-colors">
                 <div className="flex items-center gap-2 mb-2">
@@ -128,7 +128,7 @@ export default function ServiciiPage() {
           <div className="card p-5 sm:p-6 lg:p-8 bg-linear-to-br from-orange-500/10 to-purple-500/10 border-orange-500/20 text-center">
             <h2 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-white mb-2 sm:mb-3">Ai nevoie de transport?</h2>
             <p className="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6 max-w-lg mx-auto leading-relaxed px-2">
-              Postează cererea ta gratuit și primește oferte de la curieri verificați în câteva ore.
+              Publică gratuit cererea și discută în chat cu transportatorii interesați.
             </p>
             <Link href="/comanda" className="btn-primary px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 min-h-11 active:scale-95 transition-transform">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

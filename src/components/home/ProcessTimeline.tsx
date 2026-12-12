@@ -17,9 +17,9 @@ const timelineSteps = [
   },
   {
     id: 2,
-    title: 'Primești oferte',
-    description: 'Transportatorii disponibili pe ruta ta văd cererea și îți trimit oferte personalizate.',
-    timeLabel: '2-24 ore',
+    title: 'Primești mesaje',
+    description: 'Transportatorii disponibili pe ruta ta văd cererea și îți pot scrie în chat.',
+    timeLabel: 'Variabil',
     color: 'emerald',
     icon: (
       <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24">
@@ -30,8 +30,8 @@ const timelineSteps = [
   {
     id: 3,
     title: 'Compari și alegi',
-    description: 'Vezi toate ofertele, citești recenziile și alegi transportatorul potrivit pentru tine.',
-    timeLabel: '5-10 min',
+    description: 'Citești mesajele, verifici profilul și insigna de verificare, pui întrebări și alegi transportatorul potrivit.',
+    timeLabel: 'În ritmul tău',
     color: 'blue',
     icon: (
       <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24">
@@ -54,7 +54,7 @@ const timelineSteps = [
   {
     id: 5,
     title: 'Transportul e realizat',
-    description: 'Transportatorul ridică și livrează coletul. Primești actualizări pe parcurs și confirmare la livrare.',
+    description: 'Transportatorul ridică și livrează coletul. Detaliile ridicării și livrării le stabilești direct cu el, în chat.',
     timeLabel: 'Conform acordului',
     color: 'amber',
     icon: (
@@ -65,8 +65,8 @@ const timelineSteps = [
   },
   {
     id: 6,
-    title: 'Lași o recenzie',
-    description: 'Evaluezi experiența și ajuți comunitatea. Feedback-ul tău contează pentru alți utilizatori.',
+    title: 'Finalizezi comanda',
+    description: 'După transport, marchezi comanda ca finalizată în contul tău, iar conversația rămâne disponibilă pentru referință.',
     timeLabel: 'Opțional',
     color: 'rose',
     icon: (
@@ -276,7 +276,7 @@ export default function ProcessTimeline() {
             {/* Glow effect */}
             <div className="absolute -inset-1 bg-linear-to-r from-purple-600 via-pink-500 to-orange-500 rounded-xl blur-lg opacity-50 group-hover/btn:opacity-75 transition-opacity"></div>
             {/* Content */}
-            <span className="relative z-10 text-white">Solicită oferte gratuit</span>
+            <span className="relative z-10 text-white">Publică o cerere gratuită</span>
             <svg className="w-5 h-5 relative z-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
@@ -298,7 +298,7 @@ export default function ProcessTimeline() {
               <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              Oferte în 24h
+              Comunicare în chat
             </span>
           </p>
         </div>

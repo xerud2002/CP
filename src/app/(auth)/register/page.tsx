@@ -1,11 +1,13 @@
-﻿'use client';
+'use client';
 
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
+import { getErrorMessage } from '@/lib/errorMessages';
 import { UserRole } from '@/types';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 function RegisterForm() {
   const router = useRouter();
@@ -43,9 +45,10 @@ function RegisterForm() {
 
     try {
       await register(email, password, role);
+      trackEvent('sign_up', { method: 'email', role });
       router.push(returnTo);
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Eroare la înregistrare';
+      const errorMessage = getErrorMessage(err);
       setError(errorMessage);
     } finally {
       setLoading(false);
@@ -58,9 +61,10 @@ function RegisterForm() {
 
     try {
       await loginWithGoogle(role);
+      trackEvent('sign_up', { method: 'google', role });
       router.push(returnTo);
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Eroare la autentificare cu Google';
+      const errorMessage = getErrorMessage(err);
       setError(errorMessage);
     } finally {
       setGoogleLoading(false);
@@ -96,8 +100,8 @@ function RegisterForm() {
           
           <p className="text-gray-400 text-lg mb-10 max-w-md">
             {isCurier 
-              ? 'Alătură-te platformei 100% GRATUITE până pe 31 Martie 2026 și câștigă bani transportând colete, plicuri, persoane, mobilă, electronice, animale și oferind servicii de platformă și tractări auto pe rutele pe care le faci deja. Fără comisioane, contactezi clienții direct!'
-              : 'Conectează-te cu curieri de încredere pentru transport complet: colete, plicuri, persoane, mobilă, electronice, animale, platformă și tractări auto în peste 20 țări europene.'}
+              ? 'Alătură-te platformei și câștigă bani transportând colete, plicuri, persoane, mobilă, electronice, animale și oferind servicii de platformă și tractări auto pe rutele pe care le faci deja. Platforma nu percepe comision și discuți cu clienții direct prin chat.'
+              : 'Conectează-te cu transportatori cu documente verificate pentru transport de colete, plicuri, persoane, mobilă, electronice, animale, platformă și tractări auto în peste 20 țări europene.'}
           </p>
 
           {/* Features */}
@@ -145,7 +149,7 @@ function RegisterForm() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span className="text-gray-300">Tracking în timp real al transporturilor</span>
+                  <span className="text-gray-300">Chat direct cu transportatorii, în platformă</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center">
@@ -153,7 +157,7 @@ function RegisterForm() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span className="text-gray-300">Plată securizată și garantată</span>
+                  <span className="text-gray-300">Gratuit pentru clienți, fără comision de platformă</span>
                 </div>
               </>
             )}

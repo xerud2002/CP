@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { countries, judetByCountry } from '@/lib/constants';
 import { getOraseForRegion } from '@/lib/cities';
 import { getNextOrderNumber } from '@/utils/orderHelpers';
@@ -420,7 +420,15 @@ function ComandaForm() {
       batch.set(doc(db, 'comenzi_public', orderRef.id), toPublicOrder(orderData));
       await batch.commit();
       trackEvent('order_submitted', { service: selectedService });
-      showSuccess('Comanda a fost trimisă cu succes! Vei primi oferte de la parteneri în 24-48 ore.');
+      auth.currentUser?.getIdToken()
+        .then(idToken => fetch('/api/notifications/new-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+          body: JSON.stringify({ orderId: orderRef.id }),
+          keepalive: true,
+        }))
+        .catch(error => console.error('Courier notification request failed:', error));
+      showSuccess('Comanda a fost trimisă cu succes! Partenerii interesați te vor contacta prin chat.');
       
       // Curăță localStorage
       try {

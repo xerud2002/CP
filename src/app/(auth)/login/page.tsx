@@ -1,11 +1,13 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
+import { getErrorMessage } from '@/lib/errorMessages';
 import { UserRole } from '@/types';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 function LoginForm() {
   const router = useRouter();
@@ -39,6 +41,7 @@ function LoginForm() {
 
     try {
       const userData = await login(email, password);
+      trackEvent('login', { method: 'email' });
 
       if (userData.role !== role && role !== 'admin') {
         setError('Contul nu corespunde tipului de utilizator selectat.');
@@ -47,7 +50,7 @@ function LoginForm() {
 
       router.push(returnTo);
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Eroare la autentificare';
+      const errorMessage = getErrorMessage(err);
       setError(errorMessage);
     } finally {
       setLoading(false);
@@ -60,9 +63,10 @@ function LoginForm() {
 
     try {
       await loginWithGoogle(role);
+      trackEvent('login', { method: 'google' });
       router.push(returnTo);
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Eroare la autentificare cu Google';
+      const errorMessage = getErrorMessage(err);
       setError(errorMessage);
     } finally {
       setGoogleLoading(false);

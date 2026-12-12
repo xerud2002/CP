@@ -12,6 +12,7 @@ import { ArrowLeftIcon } from '@/components/icons/DashboardIcons';
 import OrderFilters from '@/components/orders/courier/filters/OrderFilters';
 import OrderList from '@/components/orders/courier/list/OrderList';
 import { useOrdersLoader } from '@/hooks/courier/useOrdersLoader';
+import LoadMoreButton from '@/components/ui/LoadMoreButton';
 import { useUnreadMessages } from '@/hooks/courier/useUnreadMessages';
 import { useOrderHandlers } from '@/hooks/courier/useOrderHandlers';
 import type { Order } from '@/types';
@@ -90,7 +91,14 @@ function ComenziCurierContent() {
   }, [sortBy]);
   
   // Use custom hooks with filter options
-  const { orders, loading: loadingOrders, reload: reloadOrders } = useOrdersLoader(user?.uid, {
+  const {
+    orders,
+    loading: loadingOrders,
+    reload: reloadOrders,
+    hasMore: hasMoreOrders,
+    loadMore: loadMoreOrders,
+    loadingMore: loadingMoreOrders,
+  } = useOrdersLoader(user?.uid, {
     countryFilter: countryFilter === 'all' ? '' : countryFilter,
     serviceFilter: serviceFilter === 'all' ? '' : serviceFilter,
     searchQuery,
@@ -314,6 +322,9 @@ function ComenziCurierContent() {
           onDismissOrder={handleDismissOrder}
           onClearFilters={clearAllFilters}
         />
+        {!loadingOrders && hasMoreOrders && (
+          <LoadMoreButton onClick={loadMoreOrders} loading={loadingMoreOrders} />
+        )}
 
         {/* Order Details Modal - Lazy loaded */}
         {selectedOrder && (

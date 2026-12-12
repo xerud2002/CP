@@ -6,6 +6,7 @@ import { collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp,
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import { showSuccess, showError } from '@/lib/toast';
+import { useDialog } from '@/hooks/useDialog';
 
 interface Message {
   id: string;
@@ -28,6 +29,8 @@ export default function UserMessageModal({ onClose }: UserMessageModalProps) {
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, !!user, onClose);
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
@@ -111,7 +114,7 @@ export default function UserMessageModal({ onClose }: UserMessageModalProps) {
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-800 rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="user-message-modal-title" className="bg-slate-800 rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-slate-700">
           <div className="flex items-center gap-3">
@@ -119,7 +122,7 @@ export default function UserMessageModal({ onClose }: UserMessageModalProps) {
               <ChatIcon className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white">Mesaje de la Administrator</h2>
+              <h2 id="user-message-modal-title" className="text-lg font-semibold text-white">Mesaje de la Administrator</h2>
               <p className="text-sm text-slate-400">Conversație cu echipa Curierul Perfect</p>
             </div>
           </div>
@@ -187,6 +190,7 @@ export default function UserMessageModal({ onClose }: UserMessageModalProps) {
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyDown={handleKeyDown}
+              aria-label="Mesaj"
               placeholder={`Scrie un mesaj către ${messages.find(m => m.senderRole === 'admin')?.senderName || 'Administrator'}...`}
               className="flex-1 bg-slate-700 text-white placeholder-slate-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"
               rows={2}

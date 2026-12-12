@@ -1,14 +1,14 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 
 const howItWorksFaq = [
-  { q: 'Trebuie să plătesc ca să postez o comandă?', a: 'Nu. Platforma este 100% gratuită pentru clienți. Nu percepem niciun comision sau taxă de listare - plătești doar prețul negociat direct cu transportatorul.' },
-  { q: 'Cât timp durează să primesc oferte?', a: 'Pe rutele populare (România-Germania, UK, Italia, Spania) primele oferte vin în 2-6 ore. Pe rutele mai puțin frecvente poate dura 12-48 ore.' },
+  { q: 'Trebuie să plătesc ca să postez o comandă?', a: 'Nu. Publicarea cererii și discuțiile cu transportatorii sunt gratuite pentru clienți, iar platforma nu percepe comision. Prețul transportului îl stabilești direct cu transportatorul.' },
+  { q: 'Cât timp durează să primesc mesaje de la transportatori?', a: 'Nu există un termen garantat. Depinde de rută, perioadă și transportatorii activi pe serviciul ales. O cerere completă, cu detalii clare, îi ajută pe transportatori să răspundă mai ușor.' },
   { q: 'Pot anula o comandă după ce am acceptat un curier?', a: 'Înainte de ridicarea coletului poți discuta direct cu transportatorul pentru anulare sau modificare. După ridicare, anularea nu mai este posibilă.' },
-  { q: 'Cum aleg cel mai bun curier?', a: 'Compari ofertele după preț, rating, număr de comenzi finalizate, timp estimat de livrare și recenziile de la alți clienți. Toate aceste informații sunt vizibile în fiecare ofertă.' },
-  { q: 'Sunt verificate documentele curierilor?', a: 'Da. Fiecare curier trece prin verificare în 4 etape: identitate (CI/pașaport), vehicul (RCA, ITP), licențe ARR și asigurare CMR. Documentele sunt verificate manual de echipa noastră.' },
-  { q: 'Ce fac dacă am o problemă cu transportul?', a: 'Comunici mai întâi direct cu transportatorul prin chat. Dacă nu se rezolvă în 24 ore, escaladezi la Suport prin pagina Reclamații. Cazurile grave sunt investigate în 48 ore.' },
+  { q: 'Cum aleg transportatorul potrivit?', a: 'Verifică profilul și insigna „Verificat”, apoi pune întrebări în chat: ce vehicul folosește, când pleacă, ce asigurare are și cum se face plata. Platforma nu are în prezent recenzii sau rating public, așa că decizia se bazează pe discuția directă.' },
+  { q: 'Sunt verificate documentele curierilor?', a: 'Da. Transportatorii încarcă documente precum actul de identitate sau pașaportul, asigurarea RCA și certificatul de înmatriculare al vehiculului, iar un administrator le verifică înainte de aprobare. Insigna „Verificat” arată că documentele au fost aprobate.' },
+  { q: 'Ce fac dacă am o problemă cu transportul?', a: 'Discută mai întâi direct cu transportatorul în chat și păstrează mesajele și fotografiile relevante. Dacă problema nu se rezolvă, semnalează situația echipei Curierul Perfect prin pagina de contact.' },
 ];
 
 export default function CumFunctioneazaPage() {
@@ -22,7 +22,7 @@ export default function CumFunctioneazaPage() {
             <span className="bg-linear-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Cum funcționează</span> <span className="bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">Curierul Perfect</span>?
           </h1>
           <p className="text-xl text-gray-300">
-            Un proces simplu în 5 pași pentru transport sigur și rapid în toată Europa
+            Un proces simplu în 5 pași pentru a găsi transportatori în România și Europa
           </p>
         </div>
       </section>
@@ -34,8 +34,8 @@ export default function CumFunctioneazaPage() {
             {
               step: '01',
               title: 'Creezi comanda',
-              desc: 'Completezi formularul cu detalii despre transport: tipul serviciului, ruta, dimensiuni, data dorită. Durează doar 2-3 minute.',
-              time: '2-3 minute',
+              desc: 'Completezi formularul cu detalii despre transport: tipul serviciului, ruta, dimensiuni, data dorită. Durează doar câteva minute.',
+              time: 'Câteva minute',
               color: 'orange',
               icon: (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -43,9 +43,9 @@ export default function CumFunctioneazaPage() {
             },
             {
               step: '02',
-              title: 'Primești oferte',
-              desc: 'Transportatorii disponibili pe ruta ta văd comanda și îți trimit oferte personalizate cu prețuri competitive.',
-              time: '2-24 ore',
+              title: 'Primești mesaje',
+              desc: 'Transportatorii disponibili pe ruta ta văd cererea și îți pot scrie în chat cu propunerile lor.',
+              time: 'Variabil',
               color: 'green',
               icon: (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -54,8 +54,8 @@ export default function CumFunctioneazaPage() {
             {
               step: '03',
               title: 'Compari și alegi',
-              desc: 'Vezi toate ofertele, compari prețurile, citești recenziile și alegi transportatorul care ți se potrivește cel mai bine.',
-              time: '5-10 minute',
+              desc: 'Citești mesajele, verifici profilul și insigna de verificare, pui întrebări și alegi transportatorul care ți se potrivește.',
+              time: 'În ritmul tău',
               color: 'blue',
               icon: (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -74,7 +74,7 @@ export default function CumFunctioneazaPage() {
             {
               step: '05',
               title: 'Transportul e realizat',
-              desc: 'Transportatorul ridică și livrează conform acordului. Primești actualizări pe parcurs și confirmare la finalizare. Poți lăsa o recenzie.',
+              desc: 'Transportatorul ridică și livrează conform acordului. Detaliile ridicării și livrării le stabilești direct în chat, iar la final marchezi comanda ca finalizată.',
               time: 'Conform acordului',
               color: 'amber',
               icon: (
@@ -132,7 +132,7 @@ export default function CumFunctioneazaPage() {
             {[
               {
                 title: 'Te înregistrezi',
-                desc: 'Creezi cont GRATUIT (până pe 31 Martie 2026), adaugi documentele necesare (CI, asigurare, acte autovehicul) și aștepți verificarea.',
+                desc: 'Creezi cont, adaugi documentele necesare (CI, asigurare, acte autovehicul) și aștepți verificarea.',
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
               },
               {
@@ -142,7 +142,7 @@ export default function CumFunctioneazaPage() {
               },
               {
                 title: 'Trimiți oferte',
-                desc: 'Contactezi clienții direct prin chat (FĂRĂ comisioane), negociezi prețul și detaliile, iar apoi finalizezi transportul.',
+                desc: 'Contactezi clienții direct prin chat, stabiliți prețul și detaliile, iar platforma nu percepe comision din transport.',
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               }
             ].map((step, idx) => (
@@ -184,15 +184,15 @@ export default function CumFunctioneazaPage() {
             {[
               {
                 q: 'Cât costă să folosesc platforma?',
-                a: 'Platforma este 100% gratuită pentru clienți. Nu percepem comisioane - plătești doar prețul negociat direct cu transportatorul.'
+                a: 'Platforma este gratuită pentru clienți și nu percepe comision. Prețul transportului îl stabilești direct cu transportatorul.'
               },
               {
                 q: 'Cum sunt verificați curierii?',
-                a: 'Fiecare curier trebuie să prezinte CI/pașaport, asigurare RCA valabilă, certificat de înmatriculare vehicul și alte documente relevante. Echipa noastră verifică toate documentele înainte de aprobare.'
+                a: 'Transportatorii încarcă actul de identitate sau pașaportul, asigurarea RCA și certificatul de înmatriculare al vehiculului. Un administrator verifică documentele înainte de aprobare.'
               },
               {
                 q: 'Ce se întâmplă dacă coletul e deteriorat?',
-                a: 'Recomandăm să optezi pentru asigurare transport (oferită de curier). În caz de deteriorare, poți face reclamație și curierii sunt obligați să aibă asigurare de răspundere civilă.'
+                a: 'Înainte de transport, întreabă transportatorul ce asigurare are pentru marfă și ce se întâmplă în caz de deteriorare. Fotografiază bunurile la predare. Dacă apare o problemă, discută cu transportatorul și, la nevoie, contactează echipa Curierul Perfect.'
               },
               {
                 q: 'Pot anula o comandă?',
@@ -226,9 +226,9 @@ export default function CumFunctioneazaPage() {
       {/* CTA */}
       <section className="py-16 px-4 bg-linear-to-br from-orange-500/10 to-orange-600/5">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-6">Simplu, Rapid, Sigur</h2>
+          <h2 className="text-3xl font-bold text-white mb-6">Simplu, gratuit, direct</h2>
           <p className="text-gray-300 mb-8 text-lg">
-            Platformă de încredere pentru transport în Europa.
+            Publici cererea gratuit și discuți direct cu transportatorii pentru România și Europa.
           </p>
           <Link href="/comanda" className="relative group/btn inline-flex items-center justify-center gap-3 px-10 py-4 text-lg rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
             {/* Gradient background */}
@@ -256,27 +256,28 @@ export default function CumFunctioneazaPage() {
         <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum funcționează Curierul Perfect, pas cu pas</h2>
           <p>
-            Procesul de comandă pe Curierul Perfect este conceput pentru a fi cât mai simplu și transparent posibil. Totul începe atunci când completezi formularul nostru online de cerere, care durează doar 2-3 minute. Selectezi tipul de serviciu (transport colete, mobilă, persoane, autoturism, animale de companie, electronice sau marfă comercială), introduci adresele de ridicare și livrare cu codul poștal corect pentru rute exacte, alegi data dorită și adaugi detalii relevante: dimensiunile aproximative, greutatea estimată, instrucțiuni speciale pentru manipulare, eventuale fragilități. Poți încărca și fotografii ale bunurilor pentru a oferi transportatorilor o imagine clară. Toate aceste informații ajută transportatorii să îți facă oferte realiste și să planifice transportul corect din primul moment.
+            Totul începe cu formularul de cerere. Alegi tipul de serviciu (colete, plicuri, mobilă, persoane, autoturism pe platformă, tractare, animale de companie, electronice sau paleți), indici localitățile de ridicare și livrare, data dorită și detaliile importante: dimensiuni aproximative, greutate estimată, fragilitate sau instrucțiuni de acces. Cu cât descrierea e mai clară, cu atât transportatorii înțeleg mai repede dacă pot prelua transportul.
           </p>
           <p>
-            După ce ai trimis cererea, aceasta devine vizibilă în câteva minute pentru toți transportatorii verificați care operează pe ruta și serviciul respectiv. Începi să primești oferte în câteva ore (uneori chiar minute, pentru rutele foarte populare), iar fiecare ofertă include preț detaliat, timp estimat de livrare, profilul transportatorului cu rating-ul mediu și recenzii de la clienți anteriori, plus tipul de vehicul utilizat. Poți compara toate ofertele într-un dashboard unic și ordonat, fără să trebuiască să cauți pe grupuri de Facebook sau să suni zeci de numere. Sistemul nostru afișează clar diferențele dintre transportatori, ajutându-te să iei o decizie informată bazată pe raportul calitate-preț, nu doar pe cel mai mic preț.
+            După publicare, cererea devine vizibilă pentru transportatorii aprobați care au selectat serviciul respectiv. Cei interesați îți scriu în chat. Câte mesaje primești și cât de repede depinde de rută, perioadă și transportatorii activi; platforma nu garantează un număr de răspunsuri. Poți vedea profilul fiecărui transportator și dacă are insigna „Verificat”. Platforma nu afișează prețuri și nu are în prezent recenzii sau rating public.
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">Comunicarea directă și finalizarea transportului</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Comunicarea directă și stabilirea detaliilor</h2>
           <p>
-            Odată ce ai ales transportatorul, comunicarea se face direct prin sistemul integrat de mesagerie al platformei. Aici discuti toate detaliile finale: ora exactă de ridicare, eventuale instrucțiuni de acces (cod poartă, persoană de contact la destinație), modalitatea de plată preferată (cash la ridicare, cash la livrare, transfer bancar, card prin POS mobil), opțiuni de ambalare suplimentare. Nu există intermediari care să distorsioneze informațiile sau să ia comisioane ascunse. Toate mesajele sunt salvate în istoricul tău și pot fi consultate oricând. Pentru siguranță suplimentară, sistemul nostru detectează automat încercări de plată în afara platformei sau cereri suspecte și te avertizează.
-          </p>
-          <p>
-            Pe parcursul transportului primești actualizări regulate prin SMS, email sau notificări push (dacă folosești aplicația). Transportatorul te anunță când a plecat, când a ajuns la jumătatea drumului, când estimează sosirea la destinație. Pentru transport persoane, microbuzele moderne au sisteme GPS de tracking în timp real pe care le poți urmări direct din contul tău. La destinație, transportatorul confirmă livrarea cu fotografii sau semnătura destinatarului, iar tu primești notificarea finală. După finalizare, ai la dispoziție 14 zile pentru a lăsa o recenzie publică pentru transportator. Recenziile tale ajută alți clienți să facă alegeri informate și consolidează reputația transportatorilor profesioniști.
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">Siguranță, asigurări și ce să faci în cazul unor probleme</h2>
-          <p>
-            Siguranța bunurilor și a pasagerilor este prioritatea absolută a platformei Curierul Perfect. Toți transportatorii verificați dețin asigurări complete: CMR pentru transport marfă internațional (acoperă pierderi, daune și întârzieri), RCA Europe pentru toate țările tranzitate, Casco pentru vehiculele utilizate, plus asigurări de răspundere civilă pentru pasageri în cazul transportului de persoane. Pentru bunuri cu valoare deosebită (electronice scumpe, bijuterii, opere de artă, documente importante), recomandăm asigurare suplimentară la valoarea declarată, disponibilă direct prin transportator sau prin compania de asigurări parteneră. Procesul de despăgubire este simplu și transparent: documentezi prejudiciul prin fotografii și raport, transportatorul confirmă incidentul, iar compania de asigurări procesează rapid claim-ul cu sprijinul echipei noastre de suport.
+            Fiecare discuție cu un transportator are loc într-un chat separat, legat de cererea ta. Acolo stabilești prețul, ora de ridicare, persoana de contact la destinație, modalitatea de plată și eventualele opțiuni de ambalare. Curierul Perfect nu procesează plăți și nu percepe comision: înțelegerea este direct între tine și transportator. Mesajele rămân salvate în cont, ca să poți reveni oricând la ce ați stabilit.
           </p>
           <p>
-            În cazul unor neînțelegeri sau probleme, echipa de suport Curierul Perfect mediază între părți pentru a găsi o soluție corectă. Avem o procedură clară de rezolvare a litigiilor care include analiza istoricului de mesaje, fotografii înainte și după transport, mărturii ale părților implicate. Pentru transportatori care încalcă regulile platformei (prețuri inflate la final, lipsă de profesionalism, comportament nepotrivit), aplicăm sancțiuni care merg de la avertismente publice până la excluderea permanentă din platformă. Pentru clienți care prejudiciază transportatorii (refuzul plății, fals, comportament agresiv), avem proceduri similare. Această abordare bilaterală menține calitatea ridicată a comunității Curierul Perfect și face din platforma noastră alegerea de încredere pentru transport în România și Europa.
+            Platforma nu oferă urmărire GPS. Dacă vrei informații pe parcurs, cere-le transportatorului în chat și stabiliți de la început cum vă țineți la curent. După transport, poți marca comanda ca finalizată în contul tău.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Siguranță și ce să faci în cazul unor probleme</h2>
+          <p>
+            La înregistrare, transportatorii încarcă documente precum actul de identitate, asigurarea RCA și certificatul de înmatriculare al vehiculului, iar un administrator le verifică înainte de aprobare. Verificarea documentelor nu înseamnă că platforma garantează transportul. Întreabă transportatorul ce asigurare are pentru marfă sau pasageri și, pentru bunuri de valoare, discută dinainte despre o asigurare suplimentară.
+          </p>
+          <p>
+            Dacă apare o problemă, discută mai întâi cu transportatorul în chat și păstrează fotografii și mesajele relevante. Poți semnala apoi situația echipei Curierul Perfect prin{' '}
+            <Link href="/contact" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">pagina de contact</Link>. Pentru sfaturi practice despre ambalare, acte și vamă, citește{' '}
+            <Link href="/ghid" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">Ghiduri de transport</Link>.
           </p>
         </div>
-      </section>
-    </main>
+      </section>    </main>
   );
 }

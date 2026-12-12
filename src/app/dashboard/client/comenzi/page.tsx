@@ -8,6 +8,7 @@ import { ArrowLeftIcon, PackageIcon } from '@/components/icons/DashboardIcons';
 import ClientOrderFilters from '@/components/orders/client/filters/ClientOrderFilters';
 import ClientOrderList from '@/components/orders/client/list/ClientOrderList';
 import { useClientOrdersLoader } from '@/hooks/client/useClientOrdersLoader';
+import LoadMoreButton from '@/components/ui/LoadMoreButton';
 import { useClientOrderActions } from '@/hooks/client/useClientOrderActions';
 import type { Order } from '@/types';
 
@@ -85,6 +86,8 @@ function ComenziClientContent() {
   const { 
     orders, 
     loading: loadingOrders, 
+    hasMore: hasMoreOrders,
+    loadMore: loadMoreOrders,
     expandedChats, 
     toggleChat 
   } = useClientOrdersLoader({ 
@@ -223,6 +226,9 @@ function ComenziClientContent() {
             onViewDetails={setSelectedOrder}
             onDelete={handleDelete}
           />
+        )}
+        {!loadingOrders && hasMoreOrders && (
+          <LoadMoreButton onClick={loadMoreOrders} />
         )}
 
         {/* Order Details Modal - Lazy loaded */}

@@ -1,0 +1,50 @@
+# Curierul Perfect
+
+> Curierul Perfect (curierulperfect.com) is a free Romanian marketplace for transport requests between Romania and European countries. Clients post a request (parcels, envelopes and documents, people, furniture and moves, electronics, pets, cars on a flatbed, towing, pallets), and independent couriers and transport companies contact them through the in-app chat. Couriers upload documents (ID or passport, RCA insurance, vehicle registration) that an administrator checks before approval. The platform is free for clients, takes no commission, does not display prices, does not process payments, does not offer GPS tracking, and has no public reviews or ratings. Price, dates and conditions are agreed directly between client and courier. The site is in Romanian.
+
+## Main pages
+
+- [Home](https://curierulperfect.com/): overview of the platform, how verification works and popular routes
+- [Post a transport request](https://curierulperfect.com/comanda): order wizard for publishing a free transport request
+- [How it works](https://curierulperfect.com/cum-functioneaza): step-by-step process for clients and couriers
+- [FAQ](https://curierulperfect.com/faq): frequently asked questions about requests, accounts, verification and chat
+- [About](https://curierulperfect.com/despre): who runs the platform and what it does and does not do
+- [Contact](https://curierulperfect.com/contact): contact form, email and WhatsApp (+44 7880 312621)
+- [Become a partner courier](https://curierulperfect.com/devino-partener): courier registration and required documents
+
+## Services
+
+- [All services](https://curierulperfect.com/servicii): overview of the transport categories available
+- [Parcels](https://curierulperfect.com/servicii/colete): sending parcels and packages between Romania and Europe
+- [Envelopes and documents](https://curierulperfect.com/servicii/plicuri): sending documents and envelopes
+- [Passenger transport](https://curierulperfect.com/servicii/persoane): finding rides with passenger transport operators
+- [Furniture and moves](https://curierulperfect.com/servicii/mobila): furniture transport and house moves
+- [Electronics](https://curierulperfect.com/servicii/electronice): transporting TVs, appliances and IT equipment
+- [Pets](https://curierulperfect.com/servicii/animale): transporting dogs and cats, with document guidance
+- [Car transport on a flatbed](https://curierulperfect.com/servicii/platforma): moving cars on a car transporter or flatbed
+- [Towing](https://curierulperfect.com/servicii/tractari): towing damaged or non-running vehicles
+- [Pallets](https://curierulperfect.com/servicii/paleti): pallet and palletised goods transport
+
+## Transport routes
+
+- [All routes](https://curierulperfect.com/transport): index of Romania - Europe routes
+- [Romania - Germany](https://curierulperfect.com/transport/romania-germania): EU route guidance, diaspora cities and FAQs
+- [Romania - Italy](https://curierulperfect.com/transport/romania-italia): EU route guidance, diaspora cities and FAQs
+- [Romania - Spain](https://curierulperfect.com/transport/romania-spania): EU route guidance, diaspora cities and FAQs
+- [Romania - United Kingdom](https://curierulperfect.com/transport/romania-uk): non-EU route with customs guidance after Brexit
+- [Romania - France](https://curierulperfect.com/transport/romania-franta): EU route guidance, diaspora cities and FAQs
+- [Romania - Austria](https://curierulperfect.com/transport/romania-austria): EU route guidance, diaspora cities and FAQs
+- [Romania - Belgium](https://curierulperfect.com/transport/romania-belgia): EU route guidance, diaspora cities and FAQs
+- [Romania - Netherlands](https://curierulperfect.com/transport/romania-olanda): EU route guidance, diaspora cities and FAQs
+- [Romania - Ireland](https://curierulperfect.com/transport/romania-irlanda): EU route guidance, diaspora cities and FAQs
+- [Romania - Moldova](https://curierulperfect.com/transport/romania-moldova): non-EU route with customs guidance
+- [Romania - Norway](https://curierulperfect.com/transport/romania-norvegia): non-EU (EEA) route with customs guidance
+
+## Guides
+
+- [Transport guides](https://curierulperfect.com/ghid): practical articles on packing, documents and customs for Romania - Europe transport
+
+## Legal
+
+- [Terms and conditions](https://curierulperfect.com/termeni): terms of use for clients and couriers
+- [Privacy policy](https://curierulperfect.com/confidentialitate): how personal data is processed

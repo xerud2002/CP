@@ -1,10 +1,11 @@
-﻿'use client';
+'use client';
 
 import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
+import { getErrorMessage } from '@/lib/errorMessages';
 import { UserRole } from '@/types';
 
 function ForgotPasswordForm() {
@@ -29,7 +30,7 @@ function ForgotPasswordForm() {
       await resetPassword(email);
       setSuccess(true);
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Eroare la trimiterea email-ului';
+      const errorMessage = getErrorMessage(err);
       setError(errorMessage);
     } finally {
       setLoading(false);

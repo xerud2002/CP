@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { User, Order } from '@/types';
+import type { AdminCounts, AdminOrderStats } from './types';
 import {
   UsersIcon,
   TruckIcon,
@@ -12,6 +13,9 @@ import {
 interface StatsContentProps {
   users: User[];
   orders: Order[];
+  /** Server-side totals; when absent, figures are computed from the loaded lists */
+  counts?: AdminCounts | null;
+  orderStats?: AdminOrderStats | null;
 }
 
 const serviceColors: Record<string, string> = {
@@ -23,7 +27,7 @@ const serviceColors: Record<string, string> = {
   altele: 'bg-gray-500',
 };
 
-export default function StatsContent({ users, orders }: StatsContentProps) {
+export default function StatsContent({ users, orders, counts, orderStats }: StatsContentProps) {
   // Collapsible sections state
   const [isStatusDistOpen, setIsStatusDistOpen] = useState(true);
   const [isServiceDistOpen, setIsServiceDistOpen] = useState(true);
@@ -31,22 +35,24 @@ export default function StatsContent({ users, orders }: StatsContentProps) {
   const [isPlatformHealthOpen, setIsPlatformHealthOpen] = useState(true);
   const [isRecentActivityOpen, setIsRecentActivityOpen] = useState(true);
 
-  const clientsCount = users.filter(u => u.role === 'client').length;
-  const couriersCount = users.filter(u => u.role === 'curier').length;
-  const deliveredOrders = orders.filter(o => o.status === 'livrata').length;
-  const pendingOrders = orders.filter(o => o.status === 'noua').length;
-  const inProgressOrders = orders.filter(o => o.status === 'in_lucru').length;
-  const cancelledOrders = orders.filter(o => o.status === 'anulata').length;
+  const usersTotal = counts?.usersTotal ?? users.length;
+  const ordersTotal = counts?.ordersTotal ?? orders.length;
+  const clientsCount = counts?.clients ?? users.filter(u => u.role === 'client').length;
+  const couriersCount = counts?.couriers ?? users.filter(u => u.role === 'curier').length;
+  const deliveredOrders = counts?.ordersByStatus.livrata ?? orders.filter(o => o.status === 'livrata').length;
+  const pendingOrders = counts?.ordersByStatus.noua ?? orders.filter(o => o.status === 'noua').length;
+  const inProgressOrders = counts?.ordersByStatus.in_lucru ?? orders.filter(o => o.status === 'in_lucru').length;
+  const cancelledOrders = counts?.ordersByStatus.anulata ?? orders.filter(o => o.status === 'anulata').length;
   
   // Calculate order distribution by service type
-  const serviceDistribution = orders.reduce((acc, order) => {
+  const serviceDistribution = orderStats?.byService ?? orders.reduce((acc, order) => {
     const service = order.serviciu?.toLowerCase() || 'altele';
     acc[service] = (acc[service] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
   // Calculate orders by country
-  const countryDistribution = orders.reduce((acc, order) => {
+  const countryDistribution = orderStats?.byCountry ?? orders.reduce((acc, order) => {
     const country = order.tara_ridicare || 'Necunoscut';
     acc[country] = (acc[country] || 0) + 1;
     return acc;
@@ -59,11 +65,11 @@ export default function StatsContent({ users, orders }: StatsContentProps) {
 
   // Recent 7 days orders
   const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-  const recentOrders = orders.filter(o => (o.timestamp || 0) > sevenDaysAgo).length;
+  const recentOrders = orderStats?.last7Days ?? orders.filter(o => (o.timestamp || 0) > sevenDaysAgo).length;
   
   // Average orders per day (last 30 days)
   const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
-  const last30DaysOrders = orders.filter(o => (o.timestamp || 0) > thirtyDaysAgo).length;
+  const last30DaysOrders = orderStats?.last30Days ?? orders.filter(o => (o.timestamp || 0) > thirtyDaysAgo).length;
   const avgOrdersPerDay = (last30DaysOrders / 30).toFixed(1);
 
   // Status distribution for chart
@@ -105,7 +111,7 @@ export default function StatsContent({ users, orders }: StatsContentProps) {
             </div>
             <span className="text-gray-400 text-xs">Total Comenzi</span>
           </div>
-          <div className="text-2xl font-bold text-blue-400">{orders.length}</div>
+          <div className="text-2xl font-bold text-blue-400">{ordersTotal}</div>
         </div>
         <div className="bg-linear-to-br from-purple-500/20 to-purple-600/10 rounded-xl p-4 border border-purple-500/20">
           <div className="flex items-center gap-2 mb-2">
@@ -173,7 +179,7 @@ export default function StatsContent({ users, orders }: StatsContentProps) {
             <div className="flex justify-between items-center">
               <span className="text-gray-400 text-sm">Rată succes</span>
               <span className="text-emerald-400 font-bold text-lg">
-                {orders.length > 0 ? Math.round((deliveredOrders / orders.length) * 100) : 0}%
+                {ordersTotal > 0 ? Math.round((deliveredOrders / ordersTotal) * 100) : 0}%
               </span>
             </div>
           </div>
@@ -210,7 +216,7 @@ export default function StatsContent({ users, orders }: StatsContentProps) {
                   <span className="text-gray-300 capitalize flex-1">{service}</span>
                   <span className="text-white font-medium">{count}</span>
                   <span className="text-gray-500 text-sm w-12 text-right">
-                    {orders.length > 0 ? Math.round((count / orders.length) * 100) : 0}%
+                    {ordersTotal > 0 ? Math.round((count / ordersTotal) * 100) : 0}%
                   </span>
                 </div>
               ))}
@@ -303,7 +309,7 @@ export default function StatsContent({ users, orders }: StatsContentProps) {
                   <p className="text-gray-400 text-xs">Total înregistrați</p>
                 </div>
               </div>
-              <span className="text-emerald-400 font-bold text-xl">{users.length}</span>
+              <span className="text-emerald-400 font-bold text-xl">{usersTotal}</span>
             </div>
 
             {/* Courier Ratio */}

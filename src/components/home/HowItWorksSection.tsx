@@ -4,7 +4,7 @@ const missionPoints = [
   {
     id: 1,
     title: 'Conectăm clienții cu transportatori de încredere',
-    description: 'Platforma noastră pune în legătură directă clienții cu companii de transport verificate, eliminând intermediarii și simplificând procesul.',
+    description: 'Platforma pune în legătură directă clienții cu transportatori ale căror documente au fost verificate. Platforma nu percepe comision.',
     color: 'orange',
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24">
@@ -20,8 +20,8 @@ const missionPoints = [
   },
   {
     id: 2,
-    title: 'Protejăm împotriva fraudei',
-    description: 'Fiecare transportator trece printr-un proces de verificare. Monitorizăm activitatea și eliminăm operatorii neseriosi pentru siguranța ta.',
+    title: 'Verificăm documentele transportatorilor',
+    description: 'Transportatorii încarcă actul de identitate, asigurarea RCA și certificatul de înmatriculare al vehiculului, iar un administrator le verifică înainte de a acorda insigna „Verificat”.',
     color: 'emerald',
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24">
@@ -37,8 +37,8 @@ const missionPoints = [
   },
   {
     id: 3,
-    title: 'Transparență prin recenzii reale',
-    description: 'Citește experiențele altor clienți înainte să alegi. Recenziile oneste te ajută să iei decizia corectă și mențin calitatea serviciilor.',
+    title: 'Tu alegi cu cine vorbești',
+    description: 'Primești mesaje de la transportatorii interesați și decizi singur cu cine continui. Comunicarea rămâne în chatul platformei, într-un singur loc.',
     color: 'blue',
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24">
@@ -107,7 +107,7 @@ export default function HowItWorksSection() {
             <span className="bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">noastră</span>
           </h2>
           <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
-            Construim o piață de transport sigură și transparentă, unde calitatea serviciilor este garantată de comunitate.
+            Construim un loc simplu și transparent în care clienții și transportatorii se găsesc și discută direct.
           </p>
         </div>
 
@@ -147,13 +147,13 @@ export default function HowItWorksSection() {
               <svg className="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              <span>Transportatori verificați</span>
+              <span>Documente verificate de un administrator</span>
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              <span>Recenzii autentice</span>
+              <span>Gratuit pentru clienți</span>
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

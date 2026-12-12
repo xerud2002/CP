@@ -171,7 +171,7 @@ export default async function Image() {
           }}
         >
           <span style={{ color: '#f97316', fontSize: '18px', fontWeight: 600 }}>
-            100% Gratuit • Fără Comisioane
+            Gratuit pentru clienți • Platforma nu percepe comision
           </span>
         </div>
       </div>

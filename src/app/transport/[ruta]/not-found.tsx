@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function TransportNotFound() {
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
+    <main className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
       <div className="text-center">
         <h1 className="text-6xl font-bold text-orange-500 mb-4">404</h1>
         <h2 className="text-2xl font-semibold text-white mb-4">
@@ -27,6 +27,6 @@ export default function TransportNotFound() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

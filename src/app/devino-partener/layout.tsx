@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Devino Curier Partener',
-  description: 'Alătură-te platformei de transport național și european. Zero comisioane, comenzi nelimitate, acces instant. Înregistrare gratuită!',
+  description: 'Înregistrează-te ca transportator pe Curierul Perfect: vezi cereri de transport din România și Europa și discută direct cu clienții. Fără comision din transport.',
   alternates: {
     canonical: 'https://curierulperfect.com/devino-partener',
   },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Devino Curier Partener | Curierul Perfect',
-    description: '100% GRATUIT pentru curieri. Zero comisioane, comenzi nelimitate, contact direct cu clienții.',
+    description: 'Vezi cereri de transport și discută direct cu clienții. Platforma nu percepe comision din transport.',
     url: 'https://curierulperfect.com/devino-partener',
     type: 'website',
     locale: 'ro_RO',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     images: ['/opengraph-image'],
     card: 'summary_large_image',
     title: 'Devino Curier Partener - Curierul Perfect',
-    description: '100% GRATUIT. Zero comisioane, comenzi nelimitate.',
+    description: 'Cereri de transport și contact direct cu clienții. Fără comision din transport.',
   },
 };
 

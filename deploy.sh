@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy CP la VPS: commit + push + git pull + build + pm2 restart
+# Deploy CP la VPS: commit + push + build pe VPS cu health check ?i rollback automat
 # Usage:  ./deploy.sh "mesaj commit"   (mesajul e opțional, default = timestamp)
 set -euo pipefail
 
@@ -31,19 +31,8 @@ git push origin "$BRANCH"
 
 # 3. Deploy pe VPS
 log "Deploy pe VPS ($VPS_HOST)"
-ssh -o ConnectTimeout=15 "$VPS_HOST" bash -s <<EOF
-set -e
-cd "$VPS_PATH"
-echo "==> git pull"
-git pull origin $BRANCH
-echo "==> npm install"
-npm install --no-audit --no-fund
-echo "==> next build"
-npm run build
-echo "==> pm2 restart $PM2_ID"
-pm2 restart $PM2_ID --update-env
-pm2 save
-echo "==> Done."
-EOF
+# vps-deploy.sh pulls, builds, restarts, health-checks and auto-rolls back on failure.
+# Manual rollback: ssh $VPS_HOST "bash $VPS_PATH/scripts/vps-rollback.sh"
+ssh -o ConnectTimeout=15 "$VPS_HOST" "git -C $VPS_PATH fetch -q origin $BRANCH && git -C $VPS_PATH checkout -q origin/$BRANCH -- scripts/vps-deploy.sh && APP_DIR=$VPS_PATH PM2_ID=$PM2_ID BRANCH=$BRANCH bash $VPS_PATH/scripts/vps-deploy.sh"
 
 log "Deploy complet. Verifică https://curierulperfect.com"

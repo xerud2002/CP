@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Transport România - Europa',
-  description: 'Găsește transportatori verificați pentru rute între România și Europa. Colete, persoane, mobilă - peste 20 de țări acoperite.',
+  description: 'Rute de transport între România și Europa: colete, persoane, mobilă. Publică gratuit cererea și discută în chat cu transportatorii.',
   alternates: {
     canonical: 'https://curierulperfect.com/transport',
   },
   openGraph: {
     title: 'Transport România - Europa',
-    description: 'Transportatori verificați pentru toate rutele dintre România și Europa.',
+    description: 'Rute de transport între România și Europa, cu sfaturi pentru fiecare țară.',
     url: 'https://curierulperfect.com/transport',
     type: 'website',
     locale: 'ro_RO',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Transport România - Europa',
-    description: 'Transportatori verificați pentru toate rutele dintre România și Europa.',
+    description: 'Rute de transport între România și Europa, cu sfaturi pentru fiecare țară.',
   },
 };
 

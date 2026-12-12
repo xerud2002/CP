@@ -1,6 +1,7 @@
 ﻿'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
+import { useDialog } from '@/hooks/useDialog';
 import Image from 'next/image';
 import { collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, where, updateDoc, doc, getDocs, getDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
@@ -47,6 +48,9 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const shouldScrollRef = useRef(true);
+  const previewDialogRef = useRef<HTMLDivElement>(null);
+  const previewTitleId = useId();
+  useDialog(previewDialogRef, !!previewImage, () => setPreviewImage(null));
 
   // Check courier verification status
   useEffect(() => {
@@ -555,8 +559,9 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
                 if (fileInputRef.current) fileInputRef.current.value = '';
               }}
               className="ml-2 p-1.5 hover:bg-red-500/20 rounded-lg text-gray-400 hover:text-red-400 transition-all group"
+              aria-label="Elimină fișierul atașat"
             >
-              <svg className="w-4 h-4 group-hover:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg aria-hidden="true" className="w-4 h-4 group-hover:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -580,8 +585,9 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
             disabled={loading || uploadingFile}
             className="flex items-center justify-center w-9 h-9 bg-linear-to-br from-slate-700 to-slate-700/80 hover:from-slate-600 hover:to-slate-600/80 border border-slate-600/50 hover:border-slate-500 text-gray-400 hover:text-orange-400 rounded-lg cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-sm group disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed shrink-0"
             title="Atașează fișier"
+            aria-label="Atașează fișier"
           >
-            <svg className="w-4 h-4 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg aria-hidden="true" className="w-4 h-4 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
             </svg>
           </button>
@@ -600,6 +606,7 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
           <button
             type="submit"
             disabled={loading || uploadingFile || (!newMessage.trim() && !selectedFile)}
+            aria-label="Trimite mesajul"
             className="px-3 sm:px-4 py-2 bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-500/20 disabled:hover:scale-100 flex items-center gap-1.5 text-sm shrink-0 group"
           >
             {(loading || uploadingFile) ? (
@@ -625,14 +632,20 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
       {/* Image Preview Modal with improved design */}
       {previewImage && (
         <div 
+          ref={previewDialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={previewTitleId}
           className="fixed inset-0 z-100 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 cursor-pointer animate-in fade-in duration-200"
           onClick={() => setPreviewImage(null)}
         >
           <button
+            type="button"
             onClick={() => setPreviewImage(null)}
+            aria-label="Închide"
             className="absolute top-4 right-4 p-3 bg-slate-800/80 hover:bg-slate-700 rounded-xl text-gray-300 hover:text-white transition-all border border-slate-600/50 z-10 group"
           >
-            <svg className="w-6 h-6 group-hover:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg aria-hidden="true" className="w-6 h-6 group-hover:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -646,7 +659,7 @@ export default function OrderChat({ orderId, orderNumber, courierId, clientId, c
               onClick={(e) => e.stopPropagation()}
               unoptimized
             />
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-slate-900/90 backdrop-blur-sm rounded-xl border border-slate-700/50 text-sm text-gray-300 max-w-md truncate">
+            <div id={previewTitleId} className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-slate-900/90 backdrop-blur-sm rounded-xl border border-slate-700/50 text-sm text-gray-300 max-w-md truncate">
               {previewImage.name}
             </div>
           </div>

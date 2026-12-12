@@ -50,3 +50,9 @@ test-results/
 # Service account keys (never commit)
 serviceAccountKey.json
 **/serviceAccountKey.json
+# VPS deploy rollback state
+/.next.prev/
+/.deploy-prev
+
+
+*-debug.log

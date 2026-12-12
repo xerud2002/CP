@@ -99,3 +99,24 @@ export interface CourierProfile {
   insuranceStatus?: 'verified' | 'pending' | 'none';
   tipBusiness?: 'pf' | 'firma';
 }
+
+// Courier dashboard: latest message per sender (client chats + admin messages)
+export interface CourierRecentMessage {
+  id: string;
+  orderId: string;
+  orderNumber?: number;
+  clientId?: string;
+  senderName: string;
+  senderRole: 'client' | 'curier' | 'admin';
+  message: string;
+  createdAt: Date;
+  read?: boolean;
+  senderId?: string;
+  unreadCount?: number;
+}
+
+export interface CourierVerificationData {
+  isVerified: boolean;
+  approvedDocuments: string[];
+  pendingDocuments: string[];
+}

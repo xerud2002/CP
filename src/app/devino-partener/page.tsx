@@ -78,7 +78,7 @@ export default function DevinoPartenerPage() {
                     <circle cx="12" cy="12" r="3" className="fill-green-400"/>
                   </svg>
                 ), 
-                title: 'Zero Comisioane Permanent', 
+                title: 'Fără comision din transport', 
                 desc: 'Discuți direct cu clienții prin chat și clarifici cerințele fiecărei solicitări.',
                 color: 'green'
               },
@@ -91,8 +91,8 @@ export default function DevinoPartenerPage() {
                     <path d="M16 18l2-2 2 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 ), 
-                title: 'Comenzi Nelimitate', 
-                desc: 'Acces la toate comenzile disponibile pe rutele tale. Fără limite sau restricții.',
+                title: 'Cereri pe serviciile tale', 
+                desc: 'Vezi cererile disponibile pentru serviciile și rutele pe care le-ai selectat.',
                 color: 'blue'
               },
               { 
@@ -103,7 +103,7 @@ export default function DevinoPartenerPage() {
                     <circle cx="12" cy="11" r="2" className="fill-amber-400"/>
                   </svg>
                 ), 
-                title: 'Acces Instant', 
+                title: 'Acces după aprobare', 
                 desc: 'După verificare, poți consulta cererile disponibile pentru serviciile tale.',
                 color: 'amber'
               },
@@ -130,8 +130,8 @@ export default function DevinoPartenerPage() {
                     <circle cx="12" cy="12" r="3" className="fill-cyan-400"/>
                   </svg>
                 ), 
-                title: '20 Țări Europa', 
-                desc: 'Acoperim întreaga Europă - de la UK până în Grecia și Moldova. Rute multiple, oportunități maxime.',
+                title: 'România și Europa', 
+                desc: 'Cereri pentru rute între România și țări europene, de la Regatul Unit până în Grecia și Republica Moldova.',
                 color: 'cyan'
               },
               { 
@@ -142,7 +142,7 @@ export default function DevinoPartenerPage() {
                     <circle cx="12" cy="12" r="3" className="fill-orange-400"/>
                   </svg>
                 ), 
-                title: 'Reputație Verificată', 
+                title: 'Profil verificat', 
                 desc: 'Completează-ți profilul și prezintă serviciile pe care le oferi.',
                 color: 'orange'
               }
@@ -238,7 +238,7 @@ export default function DevinoPartenerPage() {
                 <h4 className="font-semibold text-white text-sm sm:text-base mb-1.5 sm:mb-2">📋 Notă importantă</h4>
                 <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
                   Toate documentele sunt verificate de echipa noastră pentru a asigura siguranța clienților. 
-                  Procesul durează 24-48 ore lucrătoare. Vei primi email de confirmare când contul e aprobat.
+                  Vei primi email de confirmare când contul e aprobat.
                 </p>
               </div>
             </div>
@@ -258,8 +258,8 @@ export default function DevinoPartenerPage() {
               { 
                 step: '1', 
                 title: 'Te înregistrezi', 
-                desc: 'Completezi formularul de înregistrare și încarci documentele necesare (CI, RCA, certificat înmatriculare). Procesul durează doar 5 minute.', 
-                time: '5 min',
+                desc: 'Completezi formularul de înregistrare și încarci documentele necesare (CI, RCA, certificat înmatriculare). Durează câteva minute.', 
+                time: 'Câteva minute',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                     <path d="M15 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9l-6-6z" className="fill-green-500/30"/>
@@ -271,7 +271,7 @@ export default function DevinoPartenerPage() {
                 step: '2', 
                 title: 'Verificăm documentele', 
                 desc: 'Echipa noastră verifică identitatea și documentele vehiculului pentru siguranța platformei. Primești email de confirmare când ești aprobat.', 
-                time: '24-48h',
+                time: 'După verificare',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="9" className="fill-green-500/30"/>
@@ -281,9 +281,9 @@ export default function DevinoPartenerPage() {
               },
               { 
                 step: '3', 
-                title: 'Acces instant la platformă', 
+                title: 'Acces la cereri', 
                 desc: 'După aprobare, poți consulta cererile disponibile pentru serviciile selectate și poți contacta clienții prin chat.',
-                time: 'Instant',
+                time: 'După aprobare',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" className="fill-green-500/30"/>
@@ -358,7 +358,7 @@ export default function DevinoPartenerPage() {
               },
               { 
                 q: 'Cât durează verificarea?', 
-                a: 'În general 24-48 ore lucrătoare după ce trimiți documentele complete. Primești email când contul e aprobat și poți începe să vezi comenzile.',
+                a: 'Durata depinde de volumul de cereri și de cât de complete sunt documentele trimise. Primești email când contul e aprobat și poți începe să vezi comenzile.',
                 icon: (
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="9" className="fill-orange-500/30"/>
@@ -453,7 +453,7 @@ export default function DevinoPartenerPage() {
             Alătură-te platformei de transport pentru europeni.
           </p>
           <p className="text-gray-400 mb-10">
-            Înregistrare rapidă ⚡ Verificare în 24-48h 📋 Acces instant la comenzi 🚀
+            Înregistrare online • Documente verificate de un administrator • Acces la cereri după aprobare
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/register?role=curier" className="btn-primary px-12 py-4 text-lg inline-flex items-center justify-center gap-3 shadow-xl shadow-orange-500/20 hover:shadow-orange-500/40 transition-all">
@@ -488,7 +488,7 @@ export default function DevinoPartenerPage() {
               <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <span>Suport 24/7</span>
+              <span>Suport prin email și WhatsApp</span>
             </div>
           </div>
         </div>

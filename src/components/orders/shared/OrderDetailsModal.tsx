@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useId } from 'react';
+import { useDialog } from '@/hooks/useDialog';
 import { CloseIcon } from '@/components/icons/DashboardIcons';
 import { ServiceIcon } from '@/components/icons/ServiceIcons';
 import { formatOrderNumber } from '@/utils/orderHelpers';
@@ -40,6 +41,10 @@ export default function OrderDetailsModal({
   onClose,
   onFinalize
 }: OrderDetailsModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useDialog(dialogRef, true, onClose);
+
   const serviceName = order.serviciu 
     ? (serviceNames[order.serviciu as keyof typeof serviceNames] || order.serviciu)
     : (order.tipColet || 'Colete');
@@ -95,6 +100,7 @@ export default function OrderDetailsModal({
       <div 
         className="fixed inset-0 z-60 bg-black/70 backdrop-blur-sm print:hidden"
         onClick={onClose}
+        aria-hidden="true"
       />
       
       {/* Modal Container */}
@@ -106,6 +112,10 @@ export default function OrderDetailsModal({
         {/* Modal */}
         <div 
           id="print-modal" 
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
           className="relative bg-slate-800 rounded-2xl border border-white/10 shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden print:max-w-full print:max-h-full print:rounded-none print:border-0 print:shadow-none print:bg-white" 
           onClick={(e) => e.stopPropagation()}
         >
@@ -117,7 +127,7 @@ export default function OrderDetailsModal({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-white print:text-gray-900">{serviceName}</h2>
+                  <h2 id={titleId} className="text-lg font-bold text-white print:text-gray-900">{serviceName}</h2>
                   {isUrgent(order.data_ridicare || order.dataColectare) && (
                     <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-medium rounded-full flex items-center gap-1">
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,15 +148,17 @@ export default function OrderDetailsModal({
               <button
                 onClick={() => window.print()}
                 className="p-2 text-gray-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-all"
+                aria-label="Printează detalii comandă"
                 title="Printează detalii comandă"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                 </svg>
               </button>
               <button
                 onClick={onClose}
                 className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+                aria-label="Închide"
                 title="Închide"
               >
                 <CloseIcon className="w-5 h-5" />

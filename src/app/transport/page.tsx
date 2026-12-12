@@ -1,98 +1,55 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { ServiceIcon } from '@/components/icons/ServiceIcons';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
+import { routesData, transportRouteSlugs, popularRouteSlugs } from '@/data/transportRoutes';
 
 const transportFaq = [
-  { q: 'Câte țări europene acoperă platforma?', a: 'Acoperim 20 de țări din Europa: Germania, Italia, Spania, Franța, UK (Anglia, Scoția, Țara Galilor, Irlanda de Nord), Austria, Belgia, Olanda, Portugalia, Grecia, Irlanda, Moldova, Suedia, Norvegia, Danemarca și Finlanda.' },
-  { q: 'Cât durează transportul între România și Europa?', a: 'Variază după destinație: Germania și Austria 2-3 zile, Italia și Franța 3-4 zile, Spania și Portugalia 4-5 zile, UK 5-7 zile (incl. vamă), țările nordice 5-7 zile.' },
-  { q: 'Sunt necesare taxe vamale pentru UK?', a: 'Da, post-Brexit. Pentru UK plătești TVA și taxe vamale conform valorii declarate. Transportatorii noștri oferă ghidare și întocmesc documentația vamală.' },
-  { q: 'Pe ce rute găsesc cele mai multe oferte?', a: 'Rutele cele mai active sunt România-Germania, România-Italia, România-Spania și România-UK, unde transportatorii fac curse săptămânale regulate.' },
-  { q: 'Cum verificați transportatorii internaționali?', a: 'Verificare în 4 etape: identitate, vehicul (RCA, ITP), licență ARR pentru transport internațional și asigurare CMR obligatorie.' },
+  { q: 'Spre ce țări pot publica o cerere de transport?', a: 'Poți publica cereri pentru rute între România și țările europene, inclusiv Germania, Italia, Spania, Franța, Regatul Unit, Austria, Belgia, Olanda, Irlanda, Republica Moldova, țările nordice, Grecia și Portugalia. Răspunsurile depind de transportatorii activi pe fiecare rută.' },
+  { q: 'Cât durează un transport între România și Europa?', a: 'Platforma nu stabilește termene de livrare. Durata depinde de distanță, de traseul transportatorului și de alte opriri, așa că o stabilești direct cu transportatorul ales.' },
+  { q: 'Ce se schimbă pentru Regatul Unit după Brexit?', a: 'Regatul Unit nu mai este în UE, așa că bunurile trec prin formalități vamale și pot apărea TVA sau taxe vamale. Există și restricții pentru unele alimente, alcool și tutun. Verifică regulile actuale pe site-urile oficiale și discută-le cu transportatorul.' },
+  { q: 'Care sunt rutele cu cele mai multe cereri?', a: 'Printre rutele căutate des se numără România - Germania, Italia, Spania și Regatul Unit, unde trăiesc comunități mari de români. Fiecare pagină de rută are sfaturi specifice țării.' },
+  { q: 'Cum sunt verificați transportatorii?', a: 'Transportatorii încarcă documente precum actul de identitate, asigurarea RCA și certificatul de înmatriculare, iar un administrator le verifică. Insigna „Verificat” arată că documentele au fost aprobate.' },
 ];
 
 export const metadata: Metadata = {
-  title: 'Transport Europa ✓ România-Germania, Italia, Spania | Curieri Verificați',
-  description: '🚚 Transport colete, mobilă, persoane România ↔️ Europa. Compari gratuit oferte de la curieri verificați. Germania, Italia, Spania, UK, Franța. Fără comision!',
+  title: 'Transport România - Europa: rute',
+  description: 'Rute de transport între România și Europa: Germania, Italia, Spania, UK, Franța și altele. Publică gratuit cererea; platforma nu percepe comision.',
   openGraph: {
-    title: 'Transport România - Europa | Curierul Perfect',
-    description: 'Găsește transportatori verificați între România și Europa.',
+    title: 'Transport România - Europa: rute',
+    description: 'Rute de transport între România și Europa, cu sfaturi pentru fiecare țară. Cerere gratuită pentru clienți.',
     type: 'website',
     locale: 'ro_RO',
     siteName: 'Curierul Perfect',
+    url: 'https://curierulperfect.com/transport',
   },
   alternates: {
     canonical: 'https://curierulperfect.com/transport',
   },
 };
 
-const routes = [
-  {
-    slug: 'romania-germania',
-    country: 'Germania',
-    flag: 'de',
-    description: 'Berlin, München, Frankfurt',
-    popular: true,
-  },
-  {
-    slug: 'romania-italia',
-    country: 'Italia',
-    flag: 'it',
-    description: 'Roma, Milano, Torino',
-    popular: true,
-  },
-  {
-    slug: 'romania-spania',
-    country: 'Spania',
-    flag: 'es',
-    description: 'Madrid, Barcelona, Valencia',
-    popular: true,
-  },
-  {
-    slug: 'romania-franta',
-    country: 'Franța',
-    flag: 'fr',
-    description: 'Paris, Lyon, Marseille',
-    popular: false,
-  },
-  {
-    slug: 'romania-uk',
-    country: 'Marea Britanie',
-    flag: 'gb',
-    description: 'Londra, Manchester, Birmingham',
-    popular: true,
-  },
-  {
-    slug: 'romania-austria',
-    country: 'Austria',
-    flag: 'at',
-    description: 'Viena, Graz, Salzburg',
-    popular: false,
-  },
-  {
-    slug: 'romania-belgia',
-    country: 'Belgia',
-    flag: 'be',
-    description: 'Bruxelles, Antwerp, Gent',
-    popular: false,
-  },
-  {
-    slug: 'romania-olanda',
-    country: 'Olanda',
-    flag: 'nl',
-    description: 'Amsterdam, Rotterdam, Haga',
-    popular: false,
-  },
-];
+const routes = transportRouteSlugs.map((slug) => {
+  const route = routesData[slug];
+  return {
+    slug,
+    country: route.country,
+    flag: route.flag,
+    description: route.diasporaCities
+      .slice(0, 3)
+      .map((city) => city.split(' (')[0])
+      .join(', '),
+    popular: popularRouteSlugs.includes(slug),
+  };
+});
 
 export default function TransportPage() {
   const popularRoutes = routes.filter(r => r.popular);
   const otherRoutes = routes.filter(r => !r.popular);
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <main className="min-h-screen bg-slate-950">
       <Breadcrumbs items={[{ name: 'Transport Europa' }]} />
       {/* Hero */}
       <section className="relative bg-linear-to-b from-slate-900 to-slate-950 py-16 sm:py-24">
@@ -102,14 +59,13 @@ export default function TransportPage() {
             Transport România - Europa
           </h1>
           <p className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Conectăm clienți cu transportatori verificați. 
-            Postezi cererea gratuit, primești oferte, alegi.
+            Publici gratuit cererea, transportatorii interesați îți scriu în chat, iar tu alegi cu cine colaborezi.
           </p>
           <Link
             href="/comanda"
             className="inline-flex items-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-all shadow-lg shadow-orange-500/25"
           >
-            Postează cerere gratuită
+            Publică o cerere gratuită
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -125,44 +81,7 @@ export default function TransportPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {popularRoutes.map((route) => (
-              <Link
-                key={route.slug}
-                href={`/transport/${route.slug}`}
-                className="group bg-slate-800/50 rounded-2xl p-6 border border-white/10 hover:border-orange-500/30 transition-all"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="relative">
-                    <Image 
-                      src="/img/flag/ro.svg" 
-                      alt="România" 
-                      width={32} 
-                      height={24} 
-                      className="rounded shadow" 
-                    />
-                    <div className="absolute -right-2 -bottom-2">
-                      <Image 
-                        src={`/img/flag/${route.flag}.svg`} 
-                        alt={route.country} 
-                        width={32} 
-                        height={24} 
-                        className="rounded shadow" 
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-orange-400 transition-colors">
-                      {route.country}
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-400">{route.description}</p>
-                <div className="mt-4 flex items-center gap-2 text-orange-400 text-sm font-medium">
-                  Vezi detalii
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </Link>
+              <RouteCard key={route.slug} route={route} />
             ))}
           </div>
         </div>
@@ -176,49 +95,18 @@ export default function TransportPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {otherRoutes.map((route) => (
-              <Link
-                key={route.slug}
-                href={`/transport/${route.slug}`}
-                className="group bg-slate-800/50 rounded-2xl p-6 border border-white/10 hover:border-orange-500/30 transition-all"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="relative">
-                    <Image 
-                      src="/img/flag/ro.svg" 
-                      alt="România" 
-                      width={32} 
-                      height={24} 
-                      className="rounded shadow" 
-                    />
-                    <div className="absolute -right-2 -bottom-2">
-                      <Image 
-                        src={`/img/flag/${route.flag}.svg`} 
-                        alt={route.country} 
-                        width={32} 
-                        height={24} 
-                        className="rounded shadow" 
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-orange-400 transition-colors">
-                      {route.country}
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-400">{route.description}</p>
-                <div className="mt-4 flex items-center gap-2 text-orange-400 text-sm font-medium">
-                  Vezi detalii
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </Link>
+              <RouteCard key={route.slug} route={route} />
             ))}
           </div>
+          <p className="mt-10 text-center text-gray-400">
+            Vrei să afli mai multe despre ambalare, vamă sau acte? Citește{' '}
+            <Link href="/ghid" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
+              Ghiduri de transport
+            </Link>
+            .
+          </p>
         </div>
       </section>
-
       {/* Services Overview */}
       <section className="py-12 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -227,9 +115,9 @@ export default function TransportPage() {
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
-              { name: 'Colete & Pachete', icon: 'colete', desc: 'De orice dimensiune', color: 'text-blue-400', bg: 'bg-blue-500/20' },
+              { name: 'Colete & Pachete', icon: 'colete', desc: 'Mici sau voluminoase', color: 'text-blue-400', bg: 'bg-blue-500/20' },
               { name: 'Mobilă & Mutări', icon: 'mobila', desc: 'Complete sau parțiale', color: 'text-amber-400', bg: 'bg-amber-500/20' },
-              { name: 'Persoane', icon: 'persoane', desc: 'Microbuze confortabile', color: 'text-emerald-400', bg: 'bg-emerald-500/20' },
+              { name: 'Persoane', icon: 'persoane', desc: 'Microbuze și autoturisme', color: 'text-emerald-400', bg: 'bg-emerald-500/20' },
               { name: 'Mașini', icon: 'platforma', desc: 'Pe platformă', color: 'text-purple-400', bg: 'bg-purple-500/20' },
               { name: 'Animale', icon: 'animale', desc: 'Cu acte în regulă', color: 'text-rose-400', bg: 'bg-rose-500/20' },
               { name: 'Documente', icon: 'plicuri', desc: 'Plicuri și acte', color: 'text-cyan-400', bg: 'bg-cyan-500/20' },
@@ -258,7 +146,7 @@ export default function TransportPage() {
             {[
               { 
                 step: '1', 
-                title: 'Postează cererea', 
+                title: 'Publică cererea', 
                 desc: 'Descrie ce vrei să trimiți, de unde și unde',
                 icon: (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -268,8 +156,8 @@ export default function TransportPage() {
               },
               { 
                 step: '2', 
-                title: 'Primești oferte', 
-                desc: 'Transportatorii verificați îți trimit oferte',
+                title: 'Primești mesaje', 
+                desc: 'Transportatorii interesați de ruta ta îți scriu în chat',
                 icon: (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -279,7 +167,7 @@ export default function TransportPage() {
               { 
                 step: '3', 
                 title: 'Alegi și contactezi', 
-                desc: 'Selectează oferta potrivită și stabilești detaliile direct',
+                desc: 'Tu decizi cu cine colaborezi și stabilești detaliile direct cu transportatorul',
                 icon: (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -311,14 +199,14 @@ export default function TransportPage() {
             Pregătit să găsești transportatori?
           </h2>
           <p className="text-gray-400 mb-8">
-            Creează o cerere gratuită și primește oferte în câteva ore.
+            Creează o cerere gratuită și discută în chat cu transportatorii interesați.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/comanda"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-all"
             >
-              Postează cerere gratuită
+              Publică o cerere gratuită
             </Link>
             <Link
               href="/cum-functioneaza"
@@ -331,6 +219,36 @@ export default function TransportPage() {
       </section>
 
       <FAQSection title="Întrebări despre transport România-Europa" items={transportFaq} />
-    </div>
+    </main>
+  );
+}
+
+type RouteCardData = { slug: string; country: string; flag: string; description: string };
+
+function RouteCard({ route }: { route: RouteCardData }) {
+  return (
+    <Link
+      href={`/transport/${route.slug}`}
+      className="group bg-slate-800/50 rounded-2xl p-6 border border-white/10 hover:border-orange-500/30 transition-all"
+    >
+      <div className="flex items-center gap-4 mb-4">
+        <div className="relative">
+          <Image src="/img/flag/ro.svg" alt="România" width={32} height={24} className="rounded shadow" />
+          <div className="absolute -right-2 -bottom-2">
+            <Image src={`/img/flag/${route.flag}.svg`} alt={route.country} width={32} height={24} className="rounded shadow" />
+          </div>
+        </div>
+        <h3 className="text-lg font-semibold text-white group-hover:text-orange-400 transition-colors">
+          România - {route.country}
+        </h3>
+      </div>
+      <p className="text-sm text-gray-400">{route.description}</p>
+      <div className="mt-4 flex items-center gap-2 text-orange-400 text-sm font-medium">
+        Vezi detalii
+        <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+    </Link>
   );
 }

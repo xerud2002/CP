@@ -5,6 +5,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
+import ErrorReporter from "@/components/ErrorReporter";
 import { Toaster } from 'sonner';
 
 const geistSans = Geist({
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     default: "Curierul Perfect - Transport România Europa",
     template: "%s | Curierul Perfect"
   },
-  description: "Platformă de transport național și european: colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări. Servicii rapide și sigure în România și Europa. Conectă-te cu curieri verificați.",
+  description: "Platformă de transport național și european: colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări. Conectează-te cu firme de transport și șoferi cu documente verificate de echipa noastră.",
   verification: {
     google: 'bXTrL9PuFBb8dmi7E5pUmCszVdmkf0vD4COmHxHJJaY',
   },
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Transport Colete România Europa | Curierul Perfect",
-    description: "Trimite colete, mobilă, animale sau transportă persoane România-Europa. Curieri verificați. UK, Germania, Italia, Spania.",
+    description: "Trimite colete, mobilă, animale sau transportă persoane România-Europa. Documente verificate. UK, Germania, Italia, Spania.",
     type: "website",
     locale: "ro_RO",
     url: "https://curierulperfect.com",
@@ -220,6 +221,7 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
         <GoogleAnalytics />
+        <ErrorReporter />
         <AuthProvider>
           <LayoutWrapper>
             {children}

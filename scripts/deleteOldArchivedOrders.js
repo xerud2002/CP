@@ -1,5 +1,6 @@
 /**
- * Script to delete archived orders older than 30 days
+ * Script to delete archived orders older than 30 days, together with their
+ * public projection (comenzi_public) and chat messages (mesaje)
  * Run this script periodically (e.g., daily via cron job or Firebase Functions)
  * 
  * Usage: node scripts/deleteOldArchivedOrders.js
@@ -31,23 +32,24 @@ async function deleteOldArchivedOrders() {
 
     console.log(`📦 Found ${snapshot.size} orders to delete`);
 
-    // Delete in batches of 500 (Firestore limit)
-    const batchSize = 500;
+    // Delete each order with its public projection and chat messages.
+    // BulkWriter handles batching/throttling within Firestore limits.
+    const writer = db.bulkWriter();
     let totalDeleted = 0;
-    
-    for (let i = 0; i < snapshot.docs.length; i += batchSize) {
-      const batch = db.batch();
-      const batchDocs = snapshot.docs.slice(i, i + batchSize);
-      
-      batchDocs.forEach(doc => {
-        console.log(`🗑️  Deleting order #${doc.data().orderNumber || doc.id}`);
-        batch.delete(doc.ref);
-      });
-      
-      await batch.commit();
-      totalDeleted += batchDocs.length;
-      console.log(`✅ Deleted batch: ${batchDocs.length} orders (Total: ${totalDeleted}/${snapshot.size})`);
+    let messagesDeleted = 0;
+
+    for (const doc of snapshot.docs) {
+      console.log(`Deleting order #${doc.data().orderNumber || doc.id}`);
+      const messages = await db.collection('mesaje').where('orderId', '==', doc.id).get();
+      messages.docs.forEach(message => writer.delete(message.ref));
+      messagesDeleted += messages.size;
+      writer.delete(db.collection('comenzi_public').doc(doc.id));
+      writer.delete(doc.ref);
+      totalDeleted++;
     }
+
+    await writer.close();
+    console.log(`Deleted ${messagesDeleted} related messages`);
 
     console.log(`🎉 Successfully deleted ${totalDeleted} archived orders!`);
   } catch (error) {

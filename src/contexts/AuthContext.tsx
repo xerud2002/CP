@@ -1,18 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { 
-  User as FirebaseUser,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut,
-  sendPasswordResetEmail,
-  GoogleAuthProvider,
-  signInWithPopup
-} from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { auth, db } from '@/lib/firebase';
+import type { User as FirebaseUser } from 'firebase/auth';
 import { User, UserRole } from '@/types';
 
 interface AuthContextType {
@@ -28,98 +17,112 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Firebase is loaded lazily so public pages don't ship the SDK in their initial bundle.
+const loadFirebase = () => Promise.all([
+  import('@/lib/firebase'),
+  import('firebase/auth'),
+  import('firebase/firestore'),
+]).then(([{ auth, db }, authSdk, firestore]) => ({ auth, db, authSdk, firestore }));
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        setFirebaseUser(firebaseUser);
-        // Fetch user data from Firestore
-        const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
-        if (userDoc.exists()) {
-          setUser({ uid: firebaseUser.uid, ...userDoc.data() } as User);
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+
+    loadFirebase().then(({ auth, db, authSdk, firestore }) => {
+      if (cancelled) return;
+      unsubscribe = authSdk.onAuthStateChanged(auth, async (fbUser) => {
+        try {
+          if (fbUser) {
+            setFirebaseUser(fbUser);
+            const userDoc = await firestore.getDoc(firestore.doc(db, 'users', fbUser.uid));
+            if (userDoc.exists()) {
+              setUser({ uid: fbUser.uid, ...userDoc.data() } as User);
+            }
+          } else {
+            setFirebaseUser(null);
+            setUser(null);
+          }
+        } catch (error) {
+          console.error('Error loading user profile:', error);
+        } finally {
+          setLoading(false);
         }
-      } else {
-        setFirebaseUser(null);
-        setUser(null);
-      }
+      });
+    }).catch(error => {
+      console.error('Error loading Firebase:', error);
       setLoading(false);
     });
 
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   const login = async (email: string, password: string): Promise<User> => {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
-    const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
-    
+    const { auth, db, authSdk, firestore } = await loadFirebase();
+    const userCredential = await authSdk.signInWithEmailAndPassword(auth, email, password);
+    const userDoc = await firestore.getDoc(firestore.doc(db, 'users', userCredential.user.uid));
+
     if (!userDoc.exists()) {
       throw new Error('User data not found');
     }
-    
+
     const userData = { uid: userCredential.user.uid, ...userDoc.data() } as User;
     setUser(userData);
     return userData;
   };
 
   const register = async (email: string, password: string, role: UserRole): Promise<User> => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    
-    const userData: User = {
-      uid: userCredential.user.uid,
-      email,
-      role,
-      createdAt: new Date(),
-    };
-    
-    await setDoc(doc(db, 'users', userCredential.user.uid), userData);
-    setUser(userData);
+    const { auth, db, authSdk, firestore } = await loadFirebase();
+    const userCredential = await authSdk.createUserWithEmailAndPassword(auth, email, password);
+
+    const userData: User = { uid: userCredential.user.uid, email, role };
+    await firestore.setDoc(firestore.doc(db, 'users', userCredential.user.uid), {
+      ...userData,
+      createdAt: firestore.serverTimestamp(),
+    });
+    setUser({ ...userData, createdAt: new Date() });
     return userData;
   };
 
   const loginWithGoogle = async (role: UserRole): Promise<User> => {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({
-      prompt: 'select_account'
-    });
-    
-    // Use popup for better compatibility
-    const result = await signInWithPopup(auth, provider);
-    
-    // Check if user exists in Firestore
-    const userDoc = await getDoc(doc(db, 'users', result.user.uid));
-    
+    const { auth, db, authSdk, firestore } = await loadFirebase();
+    const provider = new authSdk.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    const result = await authSdk.signInWithPopup(auth, provider);
+    const userRef = firestore.doc(db, 'users', result.user.uid);
+    const userDoc = await firestore.getDoc(userRef);
+
     if (userDoc.exists()) {
-      // Existing user - return their data
       const userData = { uid: result.user.uid, ...userDoc.data() } as User;
       setUser(userData);
       return userData;
-    } else {
-      // New user - create document with selected role
-      const userData: User = {
-        uid: result.user.uid,
-        email: result.user.email || '',
-        role,
-        createdAt: new Date(),
-      };
-      
-      await setDoc(doc(db, 'users', result.user.uid), userData);
-      setUser(userData);
-      return userData;
     }
+
+    // New user - create document with selected role
+    const userData: User = { uid: result.user.uid, email: result.user.email || '', role };
+    await firestore.setDoc(userRef, { ...userData, createdAt: firestore.serverTimestamp() });
+    setUser({ ...userData, createdAt: new Date() });
+    return userData;
   };
 
   const logout = async () => {
-    await signOut(auth);
+    const { auth, authSdk } = await loadFirebase();
+    await authSdk.signOut(auth);
     setUser(null);
     setFirebaseUser(null);
   };
 
   const resetPassword = async (email: string) => {
-    await sendPasswordResetEmail(auth, email);
+    const { auth, authSdk } = await loadFirebase();
+    await authSdk.sendPasswordResetEmail(auth, email);
   };
 
   return (

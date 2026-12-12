@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { collection, query, where, onSnapshot, orderBy } from 'firebase/firestore';
+import { collection, query, where, onSnapshot, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Order } from '@/types';
+
+export const CLIENT_ORDERS_PAGE_SIZE = 50;
 
 interface UseClientOrdersLoaderProps {
   userId: string;
@@ -12,6 +14,8 @@ interface UseClientOrdersLoaderProps {
   searchQuery?: string;
   sortBy?: string;
   initialExpandedOrderId?: string | null;
+  /** Subscribe to the client's incoming messages to compute per-order unread counts */
+  trackUnread?: boolean;
 }
 
 export function useClientOrdersLoader({ 
@@ -20,10 +24,14 @@ export function useClientOrdersLoader({
   serviceFilter, 
   searchQuery,
   sortBy = 'newest',
-  initialExpandedOrderId 
+  initialExpandedOrderId,
+  trackUnread = false
 }: UseClientOrdersLoaderProps) {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  // Real-time window grows by one page per "load more"
+  const [pageLimit, setPageLimit] = useState(CLIENT_ORDERS_PAGE_SIZE);
+  const [hasMore, setHasMore] = useState(false);
   const [expandedChats, setExpandedChats] = useState<Set<string>>(new Set());
   const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({});
 
@@ -50,15 +58,18 @@ export function useClientOrdersLoader({
       return;
     }
 
-    setLoading(true);
-    
+    // Full-page spinner only for the first page; "load more" keeps the list visible
+    if (pageLimit === CLIENT_ORDERS_PAGE_SIZE) setLoading(true);
+
     const q = query(
       collection(db, 'comenzi'),
       where('uid_client', '==', userId),
-      orderBy('createdAt', 'desc')
+      orderBy('createdAt', 'desc'),
+      limit(pageLimit)
     );
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
+      setHasMore(snapshot.size >= pageLimit);
       const ordersData = snapshot.docs
         .map(doc => ({
           id: doc.id,
@@ -74,16 +85,20 @@ export function useClientOrdersLoader({
     });
 
     return () => unsubscribe();
-  }, [userId]);
+  }, [userId, pageLimit]);
 
-  // Track unread messages - OPTIMIZED: Single query instead of N queries
+  const loadMore = useCallback(() => {
+    setPageLimit(prev => prev + CLIENT_ORDERS_PAGE_SIZE);
+  }, []);
+
+  // Track unread messages (opt-in) - single query for messages received from couriers
   useEffect(() => {
-    if (!userId || orders.length === 0) return;
+    if (!trackUnread || !userId || orders.length === 0) return;
 
-    // Single query: get all messages where client is participant
     const messagesQuery = query(
       collection(db, 'mesaje'),
-      where('clientId', '==', userId)
+      where('clientId', '==', userId),
+      where('senderRole', '==', 'curier')
     );
 
     const unsubscribe = onSnapshot(messagesQuery, (snapshot) => {
@@ -108,7 +123,7 @@ export function useClientOrdersLoader({
     });
 
     return () => unsubscribe();
-  }, [userId, orders]);
+  }, [trackUnread, userId, orders]);
 
   // Filter orders - normalize service names and check country, status, search
   const filteredOrders = orders.filter(order => {
@@ -183,6 +198,8 @@ export function useClientOrdersLoader({
   return {
     orders: sortedOrders,
     loading,
+    hasMore,
+    loadMore,
     expandedChats,
     unreadCounts,
     toggleChat

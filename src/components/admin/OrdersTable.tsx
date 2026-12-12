@@ -7,6 +7,8 @@ import { SmallViewButton } from '@/components/ui/ActionButtons';
 
 interface OrdersTableProps {
   orders: Order[];
+  /** Server-side totals per status; badges fall back to the loaded orders when absent */
+  totalCounts?: Partial<Record<OrderStatus, number>>;
   onStatusChange: (orderId: string, status: string) => void;
   onViewDetails: (order: Order) => void;
 }
@@ -45,7 +47,7 @@ const serviceConfig: Record<string, { icon: string; color: string; bgColor: stri
   mobila: { icon: '🛋️', color: 'text-amber-400', bgColor: 'bg-amber-500/20' },
 };
 
-export default function OrdersTable({ orders, onStatusChange, onViewDetails }: OrdersTableProps) {
+export default function OrdersTable({ orders, totalCounts, onStatusChange, onViewDetails }: OrdersTableProps) {
   const [statusFilter, setStatusFilter] = useState<OrderStatus>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -100,7 +102,7 @@ export default function OrdersTable({ orders, onStatusChange, onViewDetails }: O
 
   // Count orders by status for badges
   const statusCounts = useMemo(() => {
-    return {
+    const loaded = {
       all: orders.length,
       noua: orders.filter(o => o.status === 'noua').length,
       in_lucru: orders.filter(o => o.status === 'in_lucru').length,
@@ -109,7 +111,8 @@ export default function OrdersTable({ orders, onStatusChange, onViewDetails }: O
       livrata: orders.filter(o => o.status === 'livrata').length,
       anulata: orders.filter(o => o.status === 'anulata').length,
     };
-  }, [orders]);
+    return { ...loaded, ...totalCounts };
+  }, [orders, totalCounts]);
 
   return (
     <div className="space-y-3 sm:space-y-4">

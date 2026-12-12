@@ -20,6 +20,8 @@ Allow: /confidentialitate
 Allow: /gdpr
 Allow: /cookies
 Allow: /reclamatii
+Allow: /ghid
+Allow: /llms.txt
 
 # Private/auth pages - disallow indexing
 Disallow: /dashboard/
@@ -37,17 +39,21 @@ Disallow: /*?role=
 # Note: /index.php and other legacy .php URLs are handled via 301 redirects
 # in next.config.ts, so we do NOT block them here (Google must follow the redirect).
 
-# Block AI model-training crawlers from public and private content.
+# Block AI model-training crawlers from site content; only the llms.txt summary is allowed.
 User-agent: GPTBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: CCBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: anthropic-ai
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Google-Extended
+Allow: /llms.txt
 Disallow: /
 
 # Permit AI search crawlers on public pages while excluding private routes.

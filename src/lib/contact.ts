@@ -26,6 +26,6 @@ export const COMPANY_INFO = {
   name: 'Curierul Perfect',
   url: 'https://curierulperfect.com',
   logo: 'https://curierulperfect.com/logo.png',
-  description: 'Curierul Perfect - Platformă de transport național și european. Servicii de transport colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări. Compară oferte, alege transportatorul potrivit și primește livrări rapide și sigure în România și Europa.',
+  description: 'Curierul Perfect - Platformă de transport național și european. Servicii de transport colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări. Publici gratuit cererea, discuți în chat cu transportatori ale căror documente au fost verificate și alegi cu cine colaborezi, în România și Europa.',
   areaServed: 'România și Europa',
 } as const;

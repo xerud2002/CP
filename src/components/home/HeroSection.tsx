@@ -32,12 +32,12 @@ export default function HeroSection() {
                 național și european
               </span>
               <br />
-              <span className="relative text-white drop-shadow-lg">rapid și sigur</span>
+              <span className="relative text-white drop-shadow-lg">direct cu transportatorii</span>
             </h1>
 
             {/* Subtitle - Mobile optimized */}
             <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-lg mb-5 sm:mb-6 md:mb-8 leading-relaxed">
-              Platformă de transport pentru România și toată Europa. Conectăm clienți cu curieri verificați pentru livrări rapide și sigure: colete, mobilă, auto, persoane, animale și multe altele.
+              Platformă gratuită pentru clienți, pentru transport în România și Europa. Publici cererea, iar transportatorii ale căror documente au fost verificate de un administrator te pot contacta în chat: colete, mobilă, auto, persoane, animale și multe altele.
             </p>
 
             {/* CTA Buttons - Stack on mobile */}
@@ -79,13 +79,13 @@ export default function HeroSection() {
                 <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-green-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>Curieri verificați</span>
+                <span>Documente verificate</span>
               </div>
               <div className="flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2 text-center sm:text-left">
                 <svg className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>Recenzii verificate</span>
+                <span>Gratuit pentru clienți</span>
               </div>
               <div className="flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2 text-center sm:text-left">
                 <svg className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">

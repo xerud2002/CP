@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { collection, query, where, getDocs, orderBy } from 'firebase/firestore';
+import { collection, query, where, getDocs, getDoc, doc, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { logError } from '@/lib/errorMessages';
 import type { Order } from '@/types';
+
+export const COURIER_ORDERS_PAGE_SIZE = 50;
 
 interface UseOrdersLoaderOptions {
   countryFilter?: string;
@@ -17,29 +19,33 @@ interface UseOrdersLoaderOptions {
  * 
  * @param userId - Current user ID (courier)
  * @param options - Filter and search options
- * @returns {orders, loading, reload}
+ * @returns {orders, loading, reload, hasMore, loadMore}
  */
 export function useOrdersLoader(userId: string | undefined, options: UseOrdersLoaderOptions = {}) {
   const { countryFilter = '', serviceFilter = '', searchQuery = '', sortBy = 'newest' } = options;
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
+  // Both feeds are capped; "load more" widens the window by one page
+  const [pageLimit, setPageLimit] = useState(COURIER_ORDERS_PAGE_SIZE);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   const loadOrders = useCallback(async () => {
     if (!userId) return;
     
-    setLoading(true);
+    // Keep the current list visible while a wider window is loading
+    if (pageLimit === COURIER_ORDERS_PAGE_SIZE) {
+      setLoading(true);
+    } else {
+      setLoadingMore(true);
+    }
     try {
       // First, load courier's active services
-      const userQuery = query(
-        collection(db, 'users'),
-        where('uid', '==', userId)
-      );
-      const userSnapshot = await getDocs(userQuery);
+      const userSnapshot = await getDoc(doc(db, 'users', userId));
       let activeServices: string[] = [];
       
-      if (!userSnapshot.empty) {
-        const userData = userSnapshot.docs[0].data();
-        activeServices = userData.serviciiOferite || [];
+      if (userSnapshot.exists()) {
+        activeServices = userSnapshot.data().serviciiOferite || [];
       }
       
       // Query 1: Get all new orders (not assigned to any courier yet)
@@ -47,20 +53,24 @@ export function useOrdersLoader(userId: string | undefined, options: UseOrdersLo
         collection(db, 'comenzi_public'),
         where('status', '==', 'noua'),
         where('archived', '==', false),
-        orderBy('createdAt', 'desc')
+        orderBy('createdAt', 'desc'),
+        limit(pageLimit)
       );
       
       // Query 2: Get orders assigned to or accepted by this courier
       const qMine = query(
         collection(db, 'comenzi'),
         where('courierId', '==', userId),
-        orderBy('createdAt', 'desc')
+        orderBy('createdAt', 'desc'),
+        limit(pageLimit)
       );
       
       const [snapshotNew, snapshotMine] = await Promise.all([
         getDocs(qNew),
         getDocs(qMine)
       ]);
+      
+      setHasMore(snapshotNew.size >= pageLimit || snapshotMine.size >= pageLimit);
       
       const loadedOrders: Order[] = [];
       const orderIds = new Set<string>();
@@ -159,8 +169,13 @@ export function useOrdersLoader(userId: string | undefined, options: UseOrdersLo
       logError(error, 'Error loading orders for courier');
     } finally {
       setLoading(false);
+      setLoadingMore(false);
     }
-  }, [userId]);
+  }, [userId, pageLimit]);
+
+  const loadMore = useCallback(() => {
+    setPageLimit(prev => prev + COURIER_ORDERS_PAGE_SIZE);
+  }, []);
 
   // Client-side filtering by country (pickup OR delivery)
   const filteredByCountry = useMemo(() => {
@@ -214,5 +229,5 @@ export function useOrdersLoader(userId: string | undefined, options: UseOrdersLo
     }
   }, [userId, loadOrders]);
 
-  return { orders: sortedOrders, loading, reload: loadOrders };
+  return { orders: sortedOrders, loading, reload: loadOrders, hasMore, loadMore, loadingMore };
 }

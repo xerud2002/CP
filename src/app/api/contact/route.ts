@@ -53,7 +53,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Date invalide.' }, { status: 400 });
     }
 
-    if (typeof body.website === 'string' && body.website.trim()) {
+    // Honeypot filled or form submitted faster than a human could type it
+    if ((typeof body.website === 'string' && body.website.trim()) ||
+        (typeof body.elapsedMs === 'number' && body.elapsedMs < 3000)) {
       return NextResponse.json({ error: 'Cerere invalidă.' }, { status: 400 });
     }
 
