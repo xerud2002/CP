@@ -13,18 +13,42 @@ service cloud.firestore {
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
     
+    // Fields only an admin may set or change
+    function privilegedUserFields() {
+      return ['role', 'verified', 'verifiedAt'];
+    }
+
+    function privilegedCourierFields() {
+      return ['verified', 'verifiedAt', 'verificationStatus', 'suspended'];
+    }
+
     // Users collection - base profiles with role
     match /users/{userId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated() && request.auth.uid == userId;
-      allow update: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      // Own doc (by id or by uid field, for where('uid', '==', ...) queries), admin,
+      // or courier profiles (clients need courier names in chats)
+      allow read: if isAuthenticated() && (
+        userId == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        resource.data.role == 'curier' ||
+        isAdmin());
+      // Self-registration can only pick client or curier, never admin or pre-verified
+      allow create: if isAuthenticated() && request.auth.uid == userId &&
+        request.resource.data.role in ['client', 'curier'] &&
+        request.resource.data.get('verified', false) == false;
+      // Users can edit their own doc but never their role or verification status
+      allow update: if isAdmin() || (isAuthenticated() && request.auth.uid == userId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(privilegedUserFields()));
       allow delete: if isAdmin(); // Only admin can delete users
     }
     
     // Extended courier profiles
     match /profil_curier/{userId} {
       allow read: if isAuthenticated(); // Public read (clients need to see)
-      allow write: if isAuthenticated() && (userId == request.auth.uid || isAdmin());
+      allow create: if isAdmin() || (isAuthenticated() && userId == request.auth.uid &&
+        !request.resource.data.keys().hasAny(privilegedCourierFields()));
+      allow update: if isAdmin() || (isAuthenticated() && userId == request.auth.uid &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(privilegedCourierFields()));
+      allow delete: if isAdmin() || (isAuthenticated() && userId == request.auth.uid);
     }
     
     // Extended client profiles
@@ -62,14 +86,19 @@ service cloud.firestore {
       allow write: if isAuthenticated(); // Needed for transactions
     }
     
-    // Messages - chat between client and couriers for orders
+    // Messages - 1-to-1 chat between a client and a courier for an order
     match /mesaje/{messageId} {
-      // Read: client who owns order OR courier assigned to order OR any courier (to see all opportunities)
-      allow read: if isAuthenticated();
+      // Read: only the two participants or admin (queries must filter by clientId or courierId)
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid ||
+         resource.data.courierId == request.auth.uid ||
+         isAdmin());
       
-      // Create: authenticated users (client or courier)
+      // Create: sender must be the authenticated user and a participant
       allow create: if isAuthenticated() && 
-        request.resource.data.senderId == request.auth.uid;
+        request.resource.data.senderId == request.auth.uid &&
+        (request.resource.data.clientId == request.auth.uid ||
+         request.resource.data.courierId == request.auth.uid);
       
       // Update: message sender, receiver (for marking as read), or admin
       allow update: if isAuthenticated() && 

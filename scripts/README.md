@@ -1,44 +1,17 @@
-# Migration Scripts
+﻿# Maintenance Scripts
 
-## Order Status Migration
+## Delete old archived orders
 
-This script migrates old English status values to new Romanian ones.
+`deleteOldArchivedOrders.js` permanently deletes orders in `comenzi` with `archived == true` and `archivedAt` older than 30 days.
 
 ### Setup
 
-1. Download your Firebase service account key:
-   - Go to Firebase Console
-   - Project Settings → Service Accounts
-   - Click "Generate New Private Key"
-   - Save as `serviceAccountKey.json` in this `scripts/` folder
-
-2. Install dependencies:
+1. Download a Firebase service account key (Firebase Console → Project Settings → Service Accounts → Generate New Private Key).
+2. Save it as `serviceAccountKey.json` in the **repository root** (it is git-ignored; never commit it).
+3. Install the Admin SDK and run from the repository root:
    ```bash
-   npm install firebase-admin
+   npm install --no-save firebase-admin
+   node scripts/deleteOldArchivedOrders.js
    ```
 
-3. Run the migration:
-   ```bash
-   node scripts/migrateOrderStatuses.js
-   ```
-
-### Status Mapping
-
-| Old (English) | New (Romanian) |
-|---------------|----------------|
-| `pending`     | `noua`         |
-| `accepted`    | `acceptata`    |
-| `in_transit`  | `in_tranzit`   |
-| `completed`   | `livrata`      |
-| `cancelled`   | `anulata`      |
-
-### Safety
-
-- The script uses batched writes for efficiency
-- Orders with already-migrated statuses are skipped
-- A timestamp (`statusUpdatedAt`) is added to track when the migration happened
-- No data is deleted, only the `status` field is updated
-
-### Rollback
-
-If you need to rollback, manually update the status values in Firestore Console or create a reverse migration script with the opposite mapping.
+Deletions are irreversible. Run it manually or from a scheduled job.

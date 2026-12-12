@@ -43,32 +43,3 @@ export const showWarning = (message: string) => {
     duration: 4000,
   });
 };
-
-/**
- * Loading toast notification
- * Returns an ID that can be used to dismiss or update the toast
- */
-export const showLoading = (message: string = 'Se procesează...') => {
-  return toast.loading(message);
-};
-
-/**
- * Dismiss a specific toast by ID
- */
-export const dismissToast = (toastId: string | number) => {
-  toast.dismiss(toastId);
-};
-
-/**
- * Promise toast - automatically shows loading, success, or error based on promise result
- */
-export const showPromise = <T,>(
-  promise: Promise<T>,
-  messages: {
-    loading: string;
-    success: string | ((data: T) => string);
-    error: string | ((error: unknown) => string);
-  }
-) => {
-  return toast.promise(promise, messages);
-};

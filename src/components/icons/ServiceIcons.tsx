@@ -137,7 +137,7 @@ export const ServiceIcon: React.FC<ServiceIconProps> = ({
  * Service icon metadata with colors for badges/cards
  * Use this when you need both icon and styling information
  */
-export const serviceIconMetadata: Record<ServiceType, { 
+const serviceIconMetadata: Record<ServiceType, { 
   icon: React.ReactElement; 
   color: string; 
   bg: string;

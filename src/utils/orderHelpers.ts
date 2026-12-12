@@ -67,18 +67,3 @@ export const formatOrderNumber = (orderIdOrNumber: number | string): string => {
   const orderNum = Math.abs(hashCode) % 10000;
   return `CP${String(orderNum).padStart(4, '0')}`;
 };
-
-/**
- * Formats client name to "FirstName L." format
- * Example: "John Doe" → "John D."
- * 
- * @param name - Full name of the client
- * @returns Formatted name with first name and last initial
- */
-export const formatClientName = (name: string): string => {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0];
-  const firstName = parts[0];
-  const lastInitial = parts[parts.length - 1].charAt(0).toUpperCase();
-  return `${firstName} ${lastInitial}.`;
-};

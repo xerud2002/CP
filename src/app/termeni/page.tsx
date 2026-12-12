@@ -82,7 +82,7 @@ export default function TermeniPage() {
               Prețul îl negociezi direct cu curieru. Cash la ridicare, transfer bancar, Revolut - cum vă înțelegeți voi doi. Noi nu procesăm plăți și nu luăm comision de la clienți.
             </p>
             <p className="text-gray-300">
-              Dacă curieru e firmă, poate să-ți dea factură. Dacă e persoană fizică autorizată (PFA), la fel. Dacă lucrează „pe negru" (deși nu recomandăm), asta e între voi.
+              Dacă curieru e firmă, poate să-ți dea factură. Dacă e persoană fizică autorizată (PFA), la fel. Dacă lucrează „pe negru&rdquo; (deși nu recomandăm), asta e între voi.
             </p>
           </div>
 

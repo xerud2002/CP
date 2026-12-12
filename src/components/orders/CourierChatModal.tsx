@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { CloseIcon, ChatIcon } from '@/components/icons/DashboardIcons';
-import { collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp, updateDoc, doc, getDocs, getDoc } from 'firebase/firestore';
+import { collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp, updateDoc, doc, getDoc, arrayUnion } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import { showSuccess, showError, showWarning } from '@/lib/toast';
@@ -136,22 +136,8 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
       const isFirstMessage = messages.length === 0 || !messages.some(m => m.courierId === user.uid);
       
       if (isFirstMessage && maxOferte !== 'nelimitat') {
-        // Obține toate mesajele pentru această comandă
-        const allMessagesQuery = query(
-          collection(db, 'mesaje'),
-          where('orderId', '==', orderId),
-          where('senderRole', '==', 'curier')
-        );
-        const allMessagesSnap = await getDocs(allMessagesQuery);
-        
-        // Extrage curieri unici
-        const uniqueCouriers = new Set<string>();
-        allMessagesSnap.docs.forEach(docSnap => {
-          const data = docSnap.data();
-          if (data.courierId) {
-            uniqueCouriers.add(data.courierId);
-          }
-        });
+        // Couriers can't read each other's messages, so offers are tracked on the order
+        const uniqueCouriers = new Set<string>(orderData.offerCourierIds || []);
         
         // Determină limita numerică
         const limit = maxOferte === '1-3' ? 3 : maxOferte === '4-5' ? 5 : 999;
@@ -177,6 +163,14 @@ export default function CourierChatModal({ orderId, orderNumber, clientId, clien
         createdAt: serverTimestamp(),
         read: false,
       });
+
+      if (isFirstMessage) {
+        try {
+          await updateDoc(doc(db, 'comenzi', orderId), { offerCourierIds: arrayUnion(user.uid) });
+        } catch (err) {
+          console.error('Error recording offer on order:', err);
+        }
+      }
 
       setNewMessage('');
       showSuccess('Mesaj trimis!');

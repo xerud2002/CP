@@ -12,11 +12,6 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === 'production',
   },
   
-  // Experimental performance features
-  experimental: {
-    optimizeCss: true,
-  },
-  
   images: {
     remotePatterns: [
       {

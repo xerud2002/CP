@@ -55,6 +55,7 @@ export interface Order {
   data_ridicare_end?: string;
   optiuni?: string[];
   tip_ofertanti?: string[];
+  offerCourierIds?: string[]; // couriers who already sent an offer (used for the max_oferte limit)
   status?: 'noua' | 'acceptata' | 'in_tranzit' | 'livrata' | 'anulata' | 'in_lucru';
   observatii?: string;
   // Archive fields

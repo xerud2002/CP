@@ -40,7 +40,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
-# Firebase Functions
-functions/node_modules
-functions/lib
+# Firebase local artifacts
+.firebase/
+firebase-debug*.log
+
+# Playwright output
+test-results/
+
+# Service account keys (never commit)
+serviceAccountKey.json
+**/serviceAccountKey.json

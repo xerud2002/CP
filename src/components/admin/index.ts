@@ -4,7 +4,6 @@ export { default as WelcomeSection } from './WelcomeSection';
 export { StatsGrid, TabNavigation, SearchBar } from './AdminUI';
 export { default as UsersTable } from './UsersTable';
 export { default as OrdersTable } from './OrdersTable';
-export { default as CouriersGrid } from './CouriersGrid';
 export { default as StatsContent } from './StatsContent';
 export { default as SettingsContent } from './SettingsContent';
 export { default as MonetizareContent } from './MonetizareContent';

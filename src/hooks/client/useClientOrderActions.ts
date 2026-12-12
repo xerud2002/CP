@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { doc, getDoc, updateDoc, collection, query, where, getDocs, writeBatch } from 'firebase/firestore';
+import { doc, updateDoc, collection, query, where, getDocs, writeBatch, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { showSuccess, showError, showWarning } from '@/lib/toast';
 import { logError } from '@/lib/errorMessages';
@@ -41,7 +41,8 @@ export function useClientOrderActions() {
       // Delete all messages associated with this order
       const messagesQuery = query(
         collection(db, 'mesaje'),
-        where('orderId', '==', order.id)
+        where('orderId', '==', order.id),
+        where('clientId', '==', order.uid_client)
       );
       const messagesSnapshot = await getDocs(messagesQuery);
       
@@ -104,9 +105,15 @@ export function useClientOrderActions() {
 
       // If courier info missing, try to get from messages (first courier who messaged)
       if (!courierInfo) {
-        const messagesQuery = await getDoc(doc(db, 'mesaje', order.id));
-        if (messagesQuery.exists()) {
-          const firstCourierMsg = messagesQuery.data();
+        const firstCourierSnap = await getDocs(query(
+          collection(db, 'mesaje'),
+          where('orderId', '==', order.id),
+          where('clientId', '==', order.uid_client),
+          where('senderRole', '==', 'curier'),
+          limit(1)
+        ));
+        if (!firstCourierSnap.empty) {
+          const firstCourierMsg = firstCourierSnap.docs[0].data();
           if (firstCourierMsg.courierId) {
             courierInfo = {
               courierId: firstCourierMsg.courierId,

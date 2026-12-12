@@ -7,7 +7,7 @@ Romanian courier marketplace: clients post delivery requests, couriers bid/chat,
 
 **Multi-tenant SaaS** with roles: `client` | `curier` | `admin`. Owner-based Firestore security via `uid` fields.
 
-**⚠️ CRITICAL SECURITY**: Firestore rules check ownership but **don't filter results**—client queries MUST include `where('uid_client', '==', user.uid)` for orders. See [firestore.rules](../firestore.rules#L41-L47) for read permissions requiring client-side filtering.
+**⚠️ CRITICAL SECURITY**: Firestore rules check ownership but **don't filter results**—client queries MUST include `where('uid_client', '==', user.uid)` for orders. See [firestore.rules](../firestore.rules#L61-L69) for read permissions requiring client-side filtering. `users.role`/`verified` and `profil_curier` verification fields are admin-only in rules; `mesaje` reads are limited to the two participants, so every `mesaje` query must filter by `clientId` or `courierId` equal to the current user.
 
 **Data Model**: 5 core collections—`users` (base profile), `profil_client`/`profil_curier` (extended profiles), `comenzi` (orders), `mesaje` (1-to-1 chats). All use document ID = `uid` except orders (auto-generated) and messages (composite key via `orderId` + `clientId` + `courierId`).
 
@@ -20,10 +20,9 @@ Romanian courier marketplace: clients post delivery requests, couriers bid/chat,
 
 ### Code Organization
 - [src/components/orders/{client|courier|shared}/](../src/components/orders/) → Role-specific + reusable components
-- [src/components/admin/](../src/components/admin/) → Admin panel components (17 files)
+- [src/components/admin/](../src/components/admin/) → Admin panel components (16 files)
 - [src/hooks/{client|courier}/](../src/hooks/) → Role-specific data hooks (e.g., `useClientOrdersLoader`, `useCourierOrders`)
-- [src/hooks/useChatMessages.ts](../src/hooks/useChatMessages.ts) → Shared real-time messaging (order-scoped 1-to-1 chats)
-- `functions/` → Firebase Cloud Functions (placeholder for server-side logic)
+- Chat UI: [OrderChat.tsx](../src/components/orders/OrderChat.tsx) (client + courier), [OrderChatMulti.tsx](../src/components/orders/OrderChatMulti.tsx) (client, per-courier threads), [CourierChatModal.tsx](../src/components/orders/CourierChatModal.tsx) (courier dashboard; records offers in `comenzi.offerCourierIds`)
 
 **Lazy Loading**: Heavy components use React `lazy()` + `Suspense` (see [dashboard/client/comenzi/page.tsx](../src/app/dashboard/client/comenzi/page.tsx#L16-L17) for `OrderDetailsModal`, `HelpCard`)
 
@@ -181,10 +180,10 @@ const matchesService = userServices.includes(order.serviciu.toLowerCase().trim()
 - Status/Service colors: Use `orderStatusConfig[status].*` and `serviceTypes[].color` from constants
 - CSS classes: `.btn-primary`, `.btn-secondary`, `.card`, `.form-input`, `.spinner`
 
-## Migration Scripts
-Located in `scripts/` — requires Firebase Admin SDK:
-1. Save service account key as `scripts/serviceAccountKey.json`
-2. Run: `cd scripts && npm install firebase-admin && node <script>.js`
+## Maintenance Scripts
+Located in `scripts/` (see [scripts/README.md](../scripts/README.md)) — requires Firebase Admin SDK:
+1. Save service account key as `serviceAccountKey.json` in the repo root (git-ignored)
+2. Run from the repo root: `npm install --no-save firebase-admin && node scripts/<script>.js`
 
 ## Flags & Assets
 Country flags: `public/img/flag/{code}.svg` (lowercase). When adding countries to `constants.ts`, add flag SVG.
