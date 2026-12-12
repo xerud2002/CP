@@ -5,16 +5,8 @@
  * Usage: node scripts/deleteOldArchivedOrders.js
  */
 
-const admin = require('firebase-admin');
-
-// Initialize Firebase Admin
-const serviceAccount = require('../serviceAccountKey.json');
-
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
-});
-
-const db = admin.firestore();
+const { Timestamp } = require('firebase-admin/firestore');
+const { db } = require('./firebaseAdmin');
 
 async function deleteOldArchivedOrders() {
   console.log('🔍 Starting cleanup of archived orders...');
@@ -29,7 +21,7 @@ async function deleteOldArchivedOrders() {
     // Query for archived orders older than 30 days
     const snapshot = await db.collection('comenzi')
       .where('archived', '==', true)
-      .where('archivedAt', '<', admin.firestore.Timestamp.fromDate(thirtyDaysAgo))
+      .where('archivedAt', '<', Timestamp.fromDate(thirtyDaysAgo))
       .get();
 
     if (snapshot.empty) {

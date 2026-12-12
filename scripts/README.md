@@ -16,6 +16,11 @@
 
 Deletions are irreversible. Run it manually or from a scheduled job.
 
+All scripts share `scripts/firebaseAdmin.js` (modular Admin SDK API). If
+`serviceAccountKey.json` is absent, it falls back to Application Default
+Credentials (`GOOGLE_APPLICATION_CREDENTIALS` or
+`gcloud auth application-default login`).
+
 ## Migrate redacted public projections
 
 Run both migrations before deploying the Firestore rules that restrict private
