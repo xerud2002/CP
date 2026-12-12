@@ -129,7 +129,7 @@ export default function AdminMessageModal({ user: targetUser, onClose }: AdminMe
             </div>
             <div>
               <h3 id="admin-message-modal-title" className="text-white font-semibold flex items-center gap-2">
-                <ChatIcon className="w-5 h-5 text-orange-400" aria-hidden="true" />
+                <ChatIcon className="w-5 h-5 text-orange-400" />
                 Conversație cu {targetUserName}
               </h3>
               <p className="text-gray-400 text-sm">{targetUser.email}</p>

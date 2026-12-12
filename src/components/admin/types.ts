@@ -14,6 +14,25 @@ export interface StatItem {
   bgColor: string;
 }
 
+// Server-side aggregate counters (getCountFromServer) for the admin dashboard
+export interface AdminCounts {
+  usersTotal: number;
+  clients: number;
+  couriers: number;
+  ordersTotal: number;
+  ordersByStatus: Record<'noua' | 'in_lucru' | 'livrata' | 'anulata', number>;
+  pendingDocuments: number;
+}
+
+// Detailed order aggregates, loaded on demand for the stats/monetization tabs
+export interface AdminOrderStats {
+  last7Days: number;
+  last30Days: number;
+  byService: Record<string, number>;
+  byCountry: Record<string, number>;
+  deliveredByService: Record<string, number>;
+}
+
 export interface TabItem {
   id: string;
   label: string;

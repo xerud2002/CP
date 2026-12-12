@@ -1,6 +1,21 @@
 // src/utils/documentRequirements.ts
 import { DocumentRequirement } from '@/types/index';
 
+// Every document id that getDocumentRequirements can produce (keys of profil_curier.documents)
+export const ALL_DOCUMENT_IDS = [
+  'id_card',
+  'company_registration',
+  'pf_authorization',
+  'pet_transport_cert',
+  'platform_license',
+  'heavy_transport_cert',
+  'passenger_transport_license',
+  'towing_license',
+  'furniture_transport_cert',
+  'gb_goods_insurance',
+  'cmr_insurance',
+] as const;
+
 /**
  * Returns the list of required documents for a courier based on country, services, and business type.
  * Used by both curier profile and verificare pages.
