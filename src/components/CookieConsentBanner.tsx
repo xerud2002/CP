@@ -10,11 +10,12 @@ function notifyPreferenceChange() {
 }
 
 export default function CookieConsentBanner() {
-  const [visible, setVisible] = useState(false);
+  // Rendered on the server so it paints immediately; an inline script in the root layout hides it
+  // before first paint when consent already exists, and this effect then removes it from the DOM.
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const saved = localStorage.getItem(PREFERENCES_KEY);
-    if (!saved) setVisible(true);
+    if (localStorage.getItem(PREFERENCES_KEY)) setVisible(false);
   }, []);
 
   const save = (analytics: boolean, marketing: boolean) => {
@@ -33,7 +34,7 @@ export default function CookieConsentBanner() {
     <aside
       role="region"
       aria-label="Preferințe cookies"
-      className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-xl border border-slate-600 bg-slate-900 p-5 text-white shadow-2xl"
+      className="cookie-banner fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-xl border border-slate-600 bg-slate-900 p-5 text-white shadow-2xl"
     >
       <p className="font-semibold">Preferințe cookies</p>
       <p className="mt-2 text-sm text-slate-300">

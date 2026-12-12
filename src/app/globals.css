@@ -806,3 +806,7 @@ input[type="date"].hidden-native::-webkit-calendar-picker-indicator {
     font-size: 10px !important;
   }
 }
+/* Cookie banner is server-rendered; hidden pre-paint once consent is stored (see root layout) */
+.cp-consent .cookie-banner {
+  display: none;
+}

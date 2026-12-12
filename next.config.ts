@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
   
   // Optimize production builds
   productionBrowserSourceMaps: false,
+
+  // Inline the (small, Tailwind-purged) CSS so it doesn't block first paint on mobile
+  experimental: {
+    inlineCss: true,
+  },
   
   // Compiler optimizations
   compiler: {

@@ -186,7 +186,7 @@ function RegisterForm() {
               <span className="text-xl sm:text-2xl font-black tracking-tight leading-none">
                 <span className="group-hover:opacity-80 transition-opacity" style={{color: '#FF8C00'}}>CurierulPerfect</span>
               </span>
-              <span className="text-[10px] sm:text-xs text-gray-500 font-medium tracking-wider uppercase text-center">- TRANSPORT EUROPA -</span>
+              <span className="text-[10px] sm:text-xs text-gray-400 font-medium tracking-wider uppercase text-center">- TRANSPORT EUROPA -</span>
             </div>
           </Link>
 
@@ -237,7 +237,7 @@ function RegisterForm() {
               <div className="w-full border-t border-white/10"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-slate-950 text-gray-500">sau cu email</span>
+              <span className="px-4 bg-slate-950 text-gray-400">sau cu email</span>
             </div>
           </div>
 
@@ -332,7 +332,7 @@ function RegisterForm() {
               {isCurier ? 'Vrei să trimiți colete?' : 'Ești partener de transport?'}{' '}
               <Link 
                 href={`/register?role=${isCurier ? 'client' : 'curier'}`}
-                className="text-gray-400 hover:text-white transition-colors"
+                className="text-gray-300 underline underline-offset-2 hover:text-white transition-colors"
               >
                 {isCurier ? 'Înregistrează-te ca client' : 'Înregistrează-te ca partener'}
               </Link>

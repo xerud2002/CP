@@ -187,8 +187,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ro" data-scroll-behavior="smooth">
+    <html lang="ro" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* Hide the server-rendered cookie banner before first paint when consent is already stored */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('cookiePreferences'))document.documentElement.classList.add('cp-consent')}catch(e){}" }} />
         {/* Preconnect to Firebase for faster auth/db connections */}
         <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googleapis.com" crossOrigin="anonymous" />

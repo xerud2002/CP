@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -136,7 +136,7 @@ function DashboardHeader({ adminUnreadCount, onLogout, onOpenAdminMessages }: {
               <span className="text-base sm:text-lg font-black tracking-tight leading-none">
                 <span className="group-hover:opacity-80 transition-opacity" style={{color: '#FF8C00'}}>CurierulPerfect</span>
               </span>
-              <span className="text-[9px] sm:text-[10px] text-gray-500 font-medium tracking-wider uppercase text-center">- TRANSPORT EUROPA -</span>
+              <span className="text-[9px] sm:text-[10px] text-gray-400 font-medium tracking-wider uppercase text-center">- TRANSPORT EUROPA -</span>
             </div>
           </Link>
 

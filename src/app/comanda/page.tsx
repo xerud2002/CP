@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, useCallback, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -502,7 +502,8 @@ function ComandaForm() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <Link 
-                href="/" 
+                href="/"
+                aria-label="Înapoi la pagina principală"
                 className="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-all duration-300"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
