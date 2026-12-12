@@ -1,5 +1,6 @@
 ﻿'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
+import { useDialog } from '@/hooks/useDialog';
 
 const monthNames = ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'];
 const dayNames = ['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du'];
@@ -26,6 +27,11 @@ export default function DatePicker({
   const [year, setYear] = useState(new Date().getFullYear());
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const mobileDialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+
+  // Body scroll is already locked by the effect below
+  useDialog(mobileDialogRef, isOpen && isMobile, () => setIsOpen(false), { lockScroll: false });
 
   // Detect mobile
   useEffect(() => {
@@ -145,13 +151,14 @@ export default function DatePicker({
           <>
             {/* Mobile: Full-screen modal */}
             {isMobile ? (
-              <div className="fixed inset-0 z-100 flex flex-col bg-slate-900/98 backdrop-blur-xl">
+              <div ref={mobileDialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-100 flex flex-col bg-slate-900/98 backdrop-blur-xl">
                 {/* Header */}
                 <div className="flex items-center justify-between p-4 border-b border-white/10">
-                  <h3 className="text-lg font-semibold text-white">Alege data</h3>
+                  <h3 id={titleId} className="text-lg font-semibold text-white">Alege data</h3>
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
+                    aria-label="Închide"
                     className="p-2 -mr-2 text-gray-400 hover:text-white transition-colors touch-manipulation"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -165,6 +172,7 @@ export default function DatePicker({
                   <button
                     type="button"
                     onClick={handlePrevMonth}
+                    aria-label="Luna anterioară"
                     className="p-3 hover:bg-slate-700/50 rounded-xl transition-colors text-gray-400 hover:text-white touch-manipulation active:scale-95"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,6 +183,7 @@ export default function DatePicker({
                   <button
                     type="button"
                     onClick={handleNextMonth}
+                    aria-label="Luna următoare"
                     className="p-3 hover:bg-slate-700/50 rounded-xl transition-colors text-gray-400 hover:text-white touch-manipulation active:scale-95"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -230,6 +239,7 @@ export default function DatePicker({
                   <button
                     type="button"
                     onClick={handlePrevMonth}
+                    aria-label="Luna anterioară"
                     className="p-2 hover:bg-slate-700/50 rounded-lg transition-colors text-gray-400 hover:text-white"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -240,6 +250,7 @@ export default function DatePicker({
                   <button
                     type="button"
                     onClick={handleNextMonth}
+                    aria-label="Luna următoare"
                     className="p-2 hover:bg-slate-700/50 rounded-lg transition-colors text-gray-400 hover:text-white"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

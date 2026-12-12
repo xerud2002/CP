@@ -1,6 +1,8 @@
 ﻿'use client';
 
+import { useRef } from 'react';
 import { CloseIcon, ChatIcon, UserIcon } from '@/components/icons/DashboardIcons';
+import { useDialog } from '@/hooks/useDialog';
 import { useAdminMessageThreads } from '@/hooks/useAdminMessageThreads';
 import { User } from '@/types';
 
@@ -20,6 +22,8 @@ interface MessageThread {
 
 export default function AdminMessagesListModal({ onClose, onSelectUser }: AdminMessagesListModalProps) {
   const { threads, totalUnread, loading } = useAdminMessageThreads();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, true, onClose);
 
   const formatTime = (date: Date) => {
     const now = new Date();
@@ -55,7 +59,7 @@ export default function AdminMessagesListModal({ onClose, onSelectUser }: AdminM
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-800 rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="admin-messages-list-title" className="bg-slate-800 rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-slate-700">
           <div className="flex items-center gap-3">
@@ -63,7 +67,7 @@ export default function AdminMessagesListModal({ onClose, onSelectUser }: AdminM
               <ChatIcon className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white">Conversații</h2>
+              <h2 id="admin-messages-list-title" className="text-lg font-semibold text-white">Conversații</h2>
               <p className="text-sm text-slate-400">
                 {totalUnread > 0 ? `${totalUnread} ${totalUnread === 1 ? 'mesaj necitit' : 'mesaje necitite'}` : 'Niciun mesaj necitit'}
               </p>

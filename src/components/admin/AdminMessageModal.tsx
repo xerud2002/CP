@@ -8,6 +8,7 @@ import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import { showSuccess, showError } from '@/lib/toast';
 import { getDisplayName } from './types';
+import { useDialog } from '@/hooks/useDialog';
 
 interface AdminMessageModalProps {
   user: User | null;
@@ -31,6 +32,8 @@ export default function AdminMessageModal({ user: targetUser, onClose }: AdminMe
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, !!targetUser, onClose);
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
@@ -113,7 +116,7 @@ export default function AdminMessageModal({ user: targetUser, onClose }: AdminMe
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl border border-white/10">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="admin-message-modal-title" className="bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl border border-white/10">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-white/10">
           <div className="flex items-center gap-3">
@@ -125,8 +128,8 @@ export default function AdminMessageModal({ user: targetUser, onClose }: AdminMe
               {targetUserName.charAt(0).toUpperCase()}
             </div>
             <div>
-              <h3 className="text-white font-semibold flex items-center gap-2">
-                <ChatIcon className="w-5 h-5 text-orange-400" />
+              <h3 id="admin-message-modal-title" className="text-white font-semibold flex items-center gap-2">
+                <ChatIcon className="w-5 h-5 text-orange-400" aria-hidden="true" />
                 Conversație cu {targetUserName}
               </h3>
               <p className="text-gray-400 text-sm">{targetUser.email}</p>
@@ -135,6 +138,7 @@ export default function AdminMessageModal({ user: targetUser, onClose }: AdminMe
           <button
             onClick={onClose}
             className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+            aria-label="Închide"
             title="Închide"
           >
             <CloseIcon className="w-5 h-5" />

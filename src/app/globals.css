@@ -27,6 +27,23 @@
 }
 
 /* ========================================
+   KEYBOARD FOCUS (a11y)
+   ======================================== */
+
+/* Unlayered so it wins over Tailwind `outline-none` utilities; :focus-visible keeps mouse clicks unchanged */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #f97316; /* orange-500 */
+  outline-offset: 2px;
+}
+
+/* ========================================
    PERFORMANCE OPTIMIZATIONS
    ======================================== */
 
@@ -442,6 +459,12 @@ body {
   outline: none;
   border-color: rgba(249, 115, 22, 0.5);
   box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+/* Keep keyboard focus visible despite the `outline: none` above */
+.form-input:focus-visible,
+.form-select:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
 }
 .form-select:hover {
   border-color: rgba(255, 255, 255, 0.2);

@@ -40,8 +40,9 @@ export const getNextOrderNumber = async (): Promise<number> => {
     return nextNumber;
   } catch (error) {
     logError(error, 'getNextOrderNumber');
-    // Fallback to timestamp-based number if transaction fails
-    return 141121 + Math.floor(Date.now() / 1000) % 100000;
+    // No fallback number: a synthetic value could collide with real order numbers.
+    // Callers must surface the error so the user can retry.
+    throw error;
   }
 };
 

@@ -227,7 +227,7 @@ function ComenziClientContent() {
 
         {/* Order Details Modal - Lazy loaded */}
         {selectedOrder && (
-          <Suspense fallback={<div className="fixed inset-0 z-60 bg-black/70 flex items-center justify-center"><div className="spinner" /></div>}>
+          <Suspense fallback={<div className="fixed inset-0 z-60 bg-black/70 flex items-center justify-center" role="status" aria-label="Se încarcă..."><div className="spinner" /></div>}>
             <OrderDetailsModal
               order={selectedOrder}
               onClose={() => setSelectedOrder(null)}
