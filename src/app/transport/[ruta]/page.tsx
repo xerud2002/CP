@@ -147,7 +147,7 @@ export default async function TransportRoutePage({ params }: { params: Promise<{
             <p className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">{data.heroSubtitle}</p>
             <Link
               href="/comanda"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-all shadow-lg shadow-orange-500/25"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-orange-500/25"
             >
               Publică o cerere gratuită
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -333,7 +333,7 @@ export default async function TransportRoutePage({ params }: { params: Promise<{
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/comanda"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-all"
             >
               Publică o cerere gratuită
             </Link>

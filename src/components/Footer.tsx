@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className="text-white font-semibold mb-5">Companie</h4>
+            <h2 className="text-white font-semibold mb-5">Companie</h2>
             <ul className="space-y-3">
               <li>
                 <Link href="/despre" className="text-gray-300 hover:text-orange-400 transition-colors text-sm">
@@ -93,7 +93,7 @@ export default function Footer() {
 
           {/* Services Links */}
           <div>
-            <h4 className="text-white font-semibold mb-5">Servicii</h4>
+            <h2 className="text-white font-semibold mb-5">Servicii</h2>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/servicii/colete" className="text-gray-300 hover:text-orange-400 transition-colors text-sm">
@@ -155,7 +155,7 @@ export default function Footer() {
 
           {/* Support & Legal Links */}
           <div>
-            <h4 className="text-white font-semibold mb-5">Suport & Legal</h4>
+            <h2 className="text-white font-semibold mb-5">Suport & Legal</h2>
             <ul className="space-y-3">
               <li>
                 <Link href="/faq" className="text-gray-300 hover:text-orange-400 transition-colors text-sm">
