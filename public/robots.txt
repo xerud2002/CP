@@ -1,37 +1,23 @@
 # robots.txt for Curierul Perfect
 # https://curierulperfect.com
 
-# Default rules for all crawlers
+# Search and user-requested retrieval share the same public access rules.
+# Group them explicitly so they also receive the parameter exclusions below.
+# Other crawlers use the wildcard group unless explicitly opted out.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: *
 Allow: /
-
-# Public pages - explicitly allowed
-Allow: /comanda
-Allow: /servicii/
-Allow: /transport/
-Allow: /cum-functioneaza
-Allow: /faq
-Allow: /despre
-Allow: /contact
-Allow: /devino-partener
-Allow: /preturi
-Allow: /termeni
-Allow: /confidentialitate
-Allow: /gdpr
-Allow: /cookies
-Allow: /reclamatii
-Allow: /ghid
-Allow: /llms.txt
-
-# Private/auth pages - disallow indexing
+# Private application paths: exclude from crawling; auth pages can expose noindex.
 Disallow: /dashboard/
 Disallow: /api/
-
-# Allow Next.js static assets (JS/CSS/fonts) so Googlebot can render pages.
-# Blocking /_next/static/ prevents proper rendering and hurts indexing.
-Allow: /_next/static/
-Allow: /_next/image
-
 # Exclude URL parameters that don't need indexing (duplicate content)
 Disallow: /*?serviciu=
 Disallow: /*?download=
@@ -41,41 +27,17 @@ Disallow: /*?role=
 
 # Block AI model-training crawlers from site content; only the llms.txt summary is allowed.
 User-agent: GPTBot
-Allow: /llms.txt
-Disallow: /
-
 User-agent: CCBot
-Allow: /llms.txt
-Disallow: /
-
 User-agent: anthropic-ai
-Allow: /llms.txt
-Disallow: /
-
 User-agent: Google-Extended
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: ClaudeBot
+User-agent: DeepseekBot
+User-agent: Meta-ExternalAgent
+User-agent: xAI-Bot
 Allow: /llms.txt
 Disallow: /
-
-# Permit AI search crawlers on public pages while excluding private routes.
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /dashboard/
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /dashboard/
-Disallow: /api/
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /dashboard/
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /dashboard/
-Disallow: /api/
 
 # Sitemap location
 Sitemap: https://curierulperfect.com/sitemap.xml

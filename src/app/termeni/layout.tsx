@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Termeni și Condiții',
-  description: 'Termenii și condițiile de utilizare a platformei Curierul Perfect pentru transport România-Europa.',
+  description: 'Citește termenii Curierul Perfect: cum folosești contul, ce reguli se aplică cererilor și ce responsabilități au clienții și transportatorii.',
   alternates: {
     canonical: 'https://curierulperfect.com/termeni',
   },

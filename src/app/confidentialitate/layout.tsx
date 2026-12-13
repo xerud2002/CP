@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Politica de Confidențialitate',
-  description: 'Politica de confidențialitate și protecția datelor personale pe platforma Curierul Perfect.',
+  description: 'Află ce date personale prelucrează Curierul Perfect când folosești platforma, în ce scop și cum îți poți exercita drepturile privind datele tale.',
   alternates: {
     canonical: 'https://curierulperfect.com/confidentialitate',
   },

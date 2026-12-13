@@ -263,7 +263,8 @@ export default function CumFunctioneazaPage() {
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Comunicarea directă și stabilirea detaliilor</h2>
           <p>
-            Fiecare discuție cu un transportator are loc într-un chat legat de cererea ta. Acolo clarificați disponibilitatea, programul, plata și responsabilitățile fiecăruia. Curierul Perfect nu procesează plățile transportului; înțelegerea este direct între client și transportator.
+            Fiecare discuție cu un transportator are loc într-un chat legat de cererea ta. Acolo clarificați disponibilitatea, programul, plata și responsabilitățile fiecăruia. Curierul Perfect nu procesează plățile transportului; înțelegerea este direct între client și transportator. Citește și{' '}
+            <Link href="/preturi" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">ce este gratuit și ce stabilești cu transportatorul</Link>.
           </p>
           <p>
             Platforma nu oferă urmărire GPS. Dacă vrei informații pe parcurs, cere-le transportatorului în chat și stabiliți de la început cum vă țineți la curent. După transport, poți marca comanda ca finalizată în contul tău.

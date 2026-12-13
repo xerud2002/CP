@@ -62,6 +62,7 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
     .filter((s): s is (typeof serviceTypes)[number] => Boolean(s));
 
   const organization = {
+    '@id': `${SITE_URL}/#organization`,
     '@type': 'Organization',
     name: 'Curierul Perfect',
     url: SITE_URL,
@@ -69,6 +70,7 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${url}#article`,
     headline: article.title,
     description: article.description,
     datePublished: article.publishDate,
@@ -112,7 +114,10 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
               {article.title}
             </h1>
             <p className="mt-5 text-sm text-slate-400">
-              Publicat la <time dateTime={article.publishDate}>{formatArticleDate(article.publishDate)}</time>
+              <Link href="/despre" rel="author" className="text-orange-200 underline underline-offset-2 hover:text-orange-300">
+                Curierul Perfect
+              </Link>
+              {' '}· Publicat la <time dateTime={article.publishDate}>{formatArticleDate(article.publishDate)}</time>
               {article.updatedDate && (
                 <>
                   {' '}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Politica Cookies',
-  description: 'Informații despre utilizarea cookie-urilor pe platforma Curierul Perfect.',
+  description: 'Află ce tipuri de cookie-uri folosește Curierul Perfect, de ce sunt necesare unele dintre ele și cum îți poți schimba preferințele.',
   alternates: {
     canonical: 'https://curierulperfect.com/cookies',
   },

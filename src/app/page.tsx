@@ -121,14 +121,14 @@ export default function Home() {
           <div className="mx-auto max-w-4xl space-y-6 text-sm leading-relaxed text-slate-200 sm:text-base">
             <h2 className="text-2xl font-semibold text-white sm:text-3xl">Curierul Perfect, platforma de transport pentru România și Europa</h2>
             <p>
-              Curierul Perfect conectează clienții care caută servicii de transport cu transportatori care își pot crea profil și pot răspunde la cereri. Poți descrie o solicitare pentru servicii precum colete, mobilă, transport persoane sau transport auto; disponibilitatea depinde de transportatorii activi pe ruta aleasă.
+              Curierul Perfect este o platformă de cereri de transport în România și între România și alte țări europene. Publici gratuit o cerere, iar transportatorii independenți interesați îți răspund în chat. Platforma nu efectuează transportul și nu procesează plăți: disponibilitatea, costul și condițiile se stabilesc direct cu transportatorul.
             </p>
             <p>
               Completează cererea cu serviciul și ruta dorite. Pentru a o trimite, autentifică-te sau creează un cont; transportatorii eligibili pot apoi contacta clientul prin mesageria platformei. Detaliile și condițiile transportului se stabilesc direct între client și transportator.
             </p>
-            <h3 className="text-xl font-semibold text-white sm:text-2xl">Servicii complete de transport disponibile pe platformă</h3>
+            <h3 className="text-xl font-semibold text-white sm:text-2xl">Ce poți solicita</h3>
             <p>
-              Serviciile selectabile includ colete, plicuri, mobilă, electronice, transport persoane, autoturisme, tractări și transport animale. Verifică cerințele și disponibilitatea fiecărui transportator înainte de a confirma o înțelegere.
+              Poți solicita transport de colete, plicuri, mobilă, electronice, persoane, autoturisme, animale sau paleți, precum și tractări. Vezi <Link href="/servicii" className="text-orange-200 underline underline-offset-2 hover:text-orange-300">exemple pentru fiecare serviciu</Link> înainte de a completa cererea.
             </p>
             <p>
               Unele funcții sunt disponibile doar conturilor de transportator aprobate. Poți verifica starea de verificare afișată în profil și poți cere transportatorului detalii suplimentare înainte de a lua o decizie.

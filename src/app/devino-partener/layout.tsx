@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Devino Curier Partener',
-  description: 'Înregistrează-te ca transportator pe Curierul Perfect: vezi cereri de transport din România și Europa și discută direct cu clienții. Fără comision din transport.',
+  description: 'Înscrie-te ca transportator pe Curierul Perfect, vezi cereri pe rute între România și Europa și discută direct cu clienții, fără comision din transport.',
   alternates: {
     canonical: 'https://curierulperfect.com/devino-partener',
   },

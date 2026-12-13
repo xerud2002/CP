@@ -41,7 +41,7 @@
       <div class="card"><div class="score good">0</div><small>URL-uri din sitemap cu răspuns diferit de HTTP 200</small></div>
       <div class="card"><div class="score good">55</div><small>Articole în sursă, programate zilnic 13 dec. – 5 feb.</small></div>
     </div>
-    <div class="callout"><b>Pe scurt:</b> baza tehnică publică este solidă: sitemap și robots accesibile, paginile sitemap-ului răspund, iar crawl-ul nu a găsit lipsuri de titlu, meta description sau H1. Principalul defect tehnic identificat a fost canonical-ul homepage-ului moștenit de pagini private/noindex; acesta a fost remediat în codul local și verificat după build. Nu este încă publicat în producție.</div>
+    <div class="callout"><b>Pe scurt:</b> baza tehnică publică este solidă: sitemap și robots accesibile, paginile sitemap-ului răspund, iar crawl-ul inițial nu a găsit lipsuri de title, meta description sau H1. Fixul pentru canonical-ul homepage-ului moștenit de pagini private/noindex și îmbunătățirile de conținut și interfață descrise mai jos au fost publicate pe VPS în commit-ul <code>36607de</code>. Verificarea post-deploy a confirmat că paginile principale, serviciile, transportul, ghidul și sitemap-ul răspund cu HTTP 200. Aceasta a fost o verificare smoke-test, nu un nou crawl complet al sitemap-ului.</div>
     <p>Prioritățile rămase sunt confirmarea identității și informațiilor legale ale operatorului, revizuirea factuală a articolelor programate (în special legislație, vamă, acte și animale), măsurarea cu Google Search Console și verificarea manuală a diferențierii paginilor de rută/serviciu. Acestea necesită date ori confirmări care nu sunt disponibile în repository.</p>
   </section>
 
@@ -49,12 +49,12 @@
     <h2>2. Metodologie, scor și limite</h2>
     <p>Scorul este o evaluare euristică de pregătire SEO, nu un scor Google și nu o măsură a șanselor de clasare. Este media simplă a scorurilor de categorie de mai jos, rotunjită. Performanța/Core Web Vitals, GSC și analiza competitorilor sunt excluse din medie deoarece nu au fost măsurate în această verificare.</p>
     <p>Verificări efectuate: citirea layout-urilor și template-urilor relevante Next.js; crawl al tuturor URL-urilor din sitemap-ul public; verificare live pentru robots.txt, sitemap.xml, canonical, robots meta, title, description și H1; verificare build și smoke-test al metadata-ului în build-ul local.</p>
-    <p><b>Limite:</b> nu am accesat Google Search Console, Google Analytics, rapoarte CrUX, contul de backlink-uri sau conturi de publicitate. Crawl-ul exhaustiv a pornit din sitemap și nu demonstrează singur lipsa paginilor orfane. Articolele nu au fost corectate editorial, paragraf cu paragraf. Nu am rulat Lighthouse în acest audit și nu am verificat manual toate imaginile ori toate linkurile externe. Nu s-au efectuat schimbări pe VPS.</p>
+    <p><b>Limite:</b> nu am accesat Google Search Console, Google Analytics, rapoarte CrUX, contul de backlink-uri sau conturi de publicitate. Crawl-ul exhaustiv a pornit din sitemap și nu demonstrează singur lipsa paginilor orfane. Articolele nu au fost corectate editorial, paragraf cu paragraf. Nu am rulat Lighthouse în auditul inițial și nu am verificat manual toate imaginile ori toate linkurile externe. Deployment-ul ulterior și verificările sale limitate sunt documentate în secțiunea 6.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Categorie</th><th>Scor</th><th>Bază</th></tr></thead>
       <tbody>
         <tr><td>Arhitectură și accesibilitate la crawl</td><td>90</td><td>Rute publice clare, sitemap și legături între servicii, rute și ghiduri.</td></tr>
-        <tr><td>Metadata și canonical</td><td>91</td><td>Pagini publice cu metadata specifică; defect de moștenire remediat local.</td></tr>
+        <tr><td>Metadata și canonical</td><td>91</td><td>Pagini publice cu metadata specifică; defectul de moștenire a fost remediat și publicat.</td></tr>
         <tr><td>Ierarhie headings</td><td>96</td><td>45/45 pagini din sitemap au avut exact un H1 în HTML-ul livrat.</td></tr>
         <tr><td>Calitatea conținutului</td><td>72</td><td>Copy-ul public este specific produsului; cele 55 de ghiduri nu au primit audit editorial integral.</td></tr>
         <tr><td>Mapare de cuvinte-cheie</td><td>64</td><td>Intenturile sunt acoperite pe clustere, dar nu există mapare validată în GSC.</td></tr>
@@ -113,7 +113,7 @@
           <td><span class="tag medium">Mediu</span></td>
           <td>Mutat canonical-ul în metadata-ul homepage-ului; root layout nu mai impune canonical/hreflang de homepage tuturor segmentelor. Butonul WhatsApp a rămas lazy-loaded într-un wrapper client separat.</td>
           <td>Semnale canonical mai curate; fără schimbare de URL sau de indexare a paginilor publice.</td>
-          <td><span class="tag fixed">Fixat local</span></td>
+          <td><span class="tag fixed">Fixat și publicat</span></td>
         </tr>
         <tr>
           <td>Identitatea operatorului și detaliile legale nu sunt confirmate — termeni/confidențialitate și datele Organization</td>
@@ -175,10 +175,29 @@
       <li><a href="src/components/home/HomeWhatsAppButton.tsx"><code>src/components/home/HomeWhatsAppButton.tsx</code></a>: păstrează încărcarea lazy, fără SSR, a butonului WhatsApp.</li>
       <li><a href="src/app/servicii/page.tsx"><code>/servicii</code></a>: exemple și informații utile în cerere pentru cele nouă categorii, plus o listă cu detalii de confirmat în chat înainte de transport.</li>
       <li><a href="src/app/transport/page.tsx"><code>/transport</code></a>: orașele sunt prezentate ca exemple, nu ca opriri programate. Pagina explică cum se descrie traseul în ambele sensuri, ce să verifici pentru rutele din UE și din afara UE și trimite contextual către servicii și ghiduri.</li>
+      <li><a href="src/app/contact/page.tsx"><code>src/app/contact/page.tsx</code></a> și <a href="src/components/CookieConsentBanner.tsx"><code>src/components/CookieConsentBanner.tsx</code></a>: corectate clasele Tailwind necanonice pentru honeypot și z-index. <a href="src/app/globals.css"><code>src/app/globals.css</code></a> a fost revizuit, fără alte modificări necesare.</li>
+      <li><a href="src/components/home/HeroSection.tsx"><code>src/components/home/HeroSection.tsx</code></a> și <a href="src/lib/constants.ts"><code>src/lib/constants.ts</code></a>: servicii evidențiate în grilă 3×3 cu iconuri colorate, cu efect vizual dimensional.</li>
+      <li><a href="src/content/ghid/images.ts"><code>src/content/ghid/images.ts</code></a>: imagini WebP licențiate adăugate pentru articolele din ghid; programul de publicare a fost extins la 55 de articole, până la 5 februarie 2027.</li>
     </ul>
-    <p><b>Deployment:</b> aceste schimbări sunt doar în working tree; nu au fost trimise pe VPS. Publicul continuă să primească versiunea live până la un deployment separat.</p>
-    <p><b>Validare:</b> <code>npm run build</code> a trecut după mutarea metadata și wrapper-ul client. Build-ul a emis avertismente existente despre package-lock la nivelul folderului părinte, Cache-Control custom și Edge Runtime deprecated. Smoke-test-ul build-ului local a confirmat canonical homepage, fără canonical/hreflang moștenit pe login/register/dashboard, și canonical specific pe pagina de serviciu și articol.</p>
-    <p><b>Validare servicii și rute:</b> build-ul, lint-ul țintit și verificarea TypeScript au trecut. Ambele pagini au păstrat câte un H1 și URL-ul canonical propriu. Toate cele 9 pagini de serviciu și 20 de ghiduri de rută legate din carduri au răspuns cu HTTP 200 local. Aspectul a fost verificat în browser pe mobil și desktop.</p>
+    <p><b>Deployment:</b> commit-ul <code>36607de</code> („Update design”) este publicat pe VPS și sincronizat cu <code>origin/main</code>. Aplicația PM2 <code>curierul-perfect</code> a fost online după restart; scriptul de deployment a raportat „Deploy OK”. Prima încercare de conectare locală în timpul restartului a eșuat, dar verificările HTTP ulterioare au reușit.</p>
+    <p><b>Validare build și cod:</b> <code>npm run lint</code>, <code>npx tsc --noEmit</code> și <code>npm run build</code> au trecut. Problemele din VS Code nu au raportat erori. Build-ul a emis avertismente preexistente despre package-lock în folderul părinte, headere Cache-Control custom și Edge Runtime deprecated.</p>
+    <p><b>Verificare post-deploy (13 decembrie 2026):</b> <code>/</code>, <code>/servicii</code>, <code>/transport</code>, <code>/contact</code>, <code>/ghid</code> și <code>/sitemap.xml</code> au răspuns HTTP 200. Pagina <code>/transport</code> livrează 20 de carduri de rută, iar paginile de servicii și transport au câte un H1. Verificarea confirmă disponibilitatea acestor URL-uri și conținutul principal, nu recalculează scorul SEO și nu înlocuiește crawl-ul complet.</p>
+    <p><b>Validare UI anterioară deployment-ului:</b> cele 9 pagini de serviciu și cele 20 de pagini de rută legate din carduri au răspuns HTTP 200 local. Aspectul și comportamentul responsive au fost verificate în browser pe mobil și desktop.</p>
+    <h3>Verificarea exportului din 13 decembrie, ora 17:42</h3>
+    <p>Rezultatele de mai jos nu modifică scorul auditului inițial. Remedierile din acest export sunt ulterioare deployment-ului <code>36607de</code>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Constatare din export</th><th>Decizie</th></tr></thead>
+      <tbody>
+        <tr><td>6 meta descrieri prea scurte sau prea lungi</td><td>Rescrise pentru a reflecta conținutul paginilor, la 131–152 de caractere. Intervalul este o țintă editorială, nu o cerință Google.</td></tr>
+        <tr><td>Politică neuniformă pentru roboții de antrenare AI (45 de URL-uri)</td><td>Adăugați cei șase roboți semnalați în grupul care blochează paginile, cu excepția <code>/llms.txt</code>. Accesul roboților de căutare nu a fost schimbat.</td></tr>
+        <tr><td>Câte un singur link intern către <code>/preturi</code> și ghidul despre colete în Italia</td><td>Adăugate linkuri contextuale din <code>/cum-functioneaza</code> și, respectiv, de pe ruta România–Italia.</td></tr>
+        <tr><td>15 pagini de rută semnalate pentru schema Article și date lipsă</td><td>Paginile descriu servicii de transport; păstrează schema <code>Service</code>, fără date de articol inventate. Ghidul despre colete în Italia livrează schema <code>Article</code> cu data publicării.</td></tr>
+        <tr><td><code>/comanda</code> cu <code>noindex, follow</code> și 3 redirecționări 301</td><td>Intenționate și verificate live: formularul rămâne exclus de la indexare, iar variantele HTTP/www redirecționează într-un singur pas către homepage-ul HTTPS fără www.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Descoperire în căutarea asistată de AI</h3>
+    <p>Roboții de căutare și de acces la cererea utilizatorilor documentați de OpenAI, Anthropic și Perplexity au aceleași reguli publice ca Googlebot și Bingbot. Politica separată pentru antrenare rămâne neschimbată. <a href="https://curierulperfect.com/llms.txt">/llms.txt</a> listează toate serviciile și rutele, plus până la zece dintre cele mai recente ghiduri publicate; nu enumeră articole viitoare. Este o resursă opțională, nu o cerință de indexare.</p>
+    <p>Ghidurile afișează autorul organizațional și data publicării, iar pagina principală explică direct rolul platformei. Pentru a măsura rezultatele, verifică indexarea în Search Console și Bing Webmaster Tools, apoi urmărește lunar dacă răspunsurile cu acces web citează paginile relevante în ChatGPT, Perplexity, Claude, Copilot și Google AI Overviews. Nicio setare nu garantează citări sau apariția în toate modelele.</p>
   </section>
 
   <section id="structured">
@@ -196,7 +215,7 @@
     <h2>8. Plan de acțiune 30 / 60 / 90 zile</h2>
     <div class="panel">
       <h3>Zilele 1–30 — măsurare și acuratețe</h3>
-      <ul><li>Publică fixul canonical după review-ul tău; verifică apoi canonical/noindex în URL Inspection.</li><li>Conectează GSC și trimite sitemap-ul; salvează exporturile query/page, Coverage/Indexing și Core Web Vitals.</li><li>Revizuiește articolele programate cu cerințe legale, vamale, de călătorie sau animale înainte de publicare; adaugă surse oficiale și date de verificare.</li><li>Confirmă informațiile de operator și politicile legale cu consultanță potrivită.</li></ul>
+      <ul><li>Fixul canonical este publicat; verifică în continuare canonical/noindex în URL Inspection după recrawl-ul Google.</li><li>Conectează GSC și trimite sitemap-ul; salvează exporturile query/page, Coverage/Indexing și Core Web Vitals.</li><li>Revizuiește articolele programate cu cerințe legale, vamale, de călătorie sau animale înainte de publicare; adaugă surse oficiale și date de verificare.</li><li>Confirmă informațiile de operator și politicile legale cu consultanță potrivită.</li></ul>
       <h3>Zilele 31–60 — arhitectură și conținut</h3>
       <ul><li>Construiește keyword map din interogări GSC, cu un subiect principal per URL.</li><li>Execută crawl complet de linkuri; repară broken links, redirect chains și pagini fără inlinks.</li><li>Compară conținutul paginilor de rută între țări; extinde doar cu informații concrete, verificate și specifice rutei.</li><li>Testează Lighthouse/CrUX pe șabloane reprezentative și remediază doar bottleneck-urile măsurate.</li></ul>
       <h3>Zilele 61–90 — optimizare bazată pe rezultate</h3>
@@ -214,7 +233,7 @@
       <li><a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes">Google Search Central — schimbări FAQ/HowTo rich results</a></li>
       <li><a href="https://developers.google.com/search/docs/monitor-debug/search-console-start">Google Search Central — Search Console</a></li>
     </ul>
-    <p class="muted">Raport realizat din codul repository-ului și verificări HTTP publice din 13 decembrie 2026. Nu implică acces la date private, aprobare legală sau deployment.</p>
+    <p class="muted">Raport realizat din codul repository-ului și verificări HTTP publice din 13 decembrie 2026. Rezultatele crawl-ului inițial și scorul sunt păstrate ca măsurători ale auditului inițial; verificările post-deploy sunt smoke-tests limitate. Raportul nu implică acces la date private, aprobare legală sau validare în Google Search Console.</p>
   </section>
 </main>
 </body>

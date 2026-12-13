@@ -308,6 +308,15 @@ export default async function TransportRoutePage({ params }: { params: Promise<{
             ))}
           </div>
           <p className="mt-6 text-center text-gray-400 text-sm">
+            {ruta === 'romania-italia' && (
+              <>
+                Trimiți un pachet? Vezi{' '}
+                <Link href="/ghid/cum-trimit-un-colet-in-italia" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
+                  cum pregătești un colet pentru Italia
+                </Link>
+                .{' '}
+              </>
+            )}
             Mai multe sfaturi găsești în{' '}
             <Link href="/ghid" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
               Ghiduri de transport
