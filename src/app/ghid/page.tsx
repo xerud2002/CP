@@ -1,7 +1,9 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { SITE_URL, formatArticleDate, getPublishedArticles } from '@/content/ghid';
+import { articleImages } from '@/content/ghid/images';
 
 // Rendered per request so scheduled articles go live exactly on their publish date.
 export const dynamic = 'force-dynamic';
@@ -49,12 +51,26 @@ export default function GhidPage() {
             <p className="text-center text-gray-300">Primele articole vor fi publicate în curând.</p>
           ) : (
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {published.map((article) => (
+              {published.map((article, index) => {
+                const image = articleImages[article.slug];
+                return (
                 <li key={article.slug}>
                   <Link
                     href={`/ghid/${article.slug}`}
-                    className="card p-5 sm:p-6 h-full flex flex-col hover:border-orange-500/40 transition-colors group"
+                    className="card overflow-hidden h-full flex flex-col hover:border-orange-500/40 transition-colors group"
                   >
+                    {image && (
+                      <Image
+                        src={image.src}
+                        alt=""
+                        width={1200}
+                        height={675}
+                        priority={index < 3}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
+                        className="w-full h-auto aspect-video object-cover"
+                      />
+                    )}
+                    <div className="p-5 sm:p-6 flex flex-col flex-1">
                     <div className="flex items-center justify-between gap-2 mb-3 text-xs">
                       <span className="px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 font-medium">
                         {article.category}
@@ -70,9 +86,11 @@ export default function GhidPage() {
                     <span className="mt-4 text-sm text-orange-400 font-medium">
                       Citește ghidul · {article.readingMinutes} min
                     </span>
+                    </div>
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>

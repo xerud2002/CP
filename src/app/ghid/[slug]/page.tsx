@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { articleImages } from '@/content/ghid/images';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { serviceTypes } from '@/lib/constants';
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     return { title: 'Articol indisponibil', robots: { index: false } };
   }
   const url = `${SITE_URL}/ghid/${article.slug}`;
+  const image = articleImages[article.slug];
   return {
     title: article.title,
     description: article.description,
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       publishedTime: article.publishDate,
       modifiedTime: article.updatedDate || article.publishDate,
       section: article.category,
-      images: ['/opengraph-image'],
+      images: image ? [{ url: image.src, width: 1200, height: 675, alt: image.alt }] : ['/opengraph-image'],
     },
   };
 }
@@ -49,6 +52,7 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
   }
 
   const url = `${SITE_URL}/ghid/${article.slug}`;
+  const image = articleImages[article.slug];
   const others = getPublishedArticles()
     .filter((a) => a.slug !== article.slug)
     .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
@@ -71,7 +75,7 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
     dateModified: article.updatedDate || article.publishDate,
     inLanguage: 'ro-RO',
     articleSection: article.category,
-    image: `${SITE_URL}/opengraph-image`,
+    image: image ? `${SITE_URL}${image.src}` : `${SITE_URL}/opengraph-image`,
     author: organization,
     publisher: organization,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -120,6 +124,34 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
 
         <div className="px-4 py-8 sm:py-12">
           <div className="max-w-4xl mx-auto space-y-10 text-gray-300 leading-relaxed text-base sm:text-lg">
+            {image && (
+              <figure>
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={1200}
+                  height={675}
+                  priority
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="w-full h-auto rounded-xl border border-white/10"
+                />
+                <figcaption className="mt-2 text-xs text-gray-400">
+                  Foto:{' '}
+                  <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-200">
+                    {image.author}
+                  </a>
+                  ,{' '}
+                  {image.licenseUrl ? (
+                    <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-200">
+                      {image.license}
+                    </a>
+                  ) : (
+                    image.license
+                  )}
+                  , decupată și redimensionată
+                </figcaption>
+              </figure>
+            )}
             <p className="text-lg sm:text-xl text-gray-200">{article.intro}</p>
 
             {article.sections.map((section) => (
