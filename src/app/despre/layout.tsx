@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Despre Noi',
-  description: 'Află povestea Curierul Perfect - platforma care conectează clienții cu transportatori verificați pentru servicii de transport național și european.',
+  title: 'Despre Curierul Perfect',
+  description: 'Află cum funcționează Curierul Perfect, platforma unde clienții publică cereri de transport și discută direct cu transportatorii.',
   alternates: {
     canonical: 'https://curierulperfect.com/despre',
   },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Despre Curierul Perfect',
-    description: 'Platformă de transport național și european cu transportatori verificați.',
+    description: 'Cum conectăm cererile de transport cu transportatorii interesați, în România și Europa.',
     url: 'https://curierulperfect.com/despre',
     type: 'website',
     locale: 'ro_RO',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   twitter: {
     images: ['/opengraph-image'],
     card: 'summary_large_image',
-    title: 'Despre Noi - Curierul Perfect',
-    description: 'Platformă de transport național și european cu transportatori verificați.',
+    title: 'Despre noi | Curierul Perfect',
+    description: 'Află ce face platforma și cum poți publica o cerere de transport.',
   },
 };
 

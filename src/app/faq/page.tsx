@@ -49,7 +49,7 @@ const faqs = [
       },
       { 
         q: 'Pot anula sau modifica o comandă?', 
-        a: 'Poți modifica sau anula o cerere nouă din cont. Dacă ai început deja colaborarea cu un transportator, discută direct cu acesta pentru a stabili pașii următori.'
+        a: 'Poți modifica sau șterge cererea cât timp are statusul „Nouă”. După primul mesaj de la un transportator, statusul devine „În lucru”; discută cu acesta în chat despre orice schimbare.'
       },
       { 
         q: 'Ce se întâmplă dacă coletul se pierde sau e deteriorat?', 
@@ -103,7 +103,7 @@ const faqs = [
         a: 'Cerințele pentru transportul animalelor depind de specie, rută și reglementările aplicabile. Confirmă documentele și condițiile de transport direct cu transportatorul înainte de a trimite cererea.'
       },
       {
-        q: 'Oferiti transport refrigerat?',
+        q: 'Oferiți transport refrigerat?',
         a: 'Verifică dacă serviciul necesar poate fi selectat în formular și discută cerințele speciale direct cu transportatorul. Nu presupune că vehicule sau certificări specifice sunt disponibile.'
       },
       {

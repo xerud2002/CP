@@ -15,7 +15,7 @@ const contactMethods = [
     icon: MailIcon,
     title: 'Email',
     value: CONTACT_INFO.email,
-    description: 'Răspundem în 24-48 ore',
+    description: 'Scrie-ne oricând; nu există un termen fix de răspuns',
     action: 'mailto:contact@curierulperfect.com',
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
@@ -26,8 +26,8 @@ const contactMethods = [
   {
     icon: ChatIcon,
     title: 'WhatsApp',
-    value: 'Mesaj rapid',
-    description: 'Contact direct pentru urgențe',
+    value: 'Scrie un mesaj',
+    description: 'Contact pentru întrebări generale',
     action: 'https://wa.me/447880312621',
     color: 'text-emerald-400',
     bg: 'bg-emerald-500/10',
@@ -255,26 +255,26 @@ export default function SuportClientPage() {
               <BellIcon className="w-5 h-5 text-red-400" />
             </div>
             <div>
-              <h4 className="text-white font-bold mb-2">Protecția ta este prioritatea noastră</h4>
+              <h4 className="text-white font-bold mb-2">Ai o problemă cu platforma?</h4>
               <p className="text-gray-300 text-sm mb-3">
-                Dacă ai întâmpinat o situație neplăcută, te rugăm să ne contactezi imediat. Fiecare sesizare este tratată cu seriozitate și confidențialitate.
+                Ne poți scrie despre cont sau despre folosirea platformei. Pentru probleme legate de transport, contactează direct transportatorul și consultă înțelegerea dintre voi.
               </p>
               <ul className="space-y-1.5 text-gray-300 text-sm">
                 <li className="flex items-start gap-2">
                   <span className="text-red-400 mt-0.5">•</span>
-                  <span>Toate raportările sunt investigate în maxim 24 de ore</span>
+                  <span>Include numărul comenzii și detalii clare, dacă este cazul</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-orange-400 mt-0.5">•</span>
-                  <span>Identitatea ta rămâne protejată pe toată durata investigației</span>
+                  <span>Nu trimite informații personale care nu sunt necesare solicitării</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-yellow-400 mt-0.5">•</span>
-                  <span>Curieri cu comportament inadecvat pot fi suspendați sau eliminați permanent</span>
+                  <span>Poți semnala echipei comportamente sau conținut care încalcă regulile platformei</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 mt-0.5">•</span>
-                  <span>Oferim suport complet pentru recuperarea prejudiciilor în cazuri dovedite</span>
+                  <span>Nu soluționăm cereri de despăgubire pentru transporturile efectuate de terți</span>
                 </li>
               </ul>
             </div>

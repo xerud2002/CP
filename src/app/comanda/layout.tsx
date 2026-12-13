@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Comandă Transport',
-  description: 'Creează o comandă de transport pentru colete, plicuri, persoane sau alte servicii. Transport rapid și sigur în Europa cu curieri verificați.',
+  title: 'Publică o cerere de transport',
+  description: 'Completează o cerere pentru colete, plicuri, mobilă, transport persoane sau alt serviciu disponibil. Transportatorii interesați te pot contacta prin chat.',
   keywords: 'comandă transport, transport colete, transport plicuri, transport persoane, transport Europa, comandă curier',
   openGraph: {
     images: ['/opengraph-image'],
-    title: 'Comandă Transport | Curierul Perfect',
-    description: 'Creează o comandă de transport pentru colete, plicuri, persoane sau alte servicii în Europa.',
+    title: 'Publică o cerere de transport | Curierul Perfect',
+    description: 'Descrie serviciul și ruta dorite; discută direct cu transportatorii care răspund.',
     type: 'website',
   },
   alternates: {

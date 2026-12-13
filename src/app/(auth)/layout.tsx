@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Autentificare",
-  description: "Autentificare Curierul Perfect - Marketplace curierat european pentru transport colete, plicuri, persoane, mobilă, electronice, animale, platformă și tractări auto în toată Europa.",
+  description: "Autentifică-te sau creează un cont pentru a publica cereri de transport, discuta prin chat ori gestiona profilul de transportator.",
   keywords: [
     "autentificare curier",
     "login transport",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: ['/opengraph-image'],
     title: "Autentificare - Curierul Perfect",
-    description: "Transport complet în Europa: colete, plicuri, persoane, mobilă, electronice, animale, platformă și tractări auto.",
+    description: "Intră în contul Curierul Perfect pentru a gestiona cereri, mesaje și profilul tău.",
     type: "website",
     locale: "ro_RO",
   },

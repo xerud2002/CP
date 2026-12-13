@@ -18,125 +18,124 @@ export default function TermeniPage() {
           <div className="card p-8 mb-6">
             <h2 className="text-2xl font-bold text-white mb-4">1. Ce este Curierul Perfect?</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Salut! Bine ai venit pe Curierul Perfect - un loc unde românii conectează rapid cu transportatori verificați, fie că ai un colet de trimis din București în Cluj, fie că muți mobilă sau trimiți un pachet în Anglia.
+              Curierul Perfect este o platformă prin care clienții pot publica cereri de transport, iar transportatorii interesați pot discuta detaliile direct cu aceștia. Serviciile și disponibilitatea diferă în funcție de rută și de transportator.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Folosind platforma noastră, înseamnă că ești OK cu regulile de aici. Dacă ceva nu-ți convine, ne pare rău - dar mai bine să nu o folosești decât să fii nemulțumit după.
+              Prin folosirea platformei, accepți regulile de utilizare prezentate pe această pagină. Citește-le înainte de a crea un cont sau de a publica o cerere.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
             <h2 className="text-2xl font-bold text-white mb-4">2. Cum funcționează treaba?</h2>
-            <p className="text-gray-300 mb-4">În esență, noi facem legătura. Tu (clientul) spui ce trebuie transportat, curierii îți dau prețuri, tu alegi pe cel care ți se potrivește.</p>
+            <p className="text-gray-300 mb-4">Platforma facilitează publicarea cererilor și comunicarea dintre clienți și transportatori. Detaliile și condițiile transportului se stabilesc direct între aceștia.</p>
             <ul className="space-y-3 text-gray-300">
-              <li><strong className="text-white">Clienții</strong> plasează comenzi - de la colete mici până la mutări complete sau transporturi internaționale</li>
-              <li><strong className="text-white">Curierii</strong> sunt transportatorii verificați care lucrează prin platformă (inclusiv firme cu kamioni și persoane fizice autorizate)</li>
-              <li><strong className="text-white">Platforma</strong> pune la dispoziție chat-ul, sistemul de recenzii, și verificarea documentelor curierilor</li>
+              <li><strong className="text-white">Clienții</strong> publică cereri cu serviciul, ruta și detaliile relevante pentru transport.</li>
+              <li><strong className="text-white">Transportatorii</strong> pot consulta cererile eligibile și îi pot contacta pe clienți prin chat.</li>
+              <li><strong className="text-white">Platforma</strong> oferă instrumente de comunicare și verificarea documentelor solicitate pentru conturile de transportator.</li>
             </ul>
             <p className="text-gray-300 mt-4">
-              <strong className="text-orange-400">Atenție:</strong> Noi doar intermediem - contractul de transport se face între tine și curier. Dacă se sparge ceva sau întârzie, discuția e direct cu el, nu cu noi.
+              <strong className="text-orange-400">Important:</strong> Curierul Perfect nu efectuează transportul și nu procesează plățile. Insigna „Verificat” indică aprobarea documentelor solicitate pentru cont; nu este un rating și nu garantează un anumit transport.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
             <h2 className="text-2xl font-bold text-white mb-4">3. Cont și înregistrare</h2>
             <p className="text-gray-300 mb-4">
-              Ca să folosești platforma trebuie cont. Simplu: email, parolă, câteva date de bază. E responsabilitatea ta să păstrezi parola în siguranță - dacă cineva intră în contul tău și comandă transport pentru 50 de frigidere, problema e a ta, nu a noastră.
+              Pentru anumite funcții ai nevoie de un cont. Păstrează datele de autentificare în siguranță și anunță-ne dacă observi acces neautorizat la cont.
             </p>
-            <p className="text-gray-300">Trebuie să ai peste 18 ani și să dai date reale. Dacă te prinde cineva că ai pus nume fals sau vârsta mincinoasă, îți închidem contul fără preaviz.</p>
+            <p className="text-gray-300">Trebuie să ai cel puțin 18 ani și să furnizezi informații corecte. Furnizarea unor date false poate duce la suspendarea sau închiderea contului.</p>
           </div>
 
           <div className="card p-8 mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">4. Ce trebuie să faci ca și client</h2>
-            <p className="text-gray-300 mb-4">Când comanzi un transport, e responsabilitatea ta să:</p>
+            <h2 className="text-2xl font-bold text-white mb-4">4. Responsabilitățile clientului</h2>
+            <p className="text-gray-300 mb-4">Când publici o cerere de transport, oferă informații exacte și clarifică direct cu transportatorul:</p>
             <ul className="space-y-2 text-gray-300">
-              <li>• Descrii corect ce transporti - dimensiuni, greutate, fragilitate. Dacă zici că e un colet mic și apare frigiderul, nu merge.</li>
-              <li>• Fii prezent la ora stabilită. Curierii au și alte transporturi - dacă pierzi 2 ore din timpul lor, e posibil să plătești penalizare.</li>
-              <li>• Dacă trimiți ceva valoros (electronice, documente importante), spune-i curierului din start. Majoritatea au asigurare suplimentară disponibilă.</li>
-              <li>• Respectă prețul negociat. Dacă v-ați înțeles pe 200 lei pentru București-Brașov, nu te răzgândi la ridicare că dai doar 150.</li>
-              <li>• Nu trimite lucruri ilegale sau periculoase (arme, droguri, substanțe inflamabile). Dacă o faci, riști și tu și curieru probleme serioase.</li>
+              <li>• Descrie bunurile sau serviciul, inclusiv dimensiunile, greutatea și cerințele speciale.</li>
+              <li>• Confirmă data, intervalul de ridicare, adresele și orice condiții de acces.</li>
+              <li>• Declară dinainte bunurile fragile sau valoroase și întreabă ce asigurare, dacă există, se aplică.</li>
+              <li>• Stabilește în scris condițiile transportului și modalitatea de plată direct cu transportatorul.</li>
+              <li>• Nu publica cereri pentru bunuri interzise sau periculoase și respectă regulile aplicabile rutei.</li>
             </ul>
           </div>
 
           <div className="card p-8 mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">5. Ce trebuie să facă curierii</h2>
-            <p className="text-gray-300 mb-4">Transportatorii care lucrează prin platformă trebuie:</p>
+            <h2 className="text-2xl font-bold text-white mb-4">5. Responsabilitățile transportatorilor</h2>
+            <p className="text-gray-300 mb-4">Transportatorii care folosesc platforma trebuie:</p>
             <ul className="space-y-2 text-gray-300">
-              <li>• Să aibă acte în regulă: CI/pașaport, RCA valabil, certificat înmatriculare dacă folosesc mașina/dubița proprie</li>
-              <li>• Să se comporte profesionist - fără limbaj nepotrivit sau comportament agresiv</li>
-              <li>• Să respecte termenul de livrare agreat. Dacă întârzie din motive obiective (trafic, vamă), să anunțe clientul din timp</li>
-              <li>• Să aibă grijă de colet - dacă se sparge ceva din neglijență, răspund ei</li>
-              <li>• Să comunice deschis. Dacă nu pot prelua comanda, să spună din timp, nu cu 10 minute înainte.</li>
+              <li>• Să încarce documentele solicitate pentru serviciile oferite și să le mențină valabile.</li>
+              <li>• Să comunice respectuos și să nu intimideze sau hărțuiască alți utilizatori.</li>
+              <li>• Să respecte condițiile de transport stabilite direct cu clientul și să comunice schimbările relevante.</li>
+              <li>• Să ofere informații corecte despre serviciul, vehiculul și asigurarea aplicabilă.</li>
             </ul>
             <p className="text-gray-300 mt-4">
-              Curierii care strâng recenzii negative repetate sau au comportament inadecvat vor fi scoși de pe platformă.
+              Platforma nu are în prezent recenzii sau rating public. Conturile pot fi analizate dacă sunt raportate încălcări ale regulilor platformei sau comportamente inadecvate.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">6. Banii - cum se plătește?</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">6. Plăți pentru transport</h2>
             <p className="text-gray-300 mb-4">
-              <strong className="text-white">Important:</strong> Platforma e gratis pentru clienți. Zero comision de la tine.
+              <strong className="text-white">Important:</strong> Publicarea cererilor este gratuită pentru clienți. Curierul Perfect nu procesează plata transportului.
             </p>
             <p className="text-gray-300 mb-4">
-              Prețul îl negociezi direct cu curieru. Cash la ridicare, transfer bancar, Revolut - cum vă înțelegeți voi doi. Noi nu procesăm plăți și nu luăm comision de la clienți.
+              Stabilește direct cu transportatorul prețul, metoda de plată și documentele aferente. Curierul Perfect nu încasează plata pentru transport.
             </p>
             <p className="text-gray-300">
-              Dacă curieru e firmă, poate să-ți dea factură. Dacă e persoană fizică autorizată (PFA), la fel. Dacă lucrează „pe negru&rdquo; (deși nu recomandăm), asta e între voi.
+              Întreabă transportatorul ce documente de plată sau transport poate furniza pentru serviciul convenit și verifică cerințele aplicabile situației tale.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">7. Anulări și schimbări de planuri</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">7. Modificarea sau anularea unei cereri</h2>
             <p className="text-gray-300 mb-4">
-              <strong className="text-white">Înainte să accepte vreun curier:</strong> Anulezi când vrei, fără penalizare.
+              <strong className="text-white">Cât timp cererea este „Nouă”:</strong> O poți modifica sau șterge din platformă.
             </p>
             <p className="text-gray-300 mb-4">
-              <strong className="text-white">După ce a acceptat cineva:</strong> Aici se complică. Dacă curieru și-a făcut deja planuri (a refuzat alte comenzi, și-a schimbat ruta), e dreptul lui să ceară compensație. Discutați amiabil - majoritatea sunt oameni de treabă și înțeleg că se întâmplă.
+              <strong className="text-white">După primul mesaj al unui transportator:</strong> Cererea trece în starea „În lucru” și nu mai poate fi modificată sau ștearsă din platformă. Pentru anulare ori schimbări, discută direct cu transportatorul și verifică înțelegerea dintre voi.
             </p>
             <p className="text-gray-300">
-              <strong className="text-white">Schimbări de rută sau dată:</strong> Dacă te răzgândești pe drum (de exemplu, în loc de Cluj vrei la Sibiu), discuți cu curieru și ajustați prețul dacă e cazul. Nu-l lua prin surprindere.
+              <strong className="text-white">Schimbări de rută sau dată:</strong> Informează transportatorul cât mai curând și confirmă împreună orice modificare a condițiilor.
             </p>
           </div>
 
           <div className="card p-8 mb-6 bg-orange-500/10 border-orange-500/30">
-            <h2 className="text-2xl font-bold text-white mb-4">8. Cine răspunde dacă se strică/pierde ceva?</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">8. Probleme în timpul transportului</h2>
             <p className="text-gray-300 mb-4">
-              <strong className="text-orange-400">Asta e cea mai importantă secțiune - citește-o cu atenție!</strong>
+              <strong className="text-orange-400">Citește cu atenție informațiile despre responsabilități și asigurare.</strong>
             </p>
             <p className="text-gray-300 mb-4">
-              Curierul Perfect e doar platformă de intermediere. Nu suntem noi șoferii, nu noi transportăm. Deci:
+              Curierul Perfect facilitează publicarea cererilor și comunicarea; transportul este efectuat de transportatorul ales. Situațiile legate de o cursă trebuie discutate cu acesta, iar răspunderea depinde de înțelegerea dintre părți și de regulile aplicabile.
             </p>
             <ul className="space-y-2 text-gray-300 mb-4">
-              <li>• Dacă se pierde/strică coletul, răspunderea e 100% a curierului</li>
-              <li>• Dacă întârzie, discuți cu curieru, nu cu noi</li>
-              <li>• Dacă curieru dispare cu marfa (sper să nu se întâmple niciodată), faci plângere la poliție și contactezi asigurarea lui</li>
+              <li>• Pentru pierdere sau deteriorare, contactează transportatorul și verifică termenii conveniți și acoperirea de asigurare aplicabilă.</li>
+              <li>• Pentru întârzieri sau schimbări de program, discută direct cu transportatorul.</li>
+              <li>• Dacă suspectezi o faptă ilegală, contactează autoritățile competente.</li>
             </ul>
             <p className="text-gray-300 mb-4">
-              <strong className="text-white">Ce putem face noi:</strong> Te ajutăm să mediezi conflictul, dăm datele curierului la cerere (dacă e nevoie de instanță), îi ștergem contul dacă se dovedește că a fost în neregulă.
+              <strong className="text-white">Ce poate face platforma:</strong> Poți semnala echipei o problemă legată de cont sau de folosirea platformei. Curierul Perfect nu mediază litigiile de transport și nu garantează recuperarea bunurilor sau a sumelor.
             </p>
             <p className="text-gray-300">
-              <strong className="text-white">Ce NU putem face:</strong> Să-ți dăm noi bani înapoi. Nu suntem asigurare și nu avem cum să despăgubim pentru lucruri pe care nu le-am transportat noi.
+              <strong className="text-white">Plăți și despăgubiri:</strong> Curierul Perfect nu încasează plata transportului și nu oferă despăgubiri pentru bunuri transportate de terți.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">9. Asigurări - ia-le în serios</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">9. Asigurare și bunuri transportate</h2>
             <p className="text-gray-300 mb-4">
-              Majoritatea curierilor au asigurare RCA (obligatorie). Unii au și Casco. Pentru transporturi valoroase (mobilă scumpă, electronice, opere de artă), întreabă curieru dacă are asigurare de marfă.
+              Nu presupune că asigurarea vehiculului acoperă bunurile transportate. Întreabă transportatorul ce tip de poliță se aplică, ce bunuri și valori acoperă și care sunt limitele și excluderile.
             </p>
             <p className="text-gray-300">
-              Dacă trimiți ceva foarte valoros și curieru nu are asigurare suficientă, asigură-l tu. Costă câțiva zeci de lei și te scapă de potențiale dureri de cap.
+              Pentru bunuri valoroase, clarifică aceste condiții înainte de predare și verifică dacă ai nevoie de o asigurare separată.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">10. Drepturile noastre (și ale tale)</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">10. Conținutul platformei și datele personale</h2>
             <p className="text-gray-300 mb-4">
-              Logo-ul Curierul Perfect, design-ul site-ului, textele de aici - toate sunt ale noastre. Nu le poți copia sau folosi pentru alte chestii fără acordul nostru scris.
+              Logo-ul Curierul Perfect, elementele vizuale și textele platformei nu pot fi reproduse sau folosite fără acordul scris.
             </p>
             <p className="text-gray-300">
-              Pe de altă parte, datele tale personale sunt ale tale. Le folosim doar pentru funcționarea platformei, nu le vindem la terti. Vezi mai multe detalii în <a href="/confidentialitate" className="text-orange-400 hover:underline">Politica de Confidențialitate</a>.
+              Informații despre datele personale folosite de proiect și furnizorii tehnici se găsesc în <a href="/confidentialitate" className="text-orange-400 hover:underline">Politica de Confidențialitate</a>.
             </p>
           </div>
 
@@ -147,45 +146,41 @@ export default function TermeniPage() {
               <li>• Încalci în mod repetat regulile de aici</li>
               <li>• Dai date false sau încerci să înșeli alți utilizatori</li>
               <li>• Ai comportament abuziv - insulți, ameninți, hărțuiești alte persoane</li>
-              <li>• Folosești platforma pentru chestii ilegale</li>
-              <li>• Acumulezi review-uri foarte proaste și nu faci nimic să remediezi situația</li>
+              <li>• Folosești platforma pentru activități ilegale</li>
             </ul>
             <p className="text-gray-300 mt-4">
-              În general, preferăm să rezolvăm problemele amiabil. Dar dacă ești problematic în mod repetat, îți dăm block fără discuții.
+              Accesul la cont poate fi suspendat sau închis în situațiile descrise mai sus, în conformitate cu regulile platformei.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
             <h2 className="text-2xl font-bold text-white mb-4">12. Putem schimba regulile?</h2>
             <p className="text-gray-300 mb-4">
-              Da, putem. Dacă facem modificări mari, te anunțăm prin email sau notificare pe site. Dacă continui să folosești platforma după modificări, înseamnă că le accepți.
+              Putem actualiza acești termeni. Pentru modificări relevante, vom publica versiunea actualizată pe această pagină sau vom folosi notificările disponibile în platformă.
             </p>
             <p className="text-gray-300">
-              Dacă nu-ți plac noile reguli, îmi pare rău - dar ai dreptul să-ți ștergi contul oricând.
+              Dacă nu dorești să folosești platforma în baza termenilor actualizați, poți înceta utilizarea și poți solicita închiderea contului.
             </p>
           </div>
 
           <div className="card p-8 mb-6">
             <h2 className="text-2xl font-bold text-white mb-4">13. Legea și jurisdicția</h2>
             <p className="text-gray-300 mb-4">
-              Platforma e înregistrată în Regatul Unit, deci se aplică legile britanice. Dacă avem probleme serioase care ajung la instanță, se rezolvă în UK.
-            </p>
-            <p className="text-gray-300">
-              Dar sincer, n-am avut nevoie până acum și sper să nu avem niciodată. Preferăm să rezolvăm totul prin discuții civilizate.
+              Curierul Perfect este în prezent un proiect personal. Entitatea juridică, legea aplicabilă și instanțele competente nu sunt confirmate în această versiune; aceste informații trebuie verificate înainte ca pagina să fie folosită ca document juridic pentru un serviciu comercial.
             </p>
           </div>
 
           <div className="card p-8 bg-linear-to-br from-orange-500/10 to-amber-500/5 border-orange-500/30">
             <h2 className="text-2xl font-bold text-white mb-4">14. Ai întrebări sau probleme?</h2>
             <p className="text-gray-300 mb-4">
-              Dacă ceva din documentul ăsta nu-i clar, sau ai patanias cu o comandă, scrie-ne:
+              Dacă ai întrebări despre folosirea platformei sau despre acești termeni, ne poți scrie:
             </p>
             <div className="space-y-2 text-gray-300">
               <p><strong className="text-white">Email:</strong> <a href="mailto:contact@curierulperfect.com" className="text-orange-400 hover:underline">contact@curierulperfect.com</a></p>
-              <p><strong className="text-white">WhatsApp:</strong> <a href="https://wa.me/447880312621" className="text-orange-400 hover:underline">+44 7880 312621</a></p>
+              <p><a href="https://wa.me/447880312621" className="text-orange-400 hover:underline">Scrie-ne pe WhatsApp</a></p>
             </div>
             <p className="text-gray-300 mt-4">
-              De obicei răspundem în maxim 24h (mai repede dacă e urgent). Suntem oameni, nu roboți - așa că vorbește liber.
+              Menționează pagina sau funcția la care te referi. Timpul de răspuns poate varia.
             </p>
           </div>
 

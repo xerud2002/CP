@@ -28,13 +28,13 @@ export default function DevinoPartenerPage() {
             <span className="text-center">Cererile și comunicarea într-un singur loc</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
-            <span className="bg-linear-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">Devino Curier</span> <span className="bg-linear-to-r from-emerald-400 via-teal-400 to-green-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(52,211,153,0.5))]">Partner</span>
+            <span className="bg-linear-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">Devino</span>{' '}<span className="bg-linear-to-r from-emerald-400 via-teal-400 to-green-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(52,211,153,0.5))]">partener de transport</span>
           </h1>
           <p className="text-base sm:text-xl lg:text-2xl text-gray-300 mb-3 sm:mb-4 leading-relaxed max-w-2xl mx-auto">
-            Creează un profil de transportator
+            Creează un profil, selectează serviciile oferite și discută direct cu clienții interesați de cererile tale.
           </p>
           <p className="text-sm sm:text-base lg:text-lg text-gray-400 mb-8 sm:mb-10 max-w-xl mx-auto leading-relaxed">
-            Cereri de transport • Profil de servicii • Chat direct
+            Cereri disponibile • Profil de servicii • Chat direct
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link href="/register?role=curier" className="relative group/btn inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-lg min-h-12 rounded-xl font-semibold overflow-hidden transition-all hover:scale-105 active:scale-95">
@@ -205,7 +205,7 @@ export default function DevinoPartenerPage() {
               },
               { 
                 title: 'Telefon & Email activ', 
-                desc: 'Pentru comunicare rapidă cu clienții',
+                desc: 'Discută cu clienții în chatul asociat cererilor',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                     <rect x="4" y="2" width="16" height="20" rx="3" className="fill-orange-500/20"/>
@@ -237,8 +237,7 @@ export default function DevinoPartenerPage() {
               <div>
                 <h4 className="font-semibold text-white text-sm sm:text-base mb-1.5 sm:mb-2">📋 Notă importantă</h4>
                 <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                  Toate documentele sunt verificate de echipa noastră pentru a asigura siguranța clienților. 
-                  Vei primi email de confirmare când contul e aprobat.
+                  Un administrator verifică documentele solicitate pentru cont. Starea verificării apare în cont; aprobarea documentelor nu garantează colaborări sau un anumit rezultat al transportului.
                 </p>
               </div>
             </div>
@@ -251,7 +250,7 @@ export default function DevinoPartenerPage() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Cum funcționează?</h2>
-            <p className="text-gray-400 text-lg">4 pași simpli până la prima comandă</p>
+            <p className="text-gray-400 text-lg">De la înregistrare la cererile disponibile în cont</p>
           </div>
           <div className="space-y-6">
             {[
@@ -270,7 +269,7 @@ export default function DevinoPartenerPage() {
               { 
                 step: '2', 
                 title: 'Verificăm documentele', 
-                desc: 'Echipa noastră verifică identitatea și documentele vehiculului pentru siguranța platformei. Primești email de confirmare când ești aprobat.', 
+                desc: 'Un administrator verifică documentele solicitate, iar starea verificării este afișată în cont.', 
                 time: 'După verificare',
                 icon: (
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
@@ -342,7 +341,7 @@ export default function DevinoPartenerPage() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Întrebări frecvente</h2>
-            <p className="text-gray-400 text-lg">Răspunsuri rapide la cele mai comune întrebări</p>
+            <p className="text-gray-400 text-lg">Răspunsuri la întrebări frecvente despre cont și verificare</p>
           </div>
           <div className="space-y-4">
             {[
@@ -389,7 +388,7 @@ export default function DevinoPartenerPage() {
               },
               { 
                 q: 'Ce servicii pot oferi?', 
-                a: 'Colete, plicuri, mobilă, electronice, transport persoane, platformă auto, tractări, animale de companie și marfă perisabilă. Alegi serviciile care ți se potrivesc.',
+                a: 'Poți selecta serviciile disponibile în profil: colete, plicuri, mobilă, electronice, transport persoane, platformă auto, tractări, animale de companie și paleți. Disponibilitatea cererilor depinde de rutele și serviciile solicitate de clienți.',
                 icon: (
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                     <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" className="fill-orange-500/30"/>
@@ -399,7 +398,7 @@ export default function DevinoPartenerPage() {
               },
               { 
                 q: 'Trebuie să am firmă?', 
-                a: 'Nu obligatoriu. Poți lucra ca persoană fizică autorizată (PFA) sau SRL, dar și fără firmă. Important e să ai documente valide pentru vehicul și asigurare RCA.',
+                a: 'Cerințele legale depind de serviciul oferit și de situația ta. Verifică obligațiile aplicabile activității tale și lista documentelor solicitate în pagina de verificare.',
                 icon: (
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                     <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" className="fill-orange-500/30"/>
@@ -447,7 +446,7 @@ export default function DevinoPartenerPage() {
             <span>Profil de transportator și comunicare prin chat</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            Gata să începi <span className="text-gradient">câștigurile</span>?
+            Gata să-ți creezi <span className="text-gradient">profilul de transportator</span>?
           </h2>
           <p className="text-xl text-gray-300 mb-4">
             Alătură-te platformei de transport pentru europeni.
@@ -476,7 +475,7 @@ export default function DevinoPartenerPage() {
               <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <span>Verificare sigură</span>
+              <span>Verificarea documentelor</span>
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">

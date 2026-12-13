@@ -25,7 +25,7 @@ const serviceTypes = [
     kgOnly: true,
     hasSubOptions: true,
     subOptions: [
-      { value: 'express', label: 'Express', description: 'Livrare urgentă 24-48h', color: 'text-yellow-400', bgColor: 'bg-yellow-500/20' },
+      { value: 'express', label: 'Express', description: 'Termenul se confirmă direct cu clientul', color: 'text-yellow-400', bgColor: 'bg-yellow-500/20' },
       { value: 'frigo', label: 'Frigorific', description: 'Transport refrigerat', color: 'text-sky-400', bgColor: 'bg-sky-500/20' },
       { value: 'fragil', label: 'Fragil', description: 'Manipulare atentă', color: 'text-rose-400', bgColor: 'bg-rose-500/20' },
       { value: 'door2door', label: 'Door to Door', description: 'Ridicare și livrare la adresă', color: 'text-emerald-400', bgColor: 'bg-emerald-500/20' },

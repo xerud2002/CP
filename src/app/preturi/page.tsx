@@ -18,27 +18,27 @@ export default function PlatformDetailsPage() {
       <section className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <h1 className="text-3xl font-bold text-white sm:text-4xl">
-            Cum funcționează platforma
+            Prețuri și costuri de transport
           </h1>
           <p className="mt-4 max-w-3xl text-gray-300">
-            Curierul Perfect ajută clienții să publice cereri de transport și să comunice cu
-            transportatorii interesați. Completează formularul și autentifică-te pentru a trimite
-            cererea.
+            Publicarea cererii este gratuită pentru clienți, iar Curierul Perfect nu percepe comision
+            din transport. Costul, plata și celelalte condiții se stabilesc direct între client și
+            transportator.
           </p>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
               {
-                title: 'Descrie cererea',
-                description: 'Alege serviciul și completează ruta și detaliile solicitate în formular.',
+                title: 'Publici gratuit o cerere',
+                description: 'Alegi serviciul și ruta, apoi descrii ce ai nevoie în formular.',
               },
               {
-                title: 'Discută prin chat',
-                description: 'Transportatorii eligibili pot contacta clientul pentru a clarifica cerințele.',
+                title: 'Primești răspunsuri în chat',
+                description: 'Transportatorii interesați pot să-ți scrie pentru a clarifica cerințele.',
               },
               {
-                title: 'Verifică informațiile',
-                description: 'Consultă profilul disponibil și confirmă direct condițiile înainte de a lua o decizie.',
+                title: 'Stabiliți costul direct',
+                description: 'Verifică profilul și discută cu transportatorul despre preț, plată și condițiile serviciului.',
               },
             ].map((step, index) => (
               <article key={step.title} className="card p-6">
@@ -50,9 +50,10 @@ export default function PlatformDetailsPage() {
           </div>
 
           <div className="mt-8 rounded-xl border border-white/10 bg-slate-800/60 p-6">
-            <h2 className="text-xl font-bold text-white">De reținut</h2>
+            <h2 className="text-xl font-bold text-white">Ce include platforma și cum se stabilește costul</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-gray-300">
-              <li>Plata și condițiile serviciului se stabilesc direct între client și transportator.</li>
+              <li>Nu există o listă de tarife pentru transport pe site; fiecare transportator își comunică direct condițiile.</li>
+              <li>Curierul Perfect nu procesează plățile pentru servicii de transport.</li>
               <li>Platforma nu procesează plăți și nu oferă în prezent recenzii sau rating public.</li>
               <li>Marcajul de verificare indică aprobarea documentelor contului, nu garantează un anumit serviciu.</li>
               <li>Disponibilitatea depinde de transportatorii activi pentru ruta și serviciul ales.</li>

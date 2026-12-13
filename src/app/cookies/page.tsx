@@ -41,13 +41,13 @@ export default function CookiesPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            Transparență totală
+            Preferințe de stocare
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Politica <span className="text-gradient">Cookies</span>
           </h1>
           <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
-            Află ce cookies folosim și cum îți poți gestiona preferințele
+            Află ce stocare în browser și cookies utilizează platforma și gestionează preferințele de analiză
           </p>
           <p className="text-gray-500 text-sm mt-4">Ultima actualizare: 29 Decembrie 2025</p>
         </div>
@@ -64,10 +64,9 @@ export default function CookiesPage() {
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">Ce sunt cookies?</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">Cookies și stocarea în browser</h2>
                 <p className="text-gray-300 leading-relaxed">
-                  Cookies sunt fișiere text mici stocate pe dispozitivul tău când vizitezi un site web. 
-                  Ele ne ajută să îți oferim o experiență personalizată, să te menținem autentificat și să îmbunătățim platforma pe baza statisticilor de utilizare.
+                  Cookies sunt fișiere text salvate de site-uri în browser. Curierul Perfect folosește și stocarea locală a browserului pentru preferințele de consimțământ și autentificare; acestea nu sunt cookies.
                 </p>
               </div>
             </div>
@@ -75,7 +74,7 @@ export default function CookiesPage() {
 
           {/* Cookie Types */}
           <div className="card p-6 sm:p-8 mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Tipuri de cookies folosite</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Categorii de stocare și cookies</h2>
             
             <div className="space-y-4 sm:space-y-6">
               {/* Essential */}
@@ -88,26 +87,12 @@ export default function CookiesPage() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <h3 className="text-lg font-semibold text-white">Cookies Esențiale</h3>
-                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-400">Obligatorii</span>
+                      <h3 className="text-lg font-semibold text-white">Stocare necesară în browser</h3>
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-400">Pentru funcționare</span>
                     </div>
                     <p className="text-gray-400 text-sm mb-3">
-                      Necesare pentru funcționarea de bază a platformei. Fără acestea nu te poți autentifica sau folosi serviciile.
+                      Preferințele sunt salvate în localStorage. Firebase Authentication folosește IndexedDB sau altă stocare disponibilă în browser pentru sesiunea de autentificare.
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                      <div className="p-2 rounded-lg bg-slate-800/50">
-                        <span className="text-gray-500">Cookie:</span>
-                        <span className="text-gray-300 ml-1">authToken, session</span>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-800/50">
-                        <span className="text-gray-500">Scop:</span>
-                        <span className="text-gray-300 ml-1">Autentificare</span>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-800/50">
-                        <span className="text-gray-500">Expirare:</span>
-                        <span className="text-gray-300 ml-1">7-30 zile</span>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -126,9 +111,9 @@ export default function CookiesPage() {
                       <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-blue-500/20 text-blue-400">Opționale</span>
                     </div>
                     <p className="text-gray-400 text-sm mb-3">
-                      Google Analytics 4 - ne ajută să înțelegem cum folosești platforma pentru a o îmbunătăți. Datele sunt anonimizate.
+                      Google Analytics 4 poate încărca cookies de analiză numai dacă activezi această categorie și serviciul este configurat pentru site.
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       <div className="p-2 rounded-lg bg-slate-800/50">
                         <span className="text-gray-500">Cookie:</span>
                         <span className="text-gray-300 ml-1">_ga, _ga_*, _gid</span>
@@ -136,10 +121,6 @@ export default function CookiesPage() {
                       <div className="p-2 rounded-lg bg-slate-800/50">
                         <span className="text-gray-500">Furnizor:</span>
                         <span className="text-gray-300 ml-1">Google</span>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-800/50">
-                        <span className="text-gray-500">Expirare:</span>
-                        <span className="text-gray-300 ml-1">24h - 2 ani</span>
                       </div>
                     </div>
                   </div>
@@ -196,7 +177,7 @@ export default function CookiesPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white text-sm sm:text-base">Cookies Esențiale</h3>
+                    <h3 className="font-semibold text-white text-sm sm:text-base">Stocare necesară</h3>
                     <p className="text-xs text-gray-500">Necesare pentru funcționare</p>
                   </div>
                 </div>
@@ -215,7 +196,7 @@ export default function CookiesPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-white text-sm sm:text-base">Google Analytics</h3>
-                    <p className="text-xs text-gray-500">Statistici anonime</p>
+                    <p className="text-xs text-gray-500">Statistici de utilizare</p>
                   </div>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
@@ -321,7 +302,7 @@ export default function CookiesPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
                 <p className="text-amber-300 text-sm">
-                  <strong>Atenție:</strong> Blocarea cookies esențiale poate afecta funcționarea platformei (ex: nu te poți autentifica).
+                  <strong>Atenție:</strong> Blocarea sau ștergerea stocării din browser poate afecta autentificarea și păstrarea preferințelor.
                 </p>
               </div>
             </div>
@@ -338,28 +319,28 @@ export default function CookiesPage() {
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">Google Analytics și confidențialitate</h2>
                 <p className="text-gray-400 mb-4">
-                  Folosim Google Analytics 4 (GA4) pentru a înțelege cum interacționezi cu platforma. Datele sunt anonimizate.
+                  Google Analytics 4 se încarcă doar dacă ai activat analiza în preferințe și există o configurație GA pentru site.
                 </p>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-start gap-2">
                     <svg className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span><strong className="text-white">IP anonimizat:</strong> Nu vedem adresa ta IP completă</span>
+                    <span><strong className="text-white">Consimțământ:</strong> Analiza este dezactivată până când o activezi din preferințe</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span><strong className="text-white">Fără date personale:</strong> GA4 nu primește nume, email sau telefon</span>
+                    <span><strong className="text-white">Evenimente:</strong> Evenimentele personalizate ale site-ului nu includ câmpurile completate în formularul de contact</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span><strong className="text-white">Opt-out:</strong> Dezactivează din setări sau instalează{' '}
+                    <span><strong className="text-white">Furnizor:</strong> Google procesează datele conform propriilor termeni și setări de confidențialitate.{' '}
                       <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline">
-                        GA Opt-out Add-on
+                        Opțiuni Google Analytics
                       </a>
                     </span>
                   </li>

@@ -3,10 +3,10 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 
 const gdprFaq = [
-  { q: 'Ce drepturi am conform GDPR?', a: 'Ai 8 drepturi: acces la datele tale, rectificare, ștergere ("dreptul de a fi uitat"), restricționare, portabilitate, opoziție, refuz al deciziilor automate și retragerea consimțământului.' },
-  { q: 'Cum solicit ștergerea contului și a datelor?', a: 'Trimite un email la contact@curierulperfect.com cu subiectul "Solicitare ștergere date GDPR". Procesul durează maxim 30 zile. Anumite date trebuie păstrate pentru obligații legale (facturare).' },
-  { q: 'Cât timp păstrați datele mele?', a: 'Date cont activ: pe durata utilizării. Date comenzi finalizate: 5 ani (obligație contabilă). Date marketing: până când retragi consimțământul.' },
-  { q: 'Distribuiți datele mele către terți?', a: 'Doar către curierul ales (pentru execuția transportului), procesatori de plăți (Stripe), Google Analytics (anonimizat) și Firebase (găzduire). Nu vindem date către terți.' },
+  { q: 'Ce drepturi pot avea asupra datelor mele?', a: 'În funcție de legea aplicabilă, poți avea dreptul să soliciți accesul, corectarea sau ștergerea datelor, să limitezi ori să contești anumite prelucrări și să retragi consimțământul acolo unde acesta este temeiul.' },
+  { q: 'Cum trimit o solicitare despre datele mele?', a: 'Scrie la contact@curierulperfect.com, precizează solicitarea și adresa de email asociată contului. Termenul și procedura aplicabile depind de legea relevantă.' },
+  { q: 'Cât timp sunt păstrate datele?', a: 'Perioadele de păstrare pentru acest proiect nu au fost confirmate. Consultă pagina de confidențialitate și solicită clarificări înainte de a trimite informații sensibile.' },
+  { q: 'Cu cine pot fi partajate datele?', a: 'Datele relevante pot fi vizibile transportatorilor implicați într-o cerere. Aplicația folosește Firebase pentru autentificare, baze de date și stocare, precum și Google Analytics doar dacă este configurat și accepți analiza. Platforma nu procesează plăți pentru transport.' },
 ];
 
 export default function GDPRPage() {
@@ -24,13 +24,13 @@ export default function GDPRPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
-            Conform UK GDPR
+            Informații despre date personale
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Drepturile Tale <span className="text-gradient">GDPR</span>
+            Drepturile Tale <span className="text-gradient">asupra datelor</span>
           </h1>
           <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
-            Ai control deplin asupra datelor tale personale
+            Poți trimite solicitări despre datele personale prin email; procedura depinde de legislația aplicabilă.
           </p>
           <p className="text-gray-500 text-sm mt-4">Ultima actualizare: 30 Decembrie 2025</p>
         </div>
@@ -119,10 +119,10 @@ export default function GDPRPage() {
               <h2 className="text-xl sm:text-2xl font-bold text-white">Cum îți exerciți drepturile?</h2>
             </div>
             <p className="text-gray-300 mb-6">
-              Pentru a-ți exercita oricare dintre drepturile GDPR, ne poți contacta prin email la{' '}
+              Pentru întrebări sau solicitări despre datele tale, ne poți contacta prin email la{' '}
               <a href="mailto:contact@curierulperfect.com" className="text-orange-400 hover:underline font-medium">
                 contact@curierulperfect.com
-              </a>. Vom răspunde în cel mai scurt timp posibil conform UK GDPR.
+              </a>. Entitatea care operează proiectul și jurisdicția aplicabilă nu sunt confirmate în această versiune.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
@@ -130,23 +130,23 @@ export default function GDPRPage() {
                   <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="font-semibold text-white">Gratuit</span>
+                  <span className="font-semibold text-white">Solicitări</span>
                 </div>
-                <p className="text-sm text-gray-400">Prima cerere GDPR este gratuită conform legii.</p>
+                <p className="text-sm text-gray-400">Poți cere informații despre datele asociate contului tău.</p>
               </div>
               <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
                 <div className="flex items-center gap-2 mb-2">
                   <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span className="font-semibold text-white">Răspuns rapid</span>
+                  <span className="font-semibold text-white">Termen de răspuns</span>
                 </div>
-                <p className="text-sm text-gray-400">Procesăm cererile în cel mai scurt timp posibil.</p>
+                <p className="text-sm text-gray-400">Nu este specificat aici; depinde de cerere și de regulile aplicabile.</p>
               </div>
             </div>
           </div>
 
-          {/* Contact DPO */}
+          {/* Contact */}
           <div className="card p-6 sm:p-8 bg-linear-to-br from-orange-500/5 to-purple-500/5 border-orange-500/20">
             <div className="text-center mb-6">
               <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-orange-500/20 to-purple-500/20 border border-orange-500/30 flex items-center justify-center mx-auto mb-4">
@@ -155,9 +155,9 @@ export default function GDPRPage() {
                 </svg>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Contact</h2>
-              <p className="text-gray-400 text-sm">Pentru întrebări despre datele tale sau drepturile GDPR</p>
+              <p className="text-gray-400 text-sm">Pentru întrebări sau solicitări despre datele tale</p>
             </div>
-            <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <div className="grid gap-4 max-w-md mx-auto">
               <a href="mailto:contact@curierulperfect.com" className="flex items-center gap-3 p-4 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition border border-white/5">
                 <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -167,17 +167,6 @@ export default function GDPRPage() {
                 <div>
                   <p className="text-xs text-gray-500">Email</p>
                   <p className="text-white font-semibold text-sm">contact@curierulperfect.com</p>
-                </div>
-              </a>
-              <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition border border-white/5">
-                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500">Autoritate UK</p>
-                  <p className="text-white font-semibold text-sm">ICO (ico.org.uk)</p>
                 </div>
               </a>
             </div>
@@ -195,7 +184,7 @@ export default function GDPRPage() {
         </div>
       </section>
 
-      <FAQSection title="Întrebări despre GDPR și datele tale" items={gdprFaq} />
+      <FAQSection title="Întrebări despre datele tale" items={gdprFaq} />
     </main>
   );
 }

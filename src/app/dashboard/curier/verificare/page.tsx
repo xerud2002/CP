@@ -371,9 +371,7 @@ function VerificarePageContent() {
             <div className="flex-1">
               <h3 className="text-white font-semibold text-lg mb-2">De ce este important să îți verifici contul?</h3>
               <p className="text-gray-300 text-sm leading-relaxed">
-                Contul verificat îți oferă <span className="text-green-400 font-semibold">acces prioritar la comenzi</span> și crește încrederea clienților din toată Europa. 
-                Curierii verificați sunt afișați primii în căutări și primesc <span className="text-green-400 font-semibold">mai multe solicitări de transport</span>. 
-                Cu cât documentele tale sunt la zi, cu atât mai rapid vei putea accepta comenzi și dezvolta afacerea ta pe platformă.
+                Documentele aprobate îți permit să trimiți oferte la cererile care acceptă doar transportatori verificați. Starea verificării apare în cont; aprobarea nu garantează cereri, poziționare prioritară sau colaborări.
               </p>
             </div>
           </div>

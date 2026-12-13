@@ -5,7 +5,7 @@ import FAQSection from '@/components/seo/FAQSection';
 const howItWorksFaq = [
   { q: 'Trebuie să plătesc ca să postez o comandă?', a: 'Nu. Publicarea cererii și discuțiile cu transportatorii sunt gratuite pentru clienți, iar platforma nu percepe comision. Prețul transportului îl stabilești direct cu transportatorul.' },
   { q: 'Cât timp durează să primesc mesaje de la transportatori?', a: 'Nu există un termen garantat. Depinde de rută, perioadă și transportatorii activi pe serviciul ales. O cerere completă, cu detalii clare, îi ajută pe transportatori să răspundă mai ușor.' },
-  { q: 'Pot anula o comandă după ce am acceptat un curier?', a: 'Înainte de ridicarea coletului poți discuta direct cu transportatorul pentru anulare sau modificare. După ridicare, anularea nu mai este posibilă.' },
+  { q: 'Pot modifica sau șterge o cerere după publicare?', a: 'Cât timp cererea are statusul „Nouă”, o poți modifica sau șterge din cont. Când un transportator trimite primul mesaj, cererea trece în statusul „În lucru”; pentru schimbări, discută direct cu transportatorul în chat.' },
   { q: 'Cum aleg transportatorul potrivit?', a: 'Verifică profilul și insigna „Verificat”, apoi pune întrebări în chat: ce vehicul folosește, când pleacă, ce asigurare are și cum se face plata. Platforma nu are în prezent recenzii sau rating public, așa că decizia se bazează pe discuția directă.' },
   { q: 'Sunt verificate documentele curierilor?', a: 'Da. Transportatorii încarcă documente precum actul de identitate sau pașaportul, asigurarea RCA și certificatul de înmatriculare al vehiculului, iar un administrator le verifică înainte de aprobare. Insigna „Verificat” arată că documentele au fost aprobate.' },
   { q: 'Ce fac dacă am o problemă cu transportul?', a: 'Discută mai întâi direct cu transportatorul în chat și păstrează mesajele și fotografiile relevante. Dacă problema nu se rezolvă, semnalează situația echipei Curierul Perfect prin pagina de contact.' },
@@ -22,7 +22,7 @@ export default function CumFunctioneazaPage() {
             <span className="bg-linear-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Cum funcționează</span> <span className="bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">Curierul Perfect</span>?
           </h1>
           <p className="text-xl text-gray-300">
-            Un proces simplu în 5 pași pentru a găsi transportatori în România și Europa
+            Publici cererea, discuți cu transportatorii interesați și alegi direct cu cine colaborezi.
           </p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function CumFunctioneazaPage() {
             {
               step: '01',
               title: 'Creezi comanda',
-              desc: 'Completezi formularul cu detalii despre transport: tipul serviciului, ruta, dimensiuni, data dorită. Durează doar câteva minute.',
+              desc: 'Alegi serviciul, introduci ruta și adaugi detaliile utile despre bunuri, pasageri sau cerințele transportului.',
               time: 'Câteva minute',
               color: 'orange',
               icon: (
@@ -44,7 +44,7 @@ export default function CumFunctioneazaPage() {
             {
               step: '02',
               title: 'Primești mesaje',
-              desc: 'Transportatorii disponibili pe ruta ta văd cererea și îți pot scrie în chat cu propunerile lor.',
+              desc: 'Transportatorii eligibili pentru serviciul și ruta selectate pot consulta cererea și îți pot scrie prin chat.',
               time: 'Variabil',
               color: 'green',
               icon: (
@@ -54,7 +54,7 @@ export default function CumFunctioneazaPage() {
             {
               step: '03',
               title: 'Compari și alegi',
-              desc: 'Citești mesajele, verifici profilul și insigna de verificare, pui întrebări și alegi transportatorul care ți se potrivește.',
+              desc: 'Compari răspunsurile, verifici informațiile din profil și întrebi despre disponibilitate și condiții. Insigna „Verificat” indică aprobarea documentelor contului, nu garantează transportul.',
               time: 'În ritmul tău',
               color: 'blue',
               icon: (
@@ -64,7 +64,7 @@ export default function CumFunctioneazaPage() {
             {
               step: '04',
               title: 'Confirmi detaliile',
-              desc: 'Comunici direct cu transportatorul ales prin chat, negociezi detalii suplimentare dacă e nevoie și confirmi comanda finală.',
+              desc: 'Stabiliți direct prin chat detaliile transportului, inclusiv programul, plata și responsabilitățile fiecăruia.',
               time: 'Instant',
               color: 'purple',
               icon: (
@@ -74,7 +74,7 @@ export default function CumFunctioneazaPage() {
             {
               step: '05',
               title: 'Transportul e realizat',
-              desc: 'Transportatorul ridică și livrează conform acordului. Detaliile ridicării și livrării le stabilești direct în chat, iar la final marchezi comanda ca finalizată.',
+              desc: 'Transportatorul efectuează serviciul conform înțelegerii dintre voi. După finalizare, poți marca cererea ca livrată în cont.',
               time: 'Conform acordului',
               color: 'amber',
               icon: (
@@ -132,17 +132,17 @@ export default function CumFunctioneazaPage() {
             {[
               {
                 title: 'Te înregistrezi',
-                desc: 'Creezi cont, adaugi documentele necesare (CI, asigurare, acte autovehicul) și aștepți verificarea.',
+                desc: 'Creezi cont, completezi profilul și încarci documentele solicitate pentru serviciile pe care le oferi.',
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
               },
               {
                 title: 'Vezi comenzile',
-                desc: 'Accesezi GRATUIT lista cu toate comenzile disponibile, filtrate după țară, tip serviciu și rută.',
+                desc: 'După aprobarea contului, consulți cererile disponibile pentru serviciile și rutele selectate.',
                 icon: <><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></>
               },
               {
                 title: 'Trimiți oferte',
-                desc: 'Contactezi clienții direct prin chat, stabiliți prețul și detaliile, iar platforma nu percepe comision din transport.',
+                desc: 'Le scrii clienților prin chat și discutați direct condițiile. Curierul Perfect nu percepe comision din transport.',
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               }
             ].map((step, idx) => (
@@ -184,7 +184,7 @@ export default function CumFunctioneazaPage() {
             {[
               {
                 q: 'Cât costă să folosesc platforma?',
-                a: 'Platforma este gratuită pentru clienți și nu percepe comision. Prețul transportului îl stabilești direct cu transportatorul.'
+                a: 'Publicarea cererii și folosirea chatului sunt gratuite pentru clienți. Prețul și plata transportului se stabilesc direct cu transportatorul.'
               },
               {
                 q: 'Cum sunt verificați curierii?',
@@ -192,11 +192,11 @@ export default function CumFunctioneazaPage() {
               },
               {
                 q: 'Ce se întâmplă dacă coletul e deteriorat?',
-                a: 'Înainte de transport, întreabă transportatorul ce asigurare are pentru marfă și ce se întâmplă în caz de deteriorare. Fotografiază bunurile la predare. Dacă apare o problemă, discută cu transportatorul și, la nevoie, contactează echipa Curierul Perfect.'
+                a: 'Înainte de transport, clarifică direct cu transportatorul ce asigurare se aplică și ce pași trebuie urmați dacă apare o problemă. Păstrează conversația și fotografiile relevante, apoi contactează echipa Curierul Perfect dacă ai nevoie de ajutor.'
               },
               {
                 q: 'Pot anula o comandă?',
-                a: 'Da, poți anula comanda gratuit înainte să confirmi transportatorul. După confirmare, condițiile de anulare depind de acordul cu curieru.'
+                a: 'Poți modifica sau șterge cererea cât timp are statusul „Nouă”. După ce un transportator îți scrie și statusul devine „În lucru”, discută schimbările direct cu acesta în chat.'
               }
             ].map((item, idx) => (
               <details key={idx} className="card group">
@@ -256,14 +256,14 @@ export default function CumFunctioneazaPage() {
         <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum funcționează Curierul Perfect, pas cu pas</h2>
           <p>
-            Totul începe cu formularul de cerere. Alegi tipul de serviciu (colete, plicuri, mobilă, persoane, autoturism pe platformă, tractare, animale de companie, electronice sau paleți), indici localitățile de ridicare și livrare, data dorită și detaliile importante: dimensiuni aproximative, greutate estimată, fragilitate sau instrucțiuni de acces. Cu cât descrierea e mai clară, cu atât transportatorii înțeleg mai repede dacă pot prelua transportul.
+            Totul începe cu formularul de cerere. Alegi serviciul, indici localitățile de ridicare și livrare și adaugi detalii relevante, precum dimensiuni, greutate, fragilitate, numărul de pasageri sau cerințe de acces. O descriere clară îi ajută pe transportatori să evalueze solicitarea.
           </p>
           <p>
-            După publicare, cererea devine vizibilă pentru transportatorii aprobați care au selectat serviciul respectiv. Cei interesați îți scriu în chat. Câte mesaje primești și cât de repede depinde de rută, perioadă și transportatorii activi; platforma nu garantează un număr de răspunsuri. Poți vedea profilul fiecărui transportator și dacă are insigna „Verificat”. Platforma nu afișează prețuri și nu are în prezent recenzii sau rating public.
+            După publicare, cererea poate fi consultată de transportatorii aprobați pentru serviciul respectiv. Cei interesați îți pot scrie în chat; numărul și timpul răspunsurilor depind de rută și de disponibilitatea lor. Insigna „Verificat” arată că documentele solicitate pentru cont au fost aprobate, nu e o garanție a rezultatului transportului. Platforma nu afișează recenzii sau rating public.
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Comunicarea directă și stabilirea detaliilor</h2>
           <p>
-            Fiecare discuție cu un transportator are loc într-un chat separat, legat de cererea ta. Acolo stabilești prețul, ora de ridicare, persoana de contact la destinație, modalitatea de plată și eventualele opțiuni de ambalare. Curierul Perfect nu procesează plăți și nu percepe comision: înțelegerea este direct între tine și transportator. Mesajele rămân salvate în cont, ca să poți reveni oricând la ce ați stabilit.
+            Fiecare discuție cu un transportator are loc într-un chat legat de cererea ta. Acolo clarificați disponibilitatea, programul, plata și responsabilitățile fiecăruia. Curierul Perfect nu procesează plățile transportului; înțelegerea este direct între client și transportator.
           </p>
           <p>
             Platforma nu oferă urmărire GPS. Dacă vrei informații pe parcurs, cere-le transportatorului în chat și stabiliți de la început cum vă țineți la curent. După transport, poți marca comanda ca finalizată în contul tău.

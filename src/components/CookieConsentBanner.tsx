@@ -34,7 +34,7 @@ export default function CookieConsentBanner() {
     <aside
       role="region"
       aria-label="Preferințe cookies"
-      className="cookie-banner fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-xl border border-slate-600 bg-slate-900 p-5 text-white shadow-2xl"
+      className="cookie-banner fixed inset-x-4 bottom-4 z-100 mx-auto max-w-3xl rounded-xl border border-slate-600 bg-slate-900 p-5 text-white shadow-2xl"
     >
       <p className="font-semibold">Preferințe cookies</p>
       <p className="mt-2 text-sm text-slate-300">

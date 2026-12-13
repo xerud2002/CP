@@ -18,13 +18,13 @@ export default function ConfidentialitatePage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
-            Conform UK GDPR
+            Date personale
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Politica de <span className="text-gradient">Confidențialitate</span>
           </h1>
           <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
-            Îți protejăm datele personale cu cele mai înalte standarde de securitate
+            Află ce informații sunt folosite în platformă și cum poți trimite o solicitare despre datele tale.
           </p>
           <p className="text-gray-500 text-sm mt-4">Ultima actualizare: 30 Decembrie 2025</p>
         </div>
@@ -43,8 +43,7 @@ export default function ConfidentialitatePage() {
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">1. Introducere</h2>
                 <p className="text-gray-300 leading-relaxed">
-                  Curierul Perfect respectă confidențialitatea datelor tale personale și se angajează să le protejeze conform 
-                  Regulamentului General privind Protecția Datelor (UK GDPR) și legislației din Regatul Unit aplicabile.
+                  Această pagină rezumă tipurile de date folosite de proiect și canalele de contact disponibile. Entitatea care operează platforma, temeiurile prelucrării, perioadele de păstrare și legislația aplicabilă trebuie confirmate înainte de folosirea comercială a serviciului.
                 </p>
               </div>
             </div>
@@ -79,7 +78,7 @@ export default function ConfidentialitatePage() {
                   </div>
                   <div className="p-3 rounded-lg bg-slate-800/50">
                     <span className="text-blue-400 font-medium">Comunicare:</span>
-                    <span className="text-gray-300 ml-2">Mesaje, recenzii, suport</span>
+                    <span className="text-gray-300 ml-2">Mesaje și solicitări de suport</span>
                   </div>
                 </div>
               </div>
@@ -172,7 +171,7 @@ export default function ConfidentialitatePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                   </svg>
                 </div>
-                <span className="text-gray-300 text-sm">Marketing (cu consimțământ)</span>
+                <span className="text-gray-300 text-sm">                Funcționarea contului și a comenzilor</span>
               </div>
             </div>
           </div>
@@ -187,7 +186,7 @@ export default function ConfidentialitatePage() {
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">4. Partajarea Datelor</h2>
-                <p className="text-orange-400 font-semibold text-sm">Nu vindem datele tale niciodată.</p>
+                <p className="text-orange-400 font-semibold text-sm">Platforma nu vinde date prin funcțiile sale actuale.</p>
               </div>
             </div>
             
@@ -195,7 +194,7 @@ export default function ConfidentialitatePage() {
               {[
                 { who: 'Cu curierii', what: 'Nume, telefon, adrese ridicare/livrare pentru comenzi' },
                 { who: 'Cu clienții', what: 'Numele și contactul curierului pentru comenzile acceptate' },
-                { who: 'Furnizori terți', what: 'Firebase (hosting), Google Analytics (statistici)' },
+                { who: 'Furnizori terți', what: 'Firebase Authentication, Firestore și Storage; Google Analytics numai dacă este configurat și acceptat' },
                 { who: 'Autorități', what: 'Doar dacă legea o cere (investigații legale)' },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-slate-800/30 border border-white/5">
@@ -222,7 +221,7 @@ export default function ConfidentialitatePage() {
                   </svg>
                 </div>
                 <p className="font-semibold text-white text-sm">SSL/TLS</p>
-                <p className="text-gray-500 text-xs mt-1">Tot traficul HTTPS</p>
+                <p className="text-gray-500 text-xs mt-1">Verifică accesul securizat la site</p>
               </div>
               <div className="text-center p-4 rounded-xl bg-slate-800/50 border border-emerald-500/10">
                 <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
@@ -231,7 +230,7 @@ export default function ConfidentialitatePage() {
                   </svg>
                 </div>
                 <p className="font-semibold text-white text-sm">Firebase</p>
-                <p className="text-gray-500 text-xs mt-1">Reguli stricte acces</p>
+                <p className="text-gray-500 text-xs mt-1">Autentificare și reguli Firestore</p>
               </div>
               <div className="text-center p-4 rounded-xl bg-slate-800/50 border border-emerald-500/10">
                 <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
@@ -239,8 +238,8 @@ export default function ConfidentialitatePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
                   </svg>
                 </div>
-                <p className="font-semibold text-white text-sm">Parole</p>
-                <p className="text-gray-500 text-xs mt-1">Criptare + hashing</p>
+                <p className="font-semibold text-white text-sm">Autentificare</p>
+                <p className="text-gray-500 text-xs mt-1">Gestionată prin Firebase Auth</p>
               </div>
               <div className="text-center p-4 rounded-xl bg-slate-800/50 border border-emerald-500/10">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center mx-auto mb-3">
@@ -248,15 +247,15 @@ export default function ConfidentialitatePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                   </svg>
                 </div>
-                <p className="font-semibold text-white text-sm">Backup</p>
-                <p className="text-gray-500 text-xs mt-1">Copii automate</p>
+                <p className="font-semibold text-white text-sm">Date</p>
+                <p className="text-gray-500 text-xs mt-1">Păstrate în serviciile Firebase folosite de aplicație</p>
               </div>
             </div>
           </div>
 
           {/* GDPR Rights */}
           <div className="card p-6 sm:p-8 mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">6. Drepturile Tale (UK GDPR)</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">6. Drepturi privind datele personale</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-800/30 border border-white/5">
                 <div className="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
@@ -335,7 +334,7 @@ export default function ConfidentialitatePage() {
                 <p className="text-sm text-gray-300">
                   <strong className="text-orange-400">Cum îți exerciți drepturile:</strong> Trimite email la{' '}
                   <a href="mailto:contact@curierulperfect.com" className="text-orange-400 underline">contact@curierulperfect.com</a>{' '}
-                  sau din setările contului. Răspundem în cel mai scurt timp posibil.
+                  sau din setările contului. Timpul de răspuns poate varia.
                 </p>
               </div>
             </div>
@@ -346,11 +345,7 @@ export default function ConfidentialitatePage() {
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">7. Reținerea Datelor</h2>
             <div className="space-y-2">
               {[
-                { type: 'Cont activ', duration: 'Până când îl ștergi', color: 'emerald' },
-                { type: 'Comenzi', duration: '5 ani (obligație fiscală)', color: 'blue' },
-                { type: 'Mesaje chat', duration: '2 ani după finalizare', color: 'purple' },
-                { type: 'Loguri securitate', duration: '1 an', color: 'amber' },
-                { type: 'După ștergere cont', duration: 'Anonimizare în 30 zile', color: 'red' },
+                { type: 'Perioadele de păstrare pentru conturi, comenzi, mesaje și jurnale', duration: 'Necesită confirmare pentru acest proiect', color: 'amber' },
               ].map((item, i) => (
                 <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-slate-800/30 border border-white/5">
                   <span className="text-gray-300 text-sm">{item.type}</span>
@@ -371,12 +366,12 @@ export default function ConfidentialitatePage() {
               <div className="flex-1">
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">8. Cookies și Tracking</h2>
                 <p className="text-gray-300 text-sm mb-4">
-                  Folosim cookies pentru funcționare, analytics și îmbunătățiri.
+                  Preferințele sunt salvate în browser. Google Analytics poate folosi cookies de analiză doar dacă este configurat și accepți această categorie.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">Esențiale (obligatorii)</span>
+                  <span className="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">Stocare necesară în browser</span>
                   <span className="px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium">Analytics (opțional)</span>
-                  <span className="px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-medium">Marketing (cu consimțământ)</span>
+                  <span className="px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-medium">Marketing (neutilizat în configurația actuală)</span>
                 </div>
                 <Link href="/cookies" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300 text-sm mt-4 transition-colors">
                   Vezi Politica Cookies
@@ -417,8 +412,7 @@ export default function ConfidentialitatePage() {
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">10. Transferuri Internaționale</h2>
                 <p className="text-gray-300 text-sm">
-                  Datele sunt stocate pe servere <strong className="text-white">Firebase (Google Cloud Platform)</strong> în Europa (Belgium). 
-                  Google respectă GDPR și folosește clauze contractuale standard pentru transferuri în afara SEE.
+                  Platforma folosește servicii Firebase pentru autentificare, baze de date și stocare. Regiunea proiectului și condițiile transferurilor internaționale trebuie verificate în configurațiile furnizorilor înainte de folosirea comercială.
                 </p>
               </div>
             </div>
@@ -450,7 +444,7 @@ export default function ConfidentialitatePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">12. Contact DPO</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">12. Contact pentru date personale</h2>
               <p className="text-gray-400 text-sm mb-4">Pentru întrebări despre date personale sau GDPR</p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -461,12 +455,6 @@ export default function ConfidentialitatePage() {
                   contact@curierulperfect.com
                 </a>
                 <span className="hidden sm:block text-gray-600">•</span>
-                <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-gray-300 transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                  ICO (UK Authority)
-                </a>
               </div>
             </div>
           </div>

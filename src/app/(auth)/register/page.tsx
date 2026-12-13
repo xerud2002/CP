@@ -99,9 +99,9 @@ function RegisterForm() {
           </h1>
           
           <p className="text-gray-400 text-lg mb-10 max-w-md">
-            {isCurier 
-              ? 'Alătură-te platformei și câștigă bani transportând colete, plicuri, persoane, mobilă, electronice, animale și oferind servicii de platformă și tractări auto pe rutele pe care le faci deja. Platforma nu percepe comision și discuți cu clienții direct prin chat.'
-              : 'Conectează-te cu transportatori cu documente verificate pentru transport de colete, plicuri, persoane, mobilă, electronice, animale, platformă și tractări auto în peste 20 țări europene.'}
+            {isCurier
+              ? 'Creează-ți profilul, alege serviciile și rutele pe care le acoperi, apoi consultă cererile disponibile după aprobarea contului.'
+              : 'Descrie ce ai nevoie să transporți, primește răspunsuri de la transportatorii interesați și discută cu ei direct în chat.'}
           </p>
 
           {/* Features */}
@@ -122,7 +122,7 @@ function RegisterForm() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span className="text-gray-300">Primești notificări pentru comenzi potrivite</span>
+                  <span className="text-gray-300">Consulți cereri pentru serviciile selectate</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center">
@@ -130,7 +130,7 @@ function RegisterForm() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span className="text-gray-300">Câștiguri pe rutele tale existente</span>
+                  <span className="text-gray-300">Discuți direct cu clienții prin chat</span>
                 </div>
               </>
             ) : (
@@ -141,7 +141,7 @@ function RegisterForm() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span className="text-gray-300">Compară oferte de la mai mulți parteneri</span>
+                  <span className="text-gray-300">Analizează răspunsurile transportatorilor interesați</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center">

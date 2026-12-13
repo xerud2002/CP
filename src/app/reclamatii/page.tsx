@@ -6,10 +6,10 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 
 const reclamatiiFaq = [
-  { q: 'Cât durează procesul de soluționare?', a: 'Investigăm reclamațiile în maxim 48 ore lucrătoare. Cazurile complexe care necesită documente suplimentare pot dura 5-7 zile.' },
-  { q: 'Pentru ce probleme pot depune reclamație?', a: 'Bunuri deteriorate sau pierdute, întârzieri majore, comportament neprofesional al curierului, preț solicitat diferit de cel agreat, comunicare deficitară.' },
-  { q: 'Ce documente trebuie să atașez?', a: 'Fotografii ale bunurilor (înainte și după), capturi de ecran din chat-ul cu transportatorul, factura de transport (dacă există), orice alte dovezi relevante.' },
-  { q: 'Cum se calculează despăgubirea?', a: 'Conform asigurării CMR: maxim 8.33 DST/kg pentru transport internațional. Pentru bunuri cu valoare declarată ridicată, despăgubirea poate fi mai mare prin asigurare suplimentară.' },
+  { q: 'Cât durează până primesc un răspuns?', a: 'Nu avem un termen fix de soluționare. Include numărul comenzii și o descriere clară, ca echipa să poată înțelege solicitarea.' },
+  { q: 'Ce situații pot semnala?', a: 'Poți semnala o problemă legată de cont sau de folosirea platformei. Pentru pierderea, deteriorarea ori întârzierea unui transport, contactează mai întâi transportatorul și verifică înțelegerea și asigurarea aplicabile.' },
+  { q: 'Ce informații să includ?', a: 'Adaugă numărul comenzii, data incidentului, o descriere concretă și detaliile relevante din conversația cu transportatorul.' },
+  { q: 'Curierul Perfect stabilește despăgubirea?', a: 'Nu. Curierul Perfect nu este parte la contractul de transport și nu stabilește despăgubiri. Răspunderea depinde de înțelegerea cu transportatorul, de asigurarea aplicabilă și de regulile legale relevante.' },
 ];
 
 export default function ReclamatiiPage() {
@@ -19,20 +19,42 @@ export default function ReclamatiiPage() {
     orderNumber: '',
     tipReclamatie: '',
     descriere: '',
-    documente: null as File[] | null
   });
   const [loading, setLoading] = useState(false);
+  const [startedAt] = useState(() => Date.now());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      showSuccess('Reclamația ta a fost înregistrată. Echipa noastră va investiga cazul în 48 ore.');
-      setFormData({ nume: '', email: '', orderNumber: '', tipReclamatie: '', descriere: '', documente: null });
-    } catch {
-      showError('Eroare la trimiterea reclamației. Încearcă din nou.');
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nume: formData.nume,
+          email: formData.email,
+          telefon: '',
+          subiect: 'reclamatie',
+          mesaj: [
+            `Număr comandă: ${formData.orderNumber || 'Nespecificat'}`,
+            `Categorie: ${formData.tipReclamatie}`,
+            '',
+            formData.descriere,
+          ].join('\n'),
+          website: '',
+          elapsedMs: Date.now() - startedAt,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Eroare la trimiterea reclamației.');
+      }
+
+      showSuccess('Mesajul despre reclamație a fost trimis.');
+      setFormData({ nume: '', email: '', orderNumber: '', tipReclamatie: '', descriere: '' });
+    } catch (error) {
+      showError(error instanceof Error ? error.message : 'Eroare la trimiterea reclamației. Încearcă din nou.');
     } finally {
       setLoading(false);
     }
@@ -52,13 +74,13 @@ export default function ReclamatiiPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            Suport dedicat
+            Sesizări despre platformă și transport
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Reclamații și <span className="text-gradient">Soluționare</span>
           </h1>
           <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
-            Ne pare rău pentru experiența ta. Vrem să rezolvăm situația rapid și echitabil.
+            Descrie problema și include numărul comenzii, dacă este cazul. Pentru condițiile unui transport, discută direct cu transportatorul.
           </p>
         </div>
       </section>
@@ -71,29 +93,29 @@ export default function ReclamatiiPage() {
               <div className="w-12 h-12 rounded-xl bg-linear-to-br from-orange-500/20 to-amber-500/20 border border-orange-500/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                 <span className="font-bold text-orange-400 text-lg">1</span>
               </div>
-              <h3 className="font-semibold text-white mb-1">Primim cererea</h3>
-              <p className="text-xs text-gray-500">Instant</p>
+              <h3 className="font-semibold text-white mb-1">Descrii situația</h3>
+              <p className="text-xs text-gray-500">Completezi formularul</p>
             </div>
             <div className="card p-5 text-center group hover:border-blue-500/30 transition">
               <div className="w-12 h-12 rounded-xl bg-linear-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                 <span className="font-bold text-blue-400 text-lg">2</span>
               </div>
-              <h3 className="font-semibold text-white mb-1">Investigăm</h3>
-              <p className="text-xs text-gray-500">24-48 ore</p>
+              <h3 className="font-semibold text-white mb-1">Trimiți solicitarea</h3>
+              <p className="text-xs text-gray-500">După completare</p>
             </div>
             <div className="card p-5 text-center group hover:border-purple-500/30 transition">
               <div className="w-12 h-12 rounded-xl bg-linear-to-br from-purple-500/20 to-violet-500/20 border border-purple-500/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                 <span className="font-bold text-purple-400 text-lg">3</span>
               </div>
-              <h3 className="font-semibold text-white mb-1">Propunem soluție</h3>
-              <p className="text-xs text-gray-500">48-72 ore</p>
+              <h3 className="font-semibold text-white mb-1">Analizăm solicitarea</h3>
+              <p className="text-xs text-gray-500">În funcție de caz</p>
             </div>
             <div className="card p-5 text-center group hover:border-emerald-500/30 transition">
               <div className="w-12 h-12 rounded-xl bg-linear-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                 <span className="font-bold text-emerald-400 text-lg">4</span>
               </div>
-              <h3 className="font-semibold text-white mb-1">Rezolvăm</h3>
-              <p className="text-xs text-gray-500">3-7 zile</p>
+              <h3 className="font-semibold text-white mb-1">Revenim cu pașii următori</h3>
+              <p className="text-xs text-gray-500">După analiză</p>
             </div>
           </div>
 
@@ -160,7 +182,7 @@ export default function ReclamatiiPage() {
                         <option value="deteriorare">Colet deteriorat</option>
                         <option value="pierdere">Colet pierdut</option>
                         <option value="comportament">Comportament neprofesionist</option>
-                        <option value="pret">Neclarități facturare</option>
+                        <option value="conditii">Neclarități privind condițiile stabilite</option>
                         <option value="anulare">Anulare comandă</option>
                         <option value="altele">Altele</option>
                       </select>
@@ -172,38 +194,21 @@ export default function ReclamatiiPage() {
                     <textarea
                       required
                       rows={5}
-                      placeholder="Descrie detaliat ce s-a întâmplat, include data și ora incidentului..."
+                      maxLength={4500}
+                      placeholder="Descrie ce s-a întâmplat, când a avut loc și ce ai discutat deja cu transportatorul..."
                       className="form-input w-full resize-none"
                       value={formData.descriere}
                       onChange={(e) => setFormData({...formData, descriere: e.target.value})}
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-gray-300 mb-2 text-sm font-medium">Documente suport</label>
-                    <div className="border-2 border-dashed border-white/10 rounded-xl p-4 hover:border-orange-500/30 transition cursor-pointer">
-                      <input
-                        type="file"
-                        multiple
-                        accept="image/*,.pdf"
-                        className="hidden"
-                        id="file-upload"
-                        onChange={(e) => setFormData({...formData, documente: e.target.files ? Array.from(e.target.files) : null})}
-                      />
-                      <label htmlFor="file-upload" className="cursor-pointer flex flex-col items-center">
-                        <svg className="w-8 h-8 text-gray-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        <span className="text-sm text-gray-400">Click pentru a încărca poze sau PDF</span>
-                        <span className="text-xs text-gray-500 mt-1">Max 10MB/fișier</span>
-                      </label>
-                    </div>
-                    {formData.documente && formData.documente.length > 0 && (
-                      <p className="text-xs text-emerald-400 mt-2">
-                        {formData.documente.length} fișier(e) selectat(e)
-                      </p>
-                    )}
-                  </div>
+                  <p className="text-sm text-gray-400">
+                    Nu include date sensibile în formular. Dacă este nevoie să trimiți documente, scrie la{' '}
+                    <a href="mailto:contact@curierulperfect.com" className="text-orange-400 hover:underline">
+                      contact@curierulperfect.com
+                    </a>{' '}
+                    și menționează numărul comenzii.
+                  </p>
 
                   <button
                     type="submit"
@@ -259,13 +264,13 @@ export default function ReclamatiiPage() {
                     <svg className="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
-                    Poze cu problema (dacă e cazul)
+                    Data incidentului și o descriere clară
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
-                    Comunicări relevante (chat)
+                    Mesajele relevante din chat
                   </li>
                 </ul>
               </div>
@@ -281,20 +286,20 @@ export default function ReclamatiiPage() {
                   <h3 className="font-bold text-white">Politica noastră</h3>
                 </div>
                 <p className="text-sm text-gray-400 mb-3">
-                  Mediem conflictele echitabil, luând în calcul ambele părți.
+                  Curierul Perfect facilitează comunicarea, dar nu este parte la înțelegerea de transport.
                 </p>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span className="text-gray-300"><strong className="text-amber-400">Deteriorare:</strong> Bazat pe asigurare</span>
+                    <span className="text-gray-300"><strong className="text-amber-400">Deteriorare:</strong> Discută cu transportatorul și asigurătorul</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-red-400"></span>
-                    <span className="text-gray-300"><strong className="text-red-400">Comportament:</strong> Avertisment/suspendare</span>
+                    <span className="text-gray-300"><strong className="text-red-400">Comportament:</strong> Poate fi semnalat echipei</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-blue-400"></span>
-                    <span className="text-gray-300"><strong className="text-blue-400">Întârziere:</strong> Compensații negociate</span>
+                    <span className="text-gray-300"><strong className="text-blue-400">Întârziere:</strong> Clarifică direct cu transportatorul</span>
                   </div>
                 </div>
               </div>
@@ -307,9 +312,9 @@ export default function ReclamatiiPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                   </div>
-                  <h3 className="font-bold text-white">Contact urgent</h3>
+                  <h3 className="font-bold text-white">Contact</h3>
                 </div>
-                <p className="text-sm text-gray-400 mb-3">Pentru urgențe, contactează-ne direct:</p>
+                <p className="text-sm text-gray-400 mb-3">Pentru întrebări despre cont sau platformă, scrie-ne:</p>
                 <div className="space-y-2">
                   <a href="mailto:contact@curierulperfect.com" className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg hover:bg-slate-800 transition">
                     <div className="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center shrink-0">

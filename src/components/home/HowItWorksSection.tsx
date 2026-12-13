@@ -55,38 +55,30 @@ const missionPoints = [
 ];
 
 const colorClasses: Record<string, { 
-  bg: string; 
   iconBg: string;
   iconText: string;
   border: string; 
-  dot: string;
 }> = {
   orange: {
-    bg: 'bg-orange-500/5',
-    iconBg: 'bg-orange-500/15',
-    iconText: 'text-orange-400',
-    border: 'border-orange-500/20 hover:border-orange-500/40',
-    dot: 'bg-orange-500',
+    iconBg: 'bg-orange-500/10',
+    iconText: 'text-orange-300',
+    border: 'border-orange-500/25 hover:border-orange-400/60',
   },
   emerald: {
-    bg: 'bg-emerald-500/5',
-    iconBg: 'bg-emerald-500/15',
-    iconText: 'text-emerald-400',
-    border: 'border-emerald-500/20 hover:border-emerald-500/40',
-    dot: 'bg-emerald-500',
+    iconBg: 'bg-emerald-500/10',
+    iconText: 'text-emerald-300',
+    border: 'border-emerald-500/25 hover:border-emerald-400/60',
   },
   blue: {
-    bg: 'bg-blue-500/5',
-    iconBg: 'bg-blue-500/15',
-    iconText: 'text-blue-400',
-    border: 'border-blue-500/20 hover:border-blue-500/40',
-    dot: 'bg-blue-500',
+    iconBg: 'bg-blue-500/10',
+    iconText: 'text-blue-300',
+    border: 'border-blue-500/25 hover:border-blue-400/60',
   },
 };
 
 export default function HowItWorksSection() {
   return (
-    <section className="below-fold py-16 sm:py-20 md:py-28 px-4 relative overflow-hidden">
+    <section className="below-fold relative overflow-hidden bg-slate-800/40 px-4 py-16 sm:py-20 md:py-24">
       {/* Subtle background gradient */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl"></div>
@@ -96,17 +88,17 @@ export default function HowItWorksSection() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-300 text-sm font-medium mb-4">
-            <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 shadow-sm">
+            <svg className="w-4 h-4 text-orange-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
             De ce existăm
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-linear-to-r from-white via-orange-100 to-white bg-clip-text text-transparent">Misiunea </span>
-            <span className="bg-linear-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-gradient-x bg-size-[200%_auto] filter-[drop-shadow(0_0_30px_rgba(251,146,60,0.5))]">noastră</span>
+            <span className="text-white">Misiunea </span>
+            <span className="text-orange-300">noastră</span>
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-slate-300 sm:text-lg">
             Construim un loc simplu și transparent în care clienții și transportatorii se găsesc și discută direct.
           </p>
         </div>
@@ -119,7 +111,7 @@ export default function HowItWorksSection() {
             return (
               <div key={point.id} className="relative group">
                 {/* Card */}
-                <div className={`relative h-full p-6 sm:p-8 rounded-2xl ${colors.bg} border ${colors.border} transition-all duration-300 group-hover:-translate-y-1`}>
+                <div className={`relative h-full rounded-2xl border bg-slate-800 p-6 shadow-sm transition-all duration-300 group-hover:-translate-y-1 ${colors.border}`}>
                   {/* Icon */}
                   <div className={`w-14 h-14 rounded-xl ${colors.iconBg} ${colors.iconText} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                     {point.icon}
@@ -127,10 +119,10 @@ export default function HowItWorksSection() {
                   
                   {/* Content */}
                   <div className="relative">
-                    <h3 className="text-xl font-bold text-white mb-3">
+                    <h3 className="mb-3 text-xl font-semibold text-white">
                       {point.title}
                     </h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">
+                    <p className="text-sm leading-relaxed text-slate-300">
                       {point.description}
                     </p>
                   </div>
@@ -142,7 +134,7 @@ export default function HowItWorksSection() {
 
         {/* Additional info */}
         <div className="mt-12 sm:mt-16 text-center">
-          <div className="inline-flex flex-wrap justify-center gap-6 sm:gap-8 text-sm text-slate-400">
+          <div className="inline-flex flex-wrap justify-center gap-6 text-sm text-slate-300 sm:gap-8">
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "Curierul Perfect - Transport România Europa",
     template: "%s | Curierul Perfect"
   },
-  description: "Platformă de transport național și european: colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări. Conectează-te cu firme de transport și șoferi cu documente verificate de echipa noastră.",
+  description: "Publică gratuit o cerere de transport în România sau Europa, primește mesaje de la transportatorii interesați și stabilește direct condițiile.",
   verification: {
     google: 'bXTrL9PuFBb8dmi7E5pUmCszVdmkf0vD4COmHxHJJaY',
   },
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Transport Colete România Europa | Curierul Perfect",
-    description: "Trimite colete, mobilă, animale sau transportă persoane România-Europa. Documente verificate. UK, Germania, Italia, Spania.",
+    title: "Cereri de transport România și Europa | Curierul Perfect",
+    description: "Publică gratuit o cerere pentru colete, mobilă, transport persoane și alte servicii. Discută prin chat cu transportatorii interesați.",
     type: "website",
     locale: "ro_RO",
     url: "https://curierulperfect.com",
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Curierul Perfect - Transport Complet în Europa",
-    description: "Platformă curierat european: transport colete, plicuri, persoane, mobilă, electronice, animale și mai mult.",
+    title: "Curierul Perfect | Cereri de transport România–Europa",
+    description: "Descrie serviciul și ruta, primește răspunsuri în chat și alege direct cu cine colaborezi.",
     images: ['/opengraph-image'],
   },
   robots: {
@@ -80,12 +80,6 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
-    },
-  },
-  alternates: {
-    canonical: "https://curierulperfect.com",
-    languages: {
-      'ro-RO': 'https://curierulperfect.com',
     },
   },
   category: "transport",
@@ -132,13 +126,11 @@ const organizationSchema = {
   name: 'Curierul Perfect',
   url: 'https://curierulperfect.com',
   logo: 'https://curierulperfect.com/img/logo2.png',
-  description: 'Platformă curierat european: transport colete, plicuri, persoane, mobilă, electronice, animale, platformă auto și tractări între România și Europa.',
-  foundingDate: '2024',
+  description: 'Curierul Perfect conectează clienții care caută transport cu transportatori interesați de cererile lor în România și Europa.',
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
     email: 'contact@curierulperfect.com',
-    availableLanguage: ['Romanian', 'English'],
   },
   sameAs: [
     'https://www.facebook.com/curierulperfect',
@@ -174,7 +166,7 @@ const webSiteSchema = {
   '@id': 'https://curierulperfect.com/#website',
   url: 'https://curierulperfect.com',
   name: 'Curierul Perfect',
-  description: 'Platformă de transport național și european pentru România',
+  description: 'Publică cereri de transport și discută direct cu transportatorii interesați.',
   publisher: {
     '@id': 'https://curierulperfect.com/#organization',
   },

@@ -91,11 +91,11 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
   };
 
   return (
-    <main className="min-h-screen bg-slate-900">
+    <main className="min-h-screen bg-slate-900 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Breadcrumbs
-        className="max-w-4xl!"
+        className="max-w-7xl!"
         items={[
           { name: 'Ghid', href: '/ghid' },
           { name: article.title, href: `/ghid/${article.slug}` },
@@ -103,13 +103,15 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
       />
 
       <article>
-        <header className="py-10 sm:py-14 px-4 bg-linear-to-b from-slate-800 to-slate-900">
-          <div className="max-w-4xl mx-auto">
-            <span className="inline-block px-3 py-1 rounded-full bg-orange-500/15 text-orange-300 text-xs font-medium mb-4">
+        <header className="border-b border-slate-700 bg-slate-800/40 px-6 py-12 sm:py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <span className="inline-flex rounded-full bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-200">
               {article.category}
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">{article.title}</h1>
-            <p className="text-sm text-gray-400">
+            <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-pretty text-white sm:text-5xl">
+              {article.title}
+            </h1>
+            <p className="mt-5 text-sm text-slate-400">
               Publicat la <time dateTime={article.publishDate}>{formatArticleDate(article.publishDate)}</time>
               {article.updatedDate && (
                 <>
@@ -122,10 +124,10 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
           </div>
         </header>
 
-        <div className="px-4 py-8 sm:py-12">
-          <div className="max-w-4xl mx-auto space-y-10 text-gray-300 leading-relaxed text-base sm:text-lg">
+        <div className="px-6 py-10 sm:py-14 lg:px-8">
+          <div className="mx-auto max-w-7xl space-y-10 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)] lg:items-start lg:gap-x-16 lg:space-y-0">
             {image && (
-              <figure>
+              <figure className="lg:sticky lg:top-8 lg:col-start-2 lg:row-start-1">
                 <Image
                   src={image.src}
                   alt={image.alt}
@@ -133,16 +135,16 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
                   height={675}
                   priority
                   sizes="(max-width: 896px) 100vw, 896px"
-                  className="w-full h-auto rounded-xl border border-white/10"
+                  className="w-full rounded-2xl bg-slate-700 object-cover shadow-xl ring-1 ring-white/10"
                 />
-                <figcaption className="mt-2 text-xs text-gray-400">
+                <figcaption className="mt-3 text-xs leading-5 text-slate-400">
                   Foto:{' '}
-                  <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-200">
+                  <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
                     {image.author}
                   </a>
                   ,{' '}
                   {image.licenseUrl ? (
-                    <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-200">
+                    <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
                       {image.license}
                     </a>
                   ) : (
@@ -152,16 +154,17 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
                 </figcaption>
               </figure>
             )}
-            <p className="text-lg sm:text-xl text-gray-200">{article.intro}</p>
+            <div className="space-y-10 text-base leading-7 text-slate-300 sm:text-lg lg:col-start-1 lg:row-start-1">
+            <p className="text-xl leading-8 text-slate-200">{article.intro}</p>
 
             {article.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
-                <h2 className="text-2xl sm:text-3xl font-bold text-white">{section.heading}</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{section.heading}</h2>
                 {section.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
                 {section.bullets && section.bullets.length > 0 && (
-                  <ul className="list-disc pl-6 space-y-2 marker:text-orange-400">
+                  <ul className="list-disc space-y-2 pl-6 marker:text-orange-400">
                     {section.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
@@ -170,23 +173,23 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
               </section>
             ))}
 
-            <aside className="card p-6 sm:p-8 text-center border-orange-500/30">
-              <h2 className="text-2xl font-bold text-white mb-3">Ai nevoie de un transportator?</h2>
-              <p className="text-gray-300 mb-6 text-base">
+            <aside className="rounded-2xl border border-orange-500/25 bg-orange-500/10 p-6 text-center sm:p-8">
+              <h2 className="mb-3 text-2xl font-semibold text-white">Ai nevoie de un transportator?</h2>
+              <p className="mb-6 text-base text-slate-300">
                 Descrie gratuit ce vrei să transporți. Transportatorii cu documente verificate de echipa noastră te
                 contactează prin chat cu propriile condiții, iar tu alegi. Platforma nu percepe comision.
               </p>
-              <Link href="/comanda" className="btn-primary px-8 py-3 inline-block">
+              <Link href="/comanda" className="inline-flex rounded-md bg-orange-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
                 Publică gratuit o cerere de transport
               </Link>
             </aside>
 
             <section className="space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">Întrebări frecvente</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Întrebări frecvente</h2>
               {article.faqs.map((f) => (
-                <div key={f.q} className="card p-5 sm:p-6">
-                  <h3 className="text-lg font-semibold text-white mb-2">{f.q}</h3>
-                  <p className="text-gray-300 text-base">{f.a}</p>
+                <div key={f.q} className="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-sm sm:p-6">
+                  <h3 className="mb-2 text-lg font-semibold text-white">{f.q}</h3>
+                  <p className="text-base text-slate-300">{f.a}</p>
                 </div>
               ))}
             </section>
@@ -194,12 +197,12 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
             {(article.relatedRoutes.length > 0 || services.length > 0) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {article.relatedRoutes.length > 0 && (
-                  <section className="card p-5 sm:p-6">
-                    <h2 className="text-xl font-bold text-white mb-4">Rute relevante</h2>
+                  <section className="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-sm sm:p-6">
+                    <h2 className="mb-4 text-xl font-semibold text-white">Rute relevante</h2>
                     <ul className="space-y-2 text-base">
                       {article.relatedRoutes.map((route) => (
                         <li key={route}>
-                          <Link href={`/transport/${route}`} className="text-orange-400 hover:text-orange-300">
+                          <Link href={`/transport/${route}`} className="text-orange-300 hover:text-orange-200">
                             Transport {getRouteLabel(route)}
                           </Link>
                         </li>
@@ -208,12 +211,12 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
                   </section>
                 )}
                 {services.length > 0 && (
-                  <section className="card p-5 sm:p-6">
-                    <h2 className="text-xl font-bold text-white mb-4">Servicii relevante</h2>
+                  <section className="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-sm sm:p-6">
+                    <h2 className="mb-4 text-xl font-semibold text-white">Servicii relevante</h2>
                     <ul className="space-y-2 text-base">
                       {services.map((s) => (
                         <li key={s.id}>
-                          <Link href={`/servicii/${s.id}`} className="text-orange-400 hover:text-orange-300">
+                          <Link href={`/servicii/${s.id}`} className="text-orange-300 hover:text-orange-200">
                             {s.name}
                           </Link>
                         </li>
@@ -225,21 +228,25 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
             )}
           </div>
         </div>
+        </div>
       </article>
 
       {others.length > 0 && (
-        <section className="py-10 sm:py-14 px-4 bg-slate-800/50">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">Alte articole</h2>
+        <section className="border-t border-slate-700 bg-slate-800/40 px-6 py-12 sm:py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="mb-6 text-3xl font-semibold tracking-tight text-white">Alte articole</h2>
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {others.map((a) => (
                 <li key={a.slug}>
                   <Link
                     href={`/ghid/${a.slug}`}
-                    className="card p-5 h-full flex flex-col hover:border-orange-500/40 transition-colors group"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-800 shadow-sm transition hover:shadow-md"
                   >
-                    <span className="text-xs text-orange-300 mb-2">{a.category}</span>
-                    <span className="font-semibold text-white group-hover:text-orange-400 transition-colors">
+                    {articleImages[a.slug] && (
+                      <Image src={articleImages[a.slug].src} alt="" width={1200} height={675} sizes="(max-width: 768px) 100vw, 33vw" className="aspect-video w-full object-cover" />
+                    )}
+                    <span className="px-5 pt-4 text-xs font-medium text-orange-200">{a.category}</span>
+                    <span className="px-5 pb-5 pt-2 font-semibold text-white group-hover:text-orange-200">
                       {a.title}
                     </span>
                   </Link>
@@ -247,7 +254,7 @@ export default async function GhidArticlePage({ params }: { params: Promise<Para
               ))}
             </ul>
             <p className="mt-6 text-center">
-              <Link href="/ghid" className="text-orange-400 hover:text-orange-300 font-medium">
+              <Link href="/ghid" className="font-medium text-orange-300 hover:text-orange-200">
                 Vezi toate ghidurile
               </Link>
             </p>

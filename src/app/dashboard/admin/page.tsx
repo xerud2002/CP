@@ -164,14 +164,14 @@ export default function AdminDashboard() {
 
   const handleDeleteUser = async (uid: string) => {
     if (uid === user?.uid) {
-      showWarning('Nu po?i ?terge propriul cont!');
+      showWarning('Nu poți șterge propriul cont!');
       return;
     }
     const confirmed = await showConfirm({
-      title: '?terge utilizator',
-      message: 'E?ti sigur c? vrei s? ?tergi acest utilizator? Aceast? ac?iune este permanent? ?i nu poate fi anulat?.',
-      confirmText: '?terge',
-      cancelText: 'Anuleaz?',
+      title: 'Șterge utilizator',
+      message: 'Ești sigur că vrei să ștergi acest utilizator? Această acțiune este permanentă și nu poate fi anulată.',
+      confirmText: 'Șterge',
+      cancelText: 'Anulează',
       variant: 'danger'
     });
     if (!confirmed) {
@@ -179,12 +179,12 @@ export default function AdminDashboard() {
     }
     try {
       await deleteDoc(doc(db, 'users', uid));
-      showSuccess('Utilizator ?ters cu succes!');
+      showSuccess('Utilizator șters cu succes!');
       setUsers(prev => prev.filter(u => u.uid !== uid));
       refreshCountsSafe();
     } catch (error) {
       console.error('Error deleting user:', error);
-      showError('Eroare la ?tergerea utilizatorului.');
+      showError('Eroare la ștergerea utilizatorului.');
     }
   };
 

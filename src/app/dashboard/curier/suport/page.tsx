@@ -15,7 +15,7 @@ const contactMethods = [
     icon: MailIcon,
     title: 'Email',
     value: CONTACT_INFO.email,
-    description: 'Răspundem în 24-48 ore',
+    description: 'Scrie-ne oricând; nu există un termen fix de răspuns',
     action: 'mailto:contact@curierulperfect.com',
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
@@ -26,8 +26,8 @@ const contactMethods = [
   {
     icon: ChatIcon,
     title: 'WhatsApp',
-    value: 'Mesaj rapid',
-    description: 'Contact direct pentru urgențe',
+    value: 'Scrie un mesaj',
+    description: 'Contact pentru întrebări generale',
     action: 'https://wa.me/447880312621',
     color: 'text-emerald-400',
     bg: 'bg-emerald-500/10',
@@ -266,26 +266,26 @@ export default function SuportCurierPage() {
               <CheckCircleIcon className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h4 className="text-white font-bold mb-2">Suport dedicat partenerilor noștri</h4>
+              <h4 className="text-white font-bold mb-2">Ai nevoie de ajutor cu platforma?</h4>
               <p className="text-gray-300 text-sm mb-3">
-                Ești un partener valoros al platformei noastre. Suntem aici să te sprijinim în orice situație.
+                Ne poți contacta pentru întrebări despre cont și funcțiile platformei. Pentru detaliile unei curse, discută direct cu clientul.
               </p>
               <ul className="space-y-1.5 text-gray-300 text-sm">
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 mt-0.5">•</span>
-                  <span>Răspundem la toate întrebările în maxim 24 de ore</span>
+                  <span>Include detalii despre cont sau comanda relevantă</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-blue-400 mt-0.5">•</span>
-                  <span>Protejăm drepturile tale și asigurăm un mediu de lucru corect</span>
+                  <span>Nu trimite informații personale care nu sunt necesare solicitării</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-violet-400 mt-0.5">•</span>
-                  <span>Oferim asistență în cazul unor situații dificile cu clienții</span>
+                  <span>Poți semnala echipei comportamente sau conținut care încalcă regulile platformei</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-purple-400 mt-0.5">•</span>
-                  <span>Te ajutăm să îți îmbunătățești profilul și vizibilitatea pe platformă</span>
+                  <span>Găsești ghiduri despre folosirea platformei în secțiunea de ajutor</span>
                 </li>
               </ul>
             </div>

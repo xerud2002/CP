@@ -82,9 +82,9 @@ export default function OptionsReviewStep({
                 <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
-                <span className="font-bold text-white text-lg">Firme Transport <span className="text-green-400">(Verificate)</span></span>
+                <span className="font-bold text-white text-lg">Firme de transport</span>
               </div>
-              <p className="text-sm text-gray-400">Companii cu licență, asigurare și echipamente profesionale</p>
+              <p className="text-sm text-gray-400">Conturi pentru care documentele solicitate au fost aprobate</p>
             </div>
           </label>
 
@@ -106,9 +106,9 @@ export default function OptionsReviewStep({
                 <svg className="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
-                <span className="font-bold text-white text-lg">Persoane Private <span className="text-red-400">(Neverificate)</span></span>
+                <span className="font-bold text-white text-lg">Persoane private</span>
               </div>
-              <p className="text-sm text-gray-400">Persoane înscrise care nu au completat procesul de verificare</p>
+              <p className="text-sm text-gray-400">Conturi fără verificarea completă a documentelor</p>
             </div>
           </label>
         </div>
@@ -205,8 +205,8 @@ export default function OptionsReviewStep({
             </svg>
           </div>
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Opțiuni suplimentare</h2>
-            <p className="text-gray-400 text-sm">Servicii adiționale (opțional)</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">Cerințe și servicii suplimentare</h2>
+            <p className="text-gray-400 text-sm">Selectarea unei opțiuni nu confirmă disponibilitatea; discută condițiile direct cu transportatorul.</p>
           </div>
         </div>
         
@@ -312,7 +312,7 @@ export default function OptionsReviewStep({
               <svg className="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              Vei primi oferte în <strong className="text-white">24-48 ore</strong>
+              Transportatorii interesați te pot contacta; timpul și disponibilitatea răspunsurilor variază în funcție de rută.
             </li>
             <li className="flex items-center gap-2 text-sm text-gray-300">
               <svg className="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">

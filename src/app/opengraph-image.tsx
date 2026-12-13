@@ -227,7 +227,7 @@ export default async function Image() {
               gap: '24px',
             }}
           >
-            {/* Curieri verificati */}
+            {/* Transportatori cu documente aprobate */}
             <div
               style={{
                 display: 'flex',
@@ -244,11 +244,11 @@ export default async function Image() {
                 <path d="m9 12 2 2 4-4"/>
               </svg>
               <span style={{ color: '#e2e8f0', fontSize: '18px', fontWeight: 600 }}>
-                Curieri verificati
+                Transportatori verificați
               </span>
             </div>
 
-            {/* Preturi competitive */}
+            {/* Cereri gratuite */}
             <div
               style={{
                 display: 'flex',
@@ -265,11 +265,11 @@ export default async function Image() {
                 <line x1="7" y1="7" x2="7.01" y2="7"/>
               </svg>
               <span style={{ color: '#e2e8f0', fontSize: '18px', fontWeight: 600 }}>
-                Preturi competitive
+                Cereri gratuite pentru clienți
               </span>
             </div>
 
-            {/* Raspuns rapid */}
+            {/* Chat direct */}
             <div
               style={{
                 display: 'flex',
@@ -286,7 +286,7 @@ export default async function Image() {
                 <polyline points="12 6 12 12 16 14"/>
               </svg>
               <span style={{ color: '#e2e8f0', fontSize: '18px', fontWeight: 600 }}>
-                Raspuns rapid
+                Discuți în chat
               </span>
             </div>
           </div>

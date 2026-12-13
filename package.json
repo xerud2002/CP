@@ -12,6 +12,8 @@
     "lighthouse:mobile": "npm run build && npm run start & timeout /t 5 && lighthouse http://localhost:3000 --view --preset=mobile --chrome-flags=\"--headless\" && taskkill /IM node.exe /F"
   },
   "dependencies": {
+    "@headlessui/react": "^2.2.10",
+    "@heroicons/react": "^2.2.0",
     "baseline-browser-mapping": "^2.10.32",
     "firebase": "^13.5.0",
     "firebase-admin": "^14.6.0",

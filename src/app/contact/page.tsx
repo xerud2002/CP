@@ -7,11 +7,11 @@ import FAQSection from '@/components/seo/FAQSection';
 import { trackEvent } from '@/components/GoogleAnalytics';
 
 const contactFaq = [
-  { q: 'Cât de repede primesc răspuns?', a: 'Răspundem la toate mesajele în maxim 24-48 ore lucrătoare. Pentru întrebări urgente despre o comandă activă, te recomandăm să comunici direct cu transportatorul prin chat-ul din comandă.' },
-  { q: 'Pot suna pentru suport telefonic?', a: 'Suportul nostru se face momentan prin email și formularul de contact. Acest lucru ne permite să ținăm evidența clară a fiecărui caz și să oferim răspunsuri documentate.' },
-  { q: 'Sunt curier - cum mă înregistrez?', a: 'Accesează pagina Devino Partener pentru a-ți crea cont gratuit de curier. Procesul de verificare durează 24-48 ore după încărcarea documentelor.' },
+  { q: 'Când primesc răspuns?', a: 'Timpul de răspuns poate varia. Pentru detalii despre o cerere activă, scrie-i transportatorului în chatul asociat comenzii.' },
+  { q: 'Pot suna pentru suport telefonic?', a: 'Nu oferim în prezent suport telefonic. Ne poți scrie prin formularul de contact sau pe WhatsApp.' },
+  { q: 'Sunt transportator. Cum mă înregistrez?', a: 'Accesează pagina Devino partener, creează un cont de curier și urmează pașii de completare a profilului și de verificare a documentelor.' },
   { q: 'Cum depun o reclamație?', a: 'Pentru reclamații specifice unei comenzi, folosește pagina Reclamații. Pentru sesizări generale despre platformă, scrie-ne prin formularul de contact.' },
-  { q: 'Oferiți servicii și pentru firme?', a: 'Da, lucrăm cu firme care au nevoie de transport regulat. Scrie-ne la subiectul "Altele" cu detalii despre necesarul tău și ți vom propune o soluție personalizată.' },
+  { q: 'Poate folosi platforma o firmă?', a: 'Da. O firmă poate publica o cerere de transport ca orice client sau își poate crea un profil de transportator. Curierul Perfect nu oferă în prezent contracte, facturare ori integrări personalizate.' },
 ];
 
 export default function ContactPage() {
@@ -47,7 +47,7 @@ export default function ContactPage() {
 
       trackEvent('generate_lead', { form: 'contact', subject: formData.subiect });
 
-      showSuccess('Mesajul tău a fost trimis! Îți vom răspunde în 24-48 ore.');
+      showSuccess('Mesajul tău a fost trimis. Îți vom răspunde cât mai curând.');
       setFormData({ nume: '', email: '', telefon: '', subiect: '', mesaj: '', website: '' });
     } catch (error) {
       showError(error instanceof Error ? error.message : 'Eroare la trimiterea mesajului. Încearcă din nou.');
@@ -65,7 +65,7 @@ export default function ContactPage() {
             Contactează-ne
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-gray-300 max-w-lg mx-auto">
-            Suntem aici să te ajutăm! Scrie-ne și îți răspundem rapid.
+            Scrie-ne despre cont sau despre folosirea platformei. Pentru o cerere activă, discută direct cu transportatorul în chat.
           </p>
         </div>
       </section>
@@ -76,7 +76,7 @@ export default function ContactPage() {
           <div className="card p-5 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Trimite-ne un mesaj</h2>
             <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
-              <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+              <div className="sr-only" aria-hidden="true">
                 <label htmlFor="contact-website">Website</label>
                 <input
                   id="contact-website"
@@ -194,7 +194,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold text-white text-sm sm:text-base mb-1">WhatsApp</h3>
                   <a href="https://wa.me/447880312621" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 text-sm sm:text-base">
-                    +44 788 031 2621
+                    Deschide conversația
                   </a>
                 </div>
               </div>
@@ -239,24 +239,24 @@ export default function ContactPage() {
         <div className="max-w-4xl mx-auto space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base">
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Cum te putem ajuta pe Curierul Perfect</h2>
           <p>
-            Echipa de suport Curierul Perfect este disponibilă zilnic pentru a răspunde la orice întrebare ai despre serviciile noastre, modul de utilizare a platformei sau aspecte specifice ale transporturilor. Indiferent dacă ești la prima ta comandă și vrei să înțelegi cum funcționează procesul, ai întrebări tehnice despre cont sau platformă, întâmpini dificultăți în comunicarea cu un transportator sau ai nevoie de consiliere pentru un transport complex (mobilă fragilă, animale de companie cu cerințe speciale, marfă comercială cu documentație vamală), suntem aici să te ajutăm. Răspundem în general în câteva ore în timpul programului de lucru, iar pentru situații urgente avem și suport telefonic și WhatsApp pentru răspuns rapid.
+            Ai o întrebare despre cont, publicarea unei cereri sau folosirea platformei? Scrie-ne prin formularul de contact sau pe WhatsApp. Pentru detalii despre un transport, discută și direct cu transportatorul în chatul asociat cererii.
           </p>
           <p>
-            Pentru clienții români din diaspora care folosesc platforma pentru trimitere de pachete acasă sau transport de bunuri spre România, suportul nostru funcționează în limba română, eliminând orice barieră lingvistică. Înțelegem provocările specifice ale comunității românești din străinătate (fusuri orare diferite, dificultatea de a verifica transportatorii la distanță, nevoia de informații clare despre prețuri și termene) și ne adaptăm comunicarea pentru a oferi sprijin eficient. Pentru românii din UK, suntem disponibili și prin WhatsApp pe numărul +44 7880 312 621, iar pentru cei din alte țări europene oferim email și formular de contact.
+            Dacă locuiești în afara României, poți folosi platforma pentru a descrie o cerere pe ruta ta și pentru a discuta cu transportatorii care răspund. Verifică informațiile afișate în profil și clarifică direct cu transportatorul disponibilitatea, condițiile și plata înainte de a lua o decizie.
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Suport pentru transportatori și parteneri</h2>
           <p>
-            Pentru transportatorii profesioniști care doresc să se înscrie sau sunt deja parteneri Curierul Perfect, echipa noastră oferă suport dedicat pentru toate aspectele administrative și operaționale. Te ajutăm cu procesul de verificare a documentelor (CI/pașaport, RCA, ITP, licențe ARR, asigurări CMR), configurarea profilului de transportator pentru a atrage cei mai mulți clienți, optimizarea ofertelor pentru a câștiga mai multe curse, gestionarea recenziilor și răspunsuri la feedback-ul clienților, plus aspecte tehnice ale platformei (notificări, mesagerie, dashboard). Avem și echipă dedicată pentru contracte business și parteneriate strategice cu firme de transport mai mari care doresc să își digitalizeze operațiunile prin platforma noastră.
+            Dacă ești transportator, poți crea un cont, completa profilul și trimite documentele solicitate pentru verificare. După aprobare, vei putea consulta cererile disponibile pentru serviciile selectate și vei putea discuta cu clienții prin chat. Disponibilitatea cererilor depinde de rute și de solicitările publicate.
           </p>
           <p>
-            Pentru companii care doresc să integreze serviciile Curierul Perfect în propriile fluxuri de lucru (transport recurent pentru ecommerce, logistică pentru afaceri mici și mijlocii, mutări corporate, transport echipe), oferim soluții personalizate cu tarife preferențiale, dashboard dedicat și facturare lunară consolidată. Contactează-ne pentru detalii despre programele de parteneriat business și putem programa o demonstrație personalizată a platformei adaptată nevoilor specifice ale companiei tale. Pentru parteneriate de marketing, colaborări media sau oportunități de investiție, suntem deschiși la discuții cu organizații și persoane din ecosistemul transport, logistică și mobility care împărtășesc viziunea noastră.
+            Reprezinți o companie de transport? Creează un profil de transportator și selectează serviciile pe care le oferi. Pentru întrebări despre înregistrare sau verificarea contului, contactează-ne folosind formularul de pe această pagină.
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Reclamații, propuneri și feedback</h2>
           <p>
-            La Curierul Perfect, fiecare feedback este important pentru noi. Indiferent dacă ai o nemulțumire legată de un transport, o sugestie de îmbunătățire a platformei sau pur și simplu vrei să ne împărtășești experiența ta pozitivă, te rugăm să ne contactezi. Pentru reclamații oficiale legate de un transportator (preț modificat nejustificat, comportament neprofesional, bunuri deteriorate, întârzieri majore), folosește formularul nostru de reclamații disponibil în secțiunea dedicată din contul tău. Procedura noastră de rezolvare a reclamațiilor include analiza independentă a situației, contactul cu ambele părți pentru clarificări, propunere de mediere și, dacă este necesar, sancțiuni pentru transportator (avertismente publice, suspendare temporară, excluderea din platformă).
+            Dacă ai o problemă legată de cont sau de folosirea platformei, contactează-ne și include detaliile relevante. Pentru neînțelegeri legate de transport, păstrează conversația și documentele și discută mai întâi cu transportatorul; Curierul Perfect nu este parte la înțelegerea de transport.
           </p>
           <p>
-            Pentru propuneri de funcționalități noi sau îmbunătățiri ale platformei, comunitatea noastră este unul dintre cele mai valoroase surse de inspirație. Multe dintre funcționalitățile actuale (sistem de tracking în timp real, asigurări suplimentare prin platformă, opțiuni de plată multiple, dashboard pentru companii) au fost adăugate ca răspuns direct la cererile utilizatorilor. Trimite-ne ideile tale prin email sau formularul de contact și echipa noastră de produs le evaluează atent. Pentru a fi conectat permanent cu novitățile, urmărește-ne pe rețelele sociale (Facebook, Instagram) unde anunțăm regulat funcționalități noi, oferte speciale și statistici interesante despre comunitatea Curierul Perfect. Mulțumim pentru încrederea acordată și ne bucurăm să fim partenerii tăi în transport pentru România și Europa.
+            Sugestiile despre platformă sunt binevenite. Trimite-ne un mesaj prin formularul de contact și descrie ce ai dori să îmbunătățim. Pentru informații practice despre servicii și rute, consultă secțiunile dedicate de pe site.
           </p>
         </div>
       </section>

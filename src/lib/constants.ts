@@ -64,6 +64,9 @@ export const serviceTypes = [
     bgColor: 'bg-blue-500/20',
     borderColor: 'border-blue-500/30',
     gradient: 'from-orange-500 to-orange-600',
+    iconGradient: 'from-sky-400 via-blue-500 to-indigo-700',
+    iconGlow: 'shadow-blue-500/40',
+    hoverBorder: 'hover:border-blue-400/60',
   },
   { 
     id: 'plicuri', 
@@ -75,6 +78,9 @@ export const serviceTypes = [
     bgColor: 'bg-yellow-500/20',
     borderColor: 'border-yellow-500/30',
     gradient: 'from-yellow-500 to-orange-500',
+    iconGradient: 'from-yellow-200 via-amber-400 to-orange-600',
+    iconGlow: 'shadow-amber-500/40',
+    hoverBorder: 'hover:border-amber-300/60',
   },
   { 
     id: 'persoane', 
@@ -86,6 +92,9 @@ export const serviceTypes = [
     bgColor: 'bg-pink-500/20',
     borderColor: 'border-pink-500/30',
     gradient: 'from-pink-500 to-rose-500',
+    iconGradient: 'from-pink-300 via-pink-500 to-rose-700',
+    iconGlow: 'shadow-pink-500/40',
+    hoverBorder: 'hover:border-pink-400/60',
   },
   { 
     id: 'electronice', 
@@ -97,6 +106,9 @@ export const serviceTypes = [
     bgColor: 'bg-purple-500/20',
     borderColor: 'border-purple-500/30',
     gradient: 'from-purple-500 to-indigo-500',
+    iconGradient: 'from-violet-300 via-purple-500 to-indigo-800',
+    iconGlow: 'shadow-purple-500/40',
+    hoverBorder: 'hover:border-purple-400/60',
   },
   { 
     id: 'animale', 
@@ -108,6 +120,9 @@ export const serviceTypes = [
     bgColor: 'bg-emerald-500/20',
     borderColor: 'border-emerald-500/30',
     gradient: 'from-emerald-500 to-teal-500',
+    iconGradient: 'from-lime-300 via-emerald-500 to-green-700',
+    iconGlow: 'shadow-emerald-500/40',
+    hoverBorder: 'hover:border-emerald-400/60',
   },
   { 
     id: 'platforma', 
@@ -119,6 +134,9 @@ export const serviceTypes = [
     bgColor: 'bg-red-500/20',
     borderColor: 'border-red-500/30',
     gradient: 'from-orange-500 to-amber-500',
+    iconGradient: 'from-red-300 via-red-500 to-red-800',
+    iconGlow: 'shadow-red-500/40',
+    hoverBorder: 'hover:border-red-400/60',
   },
   { 
     id: 'tractari', 
@@ -130,6 +148,9 @@ export const serviceTypes = [
     bgColor: 'bg-orange-500/20',
     borderColor: 'border-orange-500/30',
     gradient: 'from-orange-500 to-orange-600',
+    iconGradient: 'from-orange-300 via-orange-500 to-orange-700',
+    iconGlow: 'shadow-orange-500/40',
+    hoverBorder: 'hover:border-orange-400/60',
   },
   { 
     id: 'mobila', 
@@ -141,6 +162,9 @@ export const serviceTypes = [
     bgColor: 'bg-amber-500/20',
     borderColor: 'border-amber-500/30',
     gradient: 'from-amber-500 to-yellow-500',
+    iconGradient: 'from-amber-300 via-amber-600 to-yellow-900',
+    iconGlow: 'shadow-amber-700/40',
+    hoverBorder: 'hover:border-amber-500/60',
   },
   { 
     id: 'paleti', 
@@ -152,6 +176,9 @@ export const serviceTypes = [
     bgColor: 'bg-cyan-500/20',
     borderColor: 'border-cyan-500/30',
     gradient: 'from-cyan-500 to-blue-500',
+    iconGradient: 'from-cyan-200 via-cyan-500 to-teal-700',
+    iconGlow: 'shadow-cyan-500/40',
+    hoverBorder: 'hover:border-cyan-400/60',
   },
 ];
 

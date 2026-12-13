@@ -86,39 +86,39 @@ const servicii = [
 // Opțiuni suplimentare specifice pentru fiecare serviciu
 const optiuniSuplimentareByService: Record<string, Array<{id: string, name: string, price: string, description: string}>> = {
   'colete': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii mărfii' },
-    { id: 'frigo', name: 'Frigo', price: 'variabil', description: 'Transport frigorific pentru produse care necesită temperatură controlată' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru marfă' },
+    { id: 'frigo', name: 'Frigo', price: 'variabil', description: 'Indică necesitatea unui transport cu temperatură controlată' },
   ],
   'plicuri': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii documentelor' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru documente' },
   ],
   'persoane': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare pasageri' },
-    { id: 'bagaje_extra', name: 'Bagaje Extra', price: 'variabil', description: 'Transport bagaje suplimentare' },
-    { id: 'animale', name: 'Transport Animale', price: 'variabil', description: 'Transport animale de companie în timpul călătoriei' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Întreabă ce asigurare se aplică pasagerilor' },
+    { id: 'bagaje_extra', name: 'Bagaje extra', price: 'variabil', description: 'Clarifică posibilitatea și condițiile pentru bagaje suplimentare' },
+    { id: 'animale', name: 'Transport animale', price: 'variabil', description: 'Întreabă dacă transportatorul acceptă animale de companie' },
   ],
   'electronice': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii mărfii' },
-    { id: 'ambalare_speciala', name: 'Ambalare Specială', price: 'variabil', description: 'Ambalare profesională pentru echipamente fragile' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru echipamente' },
+    { id: 'ambalare_speciala', name: 'Ambalare specială', price: 'variabil', description: 'Întreabă dacă transportatorul oferă ambalare pentru echipamente fragile' },
   ],
   'animale': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare pentru animale de companie' },
-    { id: 'cusca_transport', name: 'Cușcă Transport', price: 'variabil', description: 'Cușcă profesională de transport' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Întreabă ce asigurare se aplică transportului animalului' },
+    { id: 'cusca_transport', name: 'Cușcă transport', price: 'variabil', description: 'Clarifică dacă transportatorul pune la dispoziție o cușcă adecvată' },
   ],
   'platforma': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii vehiculului/echipamentului' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru vehicul' },
   ],
   'tractari': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii vehiculului' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru vehicul' },
   ],
   'mobila': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii mobilierului' },
-    { id: 'montaj_demontaj', name: 'Montaj/Demontaj', price: 'variabil', description: 'Servicii de demontaj și montaj mobilier' },
-    { id: 'ambalare', name: 'Ambalare Mobilier', price: 'variabil', description: 'Ambalare profesională pentru protecție maximă' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru mobilier' },
+    { id: 'montaj_demontaj', name: 'Montaj/demontaj', price: 'variabil', description: 'Întreabă dacă transportatorul oferă servicii de montaj sau demontaj' },
+    { id: 'ambalare', name: 'Ambalare mobilier', price: 'variabil', description: 'Întreabă dacă transportatorul oferă materiale și servicii de ambalare' },
   ],
   'paleti': [
-    { id: 'asigurare', name: 'Asigurare Transport', price: 'variabil', description: 'Asigurare conform valorii mărfii' },
-    { id: 'frigo', name: 'Frigo', price: 'variabil', description: 'Transport frigorific pentru produse care necesită temperatură controlată' },
+    { id: 'asigurare', name: 'Asigurare transport', price: 'variabil', description: 'Solicită detalii despre acoperirea disponibilă pentru marfă' },
+    { id: 'frigo', name: 'Frigo', price: 'variabil', description: 'Indică necesitatea unui transport cu temperatură controlată' },
   ],
 };
 

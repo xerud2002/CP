@@ -30,65 +30,83 @@ export default function GhidPage() {
   const published = getPublishedArticles();
 
   return (
-    <main className="min-h-screen bg-slate-900">
+    <main className="min-h-screen bg-slate-900 text-white">
       <Breadcrumbs items={[{ name: 'Ghid', href: '/ghid' }]} />
 
-      <section className="py-12 sm:py-16 px-4 bg-linear-to-b from-slate-800 to-slate-900">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
-            Ghid transport <span className="text-gradient">România - Europa</span>
-          </h1>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Sfaturi practice despre trimiterea coletelor, acte și reguli vamale, ambalare, transport persoane, mutări,
-            animale de companie și transport auto.
-          </p>
+      <section className="relative isolate overflow-hidden px-6 py-16 sm:py-20 lg:py-24">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-80 bg-linear-to-b from-orange-500/10 to-slate-900" />
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold tracking-wide text-orange-300">Sfaturi practice de transport</p>
+            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-pretty text-white sm:text-5xl">
+              Ghid transport România – Europa
+            </h1>
+            <p className="mt-5 text-lg/8 text-slate-300">
+              Informații utile despre colete, acte, ambalare, transport persoane, mutări, animale de companie și transport auto.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="py-10 sm:py-16 px-4">
-        <div className="max-w-6xl mx-auto">
+      <section aria-labelledby="latest-guides" className="px-6 pb-20 sm:pb-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl lg:mx-0">
+            <h2 id="latest-guides" className="text-3xl font-semibold tracking-tight text-pretty text-white sm:text-4xl">
+              Ghiduri și articole
+            </h2>
+            <p className="mt-2 text-lg/8 text-slate-300">
+              Pași clari și informații verificate pentru transportul tău.
+            </p>
+          </div>
           {published.length === 0 ? (
-            <p className="text-center text-gray-300">Primele articole vor fi publicate în curând.</p>
+            <p className="mt-10 text-slate-300">Primele articole vor fi publicate în curând.</p>
           ) : (
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {published.map((article, index) => {
+            <ul className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-12 border-t border-slate-700 pt-10 sm:mt-14 sm:pt-14 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+              {published.map((article) => {
                 const image = articleImages[article.slug];
                 return (
-                <li key={article.slug}>
-                  <Link
-                    href={`/ghid/${article.slug}`}
-                    className="card overflow-hidden h-full flex flex-col hover:border-orange-500/40 transition-colors group"
-                  >
-                    {image && (
-                      <Image
-                        src={image.src}
-                        alt=""
-                        width={1200}
-                        height={675}
-                        priority={index < 3}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
-                        className="w-full h-auto aspect-video object-cover"
-                      />
-                    )}
-                    <div className="p-5 sm:p-6 flex flex-col flex-1">
-                    <div className="flex items-center justify-between gap-2 mb-3 text-xs">
-                      <span className="px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 font-medium">
-                        {article.category}
-                      </span>
-                      <time dateTime={article.publishDate} className="text-gray-400">
-                        {formatArticleDate(article.publishDate)}
-                      </time>
-                    </div>
-                    <h2 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">
-                      {article.title}
-                    </h2>
-                    <p className="text-sm text-gray-300 leading-relaxed flex-1">{article.description}</p>
-                    <span className="mt-4 text-sm text-orange-400 font-medium">
-                      Citește ghidul · {article.readingMinutes} min
-                    </span>
-                    </div>
-                  </Link>
-                </li>
+                  <li key={article.slug} className="min-w-0">
+                    <article className="group flex h-full flex-col">
+                      <Link
+                        href={`/ghid/${article.slug}`}
+                        className="block w-full overflow-hidden rounded-2xl bg-slate-700 ring-1 ring-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+                        aria-label={`Citește: ${article.title}`}
+                      >
+                        {image && (
+                          <Image
+                            src={image.src}
+                            alt=""
+                            width={1200}
+                            height={675}
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
+                            className="block aspect-video h-auto w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                          />
+                        )}
+                      </Link>
+                      <div className="mt-5 flex items-center gap-x-4 text-xs">
+                        <time dateTime={article.publishDate} className="text-slate-400">
+                          {formatArticleDate(article.publishDate)}
+                        </time>
+                        <span className="rounded-full bg-orange-500/10 px-3 py-1.5 font-medium text-orange-200">
+                          {article.category}
+                        </span>
+                      </div>
+                      <div className="relative mt-3 grow">
+                        <h3 className="text-lg/6 font-semibold text-white group-hover:text-orange-200">
+                          <Link href={`/ghid/${article.slug}`} className="focus-visible:outline-2 focus-visible:outline-orange-400">
+                            {article.title}
+                          </Link>
+                        </h3>
+                        <p className="mt-4 line-clamp-3 text-sm/6 text-slate-300">{article.description}</p>
+                      </div>
+                      <Link
+                        href={`/ghid/${article.slug}`}
+                        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-orange-300 hover:text-orange-200"
+                      >
+                        Citește ghidul · {article.readingMinutes} min <span aria-hidden="true">→</span>
+                      </Link>
+                    </article>
+                  </li>
                 );
               })}
             </ul>
@@ -96,15 +114,18 @@ export default function GhidPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 px-4 bg-slate-800/50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">Ai ceva de transportat?</h2>
-          <p className="text-gray-300 mb-8">
+      <section className="border-t border-slate-700 bg-slate-800/40 px-6 py-16 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-white">Ai ceva de transportat?</h2>
+          <p className="mt-4 text-base/7 text-slate-300">
             Descrie ce vrei să trimiți, iar transportatorii cu documente verificate te contactează prin chat cu propriile
             condiții. Tu alegi.
           </p>
-          <Link href="/comanda" className="btn-primary px-8 py-3 inline-block">
-            Publică gratuit o cerere de transport
+          <Link
+            href="/comanda"
+            className="mt-8 inline-flex rounded-md bg-orange-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+          >
+            Publică gratuit o cerere
           </Link>
         </div>
       </section>
