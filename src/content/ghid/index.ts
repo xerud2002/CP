@@ -29,6 +29,31 @@ import { article as acteMasina } from './articles/acte-transport-masina-din-stra
 import { article as intoarcereAcasa } from './articles/mutarea-inapoi-in-romania';
 import { article as devinoPartener } from './articles/cum-devii-transportator-partener';
 import { article as verificareDocumente } from './articles/verificarea-documentelor-pentru-curieri';
+import { article as gTepeTransportatoriFacebook } from './articles/tepe-transportatori-facebook';
+import { article as gPlatformaVsGrupuriFacebook } from './articles/platforma-vs-grupuri-facebook';
+import { article as gColetAngliaRomaniaDeCeDepindeCostul } from './articles/colet-anglia-romania-de-ce-depinde-costul';
+import { article as gTransportPersoaneRomaniaItalia } from './articles/transport-persoane-romania-italia';
+import { article as gCumAlegiCeaMaiBunaOfertaDeTransport } from './articles/cum-alegi-cea-mai-buna-oferta-de-transport';
+import { article as gTransportAnimaleRomaniaAnglia } from './articles/transport-animale-romania-anglia';
+import { article as gColeteLondraManchesterBirminghamRomania } from './articles/colete-londra-manchester-birmingham-romania';
+import { article as gTransportPersoaneRomaniaSpania } from './articles/transport-persoane-romania-spania';
+import { article as gCumScriiOOfertaCareCastigaComenzi } from './articles/cum-scrii-o-oferta-care-castiga-comenzi';
+import { article as gMutareaDinUkInRomania } from './articles/mutarea-din-uk-in-romania';
+import { article as gTransportAutoGermaniaRomania } from './articles/transport-auto-germania-romania';
+import { article as gCmrColetePersonaleDeteriorare } from './articles/cmr-colete-personale-deteriorare';
+import { article as gTransportPersoaneRomaniaGermania } from './articles/transport-persoane-romania-germania';
+import { article as gCalculVolumMobilaMetriCubi } from './articles/calcul-volum-mobila-metri-cubi';
+import { article as gLicentaArrSiAsigurareCmr } from './articles/licenta-arr-si-asigurare-cmr';
+import { article as gMasinaDinUkInRomaniaDupaBrexit } from './articles/masina-din-uk-in-romania-dupa-brexit';
+import { article as gColeteCuRambursDinUk } from './articles/colete-cu-ramburs-din-uk';
+import { article as gTransportBicicletaMotocicletaEuropa } from './articles/transport-bicicleta-motocicleta-europa';
+import { article as gMutareaDinItaliaInRomania } from './articles/mutarea-din-italia-in-romania';
+import { article as gTransportPaletiRomaniaGermaniaFirme } from './articles/transport-paleti-romania-germania-firme';
+import { article as gTractariSiAsistentaRutieraInStrainatate } from './articles/tractari-si-asistenta-rutiera-in-strainatate';
+import { article as gPfaSauSrlPentruTransportColete } from './articles/pfa-sau-srl-pentru-transport-colete';
+import { article as gColetBucurestiLondra } from './articles/colet-bucuresti-londra';
+import { article as gColetClujMadrid } from './articles/colet-cluj-madrid';
+import { article as gColetIasiTorino } from './articles/colet-iasi-torino';
 
 export type { Article, ArticleCategory, ArticleFaq, ArticleSection } from './types';
 
@@ -63,6 +88,31 @@ export const articles: Article[] = [
   intoarcereAcasa,
   devinoPartener,
   verificareDocumente,
+  gTepeTransportatoriFacebook,
+  gPlatformaVsGrupuriFacebook,
+  gColetAngliaRomaniaDeCeDepindeCostul,
+  gTransportPersoaneRomaniaItalia,
+  gCumAlegiCeaMaiBunaOfertaDeTransport,
+  gTransportAnimaleRomaniaAnglia,
+  gColeteLondraManchesterBirminghamRomania,
+  gTransportPersoaneRomaniaSpania,
+  gCumScriiOOfertaCareCastigaComenzi,
+  gMutareaDinUkInRomania,
+  gTransportAutoGermaniaRomania,
+  gCmrColetePersonaleDeteriorare,
+  gTransportPersoaneRomaniaGermania,
+  gCalculVolumMobilaMetriCubi,
+  gLicentaArrSiAsigurareCmr,
+  gMasinaDinUkInRomaniaDupaBrexit,
+  gColeteCuRambursDinUk,
+  gTransportBicicletaMotocicletaEuropa,
+  gMutareaDinItaliaInRomania,
+  gTransportPaletiRomaniaGermaniaFirme,
+  gTractariSiAsistentaRutieraInStrainatate,
+  gPfaSauSrlPentruTransportColete,
+  gColetBucurestiLondra,
+  gColetClujMadrid,
+  gColetIasiTorino,
 ];
 
 export const SITE_URL = 'https://curierulperfect.com';
