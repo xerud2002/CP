@@ -190,7 +190,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
         <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
         {/* Ahrefs Web Analytics (cookieless) */}
-        <script src="https://analytics.ahrefs.com/analytics.js" data-key="sEebtDvUsJvYIAUckmBQqA" async />
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="sEebtDvUsJvYlAUckmBQqA" async />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
