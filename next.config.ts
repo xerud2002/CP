@@ -6,11 +6,11 @@ const isDev = process.env.NODE_ENV !== 'production';
 // so script-src keeps 'unsafe-inline' but every external origin is allow-listed.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://apis.google.com https://www.gstatic.com https://www.google.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://apis.google.com https://www.gstatic.com https://www.google.com https://analytics.ahrefs.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com",
+  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://analytics.ahrefs.com",
   "frame-src https://curierulperfect.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

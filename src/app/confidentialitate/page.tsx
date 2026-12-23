@@ -99,6 +99,7 @@ export default function ConfidentialitatePage() {
                     <Link href="/cookies" className="text-purple-400 hover:text-purple-300">Cookies</Link>
                   </span>
                   <span className="px-3 py-1.5 rounded-full bg-slate-800/50 text-gray-300">Google Analytics</span>
+                  <span className="px-3 py-1.5 rounded-full bg-slate-800/50 text-gray-300">Ahrefs Web Analytics</span>
                   <span className="px-3 py-1.5 rounded-full bg-slate-800/50 text-gray-300">Loguri activitate</span>
                 </div>
               </div>
@@ -194,7 +195,7 @@ export default function ConfidentialitatePage() {
               {[
                 { who: 'Cu curierii', what: 'Nume, telefon, adrese ridicare/livrare pentru comenzi' },
                 { who: 'Cu clienții', what: 'Numele și contactul curierului pentru comenzile acceptate' },
-                { who: 'Furnizori terți', what: 'Firebase Authentication, Firestore și Storage; Google Analytics numai dacă este configurat și acceptat' },
+                { who: 'Furnizori terți', what: 'Firebase Authentication, Firestore și Storage; Ahrefs Web Analytics (statistici de vizitare fără cookies); Google Analytics numai dacă este configurat și acceptat' },
                 { who: 'Autorități', what: 'Doar dacă legea o cere (investigații legale)' },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-slate-800/30 border border-white/5">
@@ -366,7 +367,7 @@ export default function ConfidentialitatePage() {
               <div className="flex-1">
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">8. Cookies și Tracking</h2>
                 <p className="text-gray-300 text-sm mb-4">
-                  Preferințele sunt salvate în browser. Google Analytics poate folosi cookies de analiză doar dacă este configurat și accepți această categorie.
+                  Preferințele sunt salvate în browser. Google Analytics poate folosi cookies de analiză doar dacă este configurat și accepți această categorie. Ahrefs Web Analytics măsoară vizitele fără cookies și fără stocare în browser; adresa IP nu este păstrată, ci doar folosită pentru un identificator anonim care se schimbă zilnic.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">Stocare necesară în browser</span>

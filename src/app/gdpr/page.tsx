@@ -6,7 +6,7 @@ const gdprFaq = [
   { q: 'Ce drepturi pot avea asupra datelor mele?', a: 'În funcție de legea aplicabilă, poți avea dreptul să soliciți accesul, corectarea sau ștergerea datelor, să limitezi ori să contești anumite prelucrări și să retragi consimțământul acolo unde acesta este temeiul.' },
   { q: 'Cum trimit o solicitare despre datele mele?', a: 'Scrie la contact@curierulperfect.com, precizează solicitarea și adresa de email asociată contului. Termenul și procedura aplicabile depind de legea relevantă.' },
   { q: 'Cât timp sunt păstrate datele?', a: 'Perioadele de păstrare pentru acest proiect nu au fost confirmate. Consultă pagina de confidențialitate și solicită clarificări înainte de a trimite informații sensibile.' },
-  { q: 'Cu cine pot fi partajate datele?', a: 'Datele relevante pot fi vizibile transportatorilor implicați într-o cerere. Aplicația folosește Firebase pentru autentificare, baze de date și stocare, precum și Google Analytics doar dacă este configurat și accepți analiza. Platforma nu procesează plăți pentru transport.' },
+  { q: 'Cu cine pot fi partajate datele?', a: 'Datele relevante pot fi vizibile transportatorilor implicați într-o cerere. Aplicația folosește Firebase pentru autentificare, baze de date și stocare, Ahrefs Web Analytics pentru statistici de vizitare fără cookies, precum și Google Analytics doar dacă este configurat și accepți analiza. Platforma nu procesează plăți pentru transport.' },
 ];
 
 export default function GDPRPage() {
